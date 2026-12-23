@@ -299,10 +299,6 @@ th{max-width:150px;line-height:1.25}
       <div class="panel"><h2>By RLM</h2><p class="hint">Regional Legal Manager</p><div class="bars" id="cRlm"></div></div>
       <div class="panel"><h2>By ZLM</h2><p class="hint">Zonal Legal Manager</p><div class="bars" id="cZlm"></div></div>
     </div>
-
-    <div class="sechead"><h3>Service detail</h3><p>Average score for each branch and service</p></div>
-    <div class="panel"><h2>Branch by service</h2><p class="hint">A dash means that branch has no vendor for that service. Click a branch to see its vendors.</p>
-      <div class="wrap" style="border:0"><table class="heat" id="heat"></table></div></div>
   </section>
 </div>
 
@@ -491,11 +487,6 @@ function renderAnalysis(){
   }).join('');
   tbR.querySelectorAll('tr').forEach(r=>r.onclick=()=>setRegion(r.dataset.rg));
 
-  const svc=SERVICES;
-  const cellCol=x=>{if(x===null)return '';const c=x<2.5?'178,59,59':x<3.5?'183,121,31':'30,107,69';const a=(0.14+Math.abs(x-3)/2*0.36).toFixed(2);return `background:rgba(${c},${a})`};
-  document.getElementById('heat').innerHTML=`<thead><tr><th>Branch</th>${svc.map(s=>`<th>${s.split(' ')[0]}</th>`).join('')}</tr></thead><tbody>`+
-    branches.map(b=>`<tr><td class="l">${b}</td>${svc.map(s=>{const rows=data.filter(v=>v.b===b&&v.s===s);const x=avg(rows.map(v=>v.ov));return x===null?'<td class="e">–</td>':`<td data-b="${b}" title="${b} · ${s} · ${rows.length} vendor(s)" style="${cellCol(x)}">${x.toFixed(1)}</td>`}).join('')}</tr>`).join('')+'</tbody>';
-  document.querySelectorAll('#heat td[data-b]').forEach(td=>td.onclick=()=>openBranch(td.dataset.b));
 
 
   renderCharts(branches,sc,all);
