@@ -1191,6 +1191,359 @@
       margin-bottom: 14px;
     }
 
+    /* --- Live Status, Compact Card Controls & New Overview Analytics --- */
+    .src-badge.live {
+      background: var(--teal-bg);
+      border-color: rgba(30, 126, 79, 0.25);
+      color: var(--teal);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: inline-block;
+      box-shadow: 0 0 0 3px var(--teal-bg);
+      flex: 0 0 8px;
+    }
+
+    .admin-only[hidden] {
+      display: none !important;
+    }
+
+    .dash-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+    }
+
+    .dash-toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dash-toolbar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 6px;
+    }
+
+    .panel-head h2 {
+      margin-bottom: 2px;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .pill-switch button {
+      background: transparent;
+      border: 0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill-switch button.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .show-more-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--sidebar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .show-more-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .show-more-btn {
+      background: var(--sidebar-hover);
+      color: var(--primary);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .show-more-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .theme-dark .show-more-btn {
+      color: var(--primary-light);
+    }
+
+    .metric-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .metric-box {
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .metric-box .mlabel {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .metric-box .mval {
+      font-size: 26px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .metric-track {
+      height: 8px;
+      border-radius: 99px;
+      background: var(--track-bg);
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    .band-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .band-card {
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .band-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .band-card b {
+      display: block;
+      font-size: 19px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .band-card span {
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .band-card.good { background: var(--teal-bg); color: var(--teal); }
+    .band-card.watch { background: var(--amber-bg); color: var(--amber); }
+    .band-card.low { background: var(--coral-bg); color: var(--coral); }
+
+    .risk-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .risk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      border-left: 3px solid var(--coral);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .risk-item:hover {
+      background: var(--row-hover);
+    }
+
+    .risk-item b {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .risk-item small {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* --- Publish / Cloud Sync Modal --- */
+    .pub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--sidebar-border);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+    }
+
+    .ptab {
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .ptab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .form-input {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--text-primary);
+      width: 100%;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 108, 167, 0.14);
+    }
+
+    .form-help {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .status-banner {
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    .status-banner.ok { background: var(--teal-bg); color: var(--teal); }
+    .status-banner.err { background: var(--coral-bg); color: var(--coral); }
+    .status-banner.info { background: var(--primary-light); color: var(--primary-dark); }
+    .theme-dark .status-banner.info { background: rgba(207, 216, 220, 0.14); color: var(--primary-light); }
+
+    .code-snippet {
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--text-primary);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 8px 0;
+    }
+
     /* --- Responsive Breakpoints --- */
     @media (max-width: 1279px) {
       .kpis {
@@ -1267,6 +1620,13 @@
       .hist div {
         font-size: 11px;
       }
+      .metric-split,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .band-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
@@ -1308,16 +1668,25 @@
               <i class="fas fa-chart-pie"></i> Overview
             </button>
           </div>
-          <span id="src" class="src-badge">No data yet. Upload your Excel file to start.</span>
+          <span id="src" class="src-badge">Checking published data...</span>
         </div>
 
         <div class="workspace-actions">
-          <label class="primary-button" style="cursor:pointer">
+          <button type="button" class="ghost-button" id="refreshLive" title="Reload latest published data" hidden>
+            <i class="fas fa-arrows-rotate"></i> Refresh
+          </button>
+          <label class="primary-button admin-only" id="uploadWrap" style="cursor:pointer">
             <i class="fas fa-upload"></i> Upload Excel / CSV
             <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden />
           </label>
-          <button type="button" class="ghost-button" id="clr">
-            <i class="fas fa-trash-can"></i> Clear saved data
+          <button type="button" class="primary-button admin-only" id="publishBtn" disabled title="Publish uploaded data so all viewers see it automatically">
+            <i class="fas fa-cloud-arrow-up"></i> Publish for Everyone
+          </button>
+          <button type="button" class="ghost-button admin-only" id="clr">
+            <i class="fas fa-trash-can"></i> Clear draft
+          </button>
+          <button type="button" class="ghost-button" id="adminToggle" title="Toggle Admin upload & publish controls">
+            <i class="fas fa-lock"></i> <span>Admin</span>
           </button>
         </div>
       </div>
@@ -1402,8 +1771,8 @@
       <section id="v2" hidden>
         <div id="dashEmpty" class="glass-panel empty-state" hidden>
           <div class="empty-icon"><i class="fas fa-chart-column"></i></div>
-          <h3>No scorecard data loaded yet</h3>
-          <p>Upload your Excel (.xlsx, .xls) or CSV file to view KPIs, automated insights, branch risk alerts, and manager scorecards.</p>
+          <h3>No scorecard data published yet</h3>
+          <p>Admin can upload an Excel (.xlsx, .xls) or CSV file and click <b>Publish for Everyone</b> so all team members can view KPIs and branch insights automatically.</p>
           <label class="primary-button" style="cursor:pointer;margin-top:6px">
             <i class="fas fa-upload"></i> Upload Excel / CSV
             <input type="file" id="fileEmpty" accept=".xlsx,.xls,.csv" hidden />
@@ -1411,16 +1780,55 @@
         </div>
 
         <div id="dashContent">
+          <!-- Interactive Overview Scope Filter -->
+          <div class="glass-panel dash-toolbar">
+            <div class="dash-toolbar-left">
+              <span class="dash-toolbar-title"><i class="fas fa-filter"></i> Overview Scope:</span>
+              <select id="dashRegion" aria-label="Filter overview by region">
+                <option value="">All regions</option>
+              </select>
+              <select id="dashService" aria-label="Filter overview by service">
+                <option value="">All services</option>
+              </select>
+              <button type="button" class="ghost-button" id="dashReset" hidden>
+                <i class="fas fa-rotate-left"></i> Reset scope
+              </button>
+            </div>
+            <span class="count" id="dashScopeCount"></span>
+          </div>
+
           <div class="kpis" id="kpis"></div>
 
           <div class="sechead"><h3>Summary</h3><p>What stands out in the current data</p></div>
           <div class="glass-panel panel">
             <h2>What the data says</h2>
-            <p class="hint">Updated automatically from your uploaded file.</p>
+            <p class="hint">Updated automatically from the active scorecard data.</p>
             <ul class="insights" id="insights"></ul>
           </div>
 
-          <div class="sechead"><h3>Decisions</h3><p>Which vendors to act on, and how the vendors are split</p></div>
+          <div class="sechead"><h3>Quality &amp; Service Performance</h3><p>TAT (Speed) vs Behaviour comparison and service-wise ratings</p></div>
+          <div class="grid2">
+            <div class="glass-panel panel">
+              <h2>TAT (Speed) vs Behaviour</h2>
+              <p class="hint">Portfolio average breakdown and rating band split. Click a band to inspect vendors.</p>
+              <div id="cQuality"></div>
+            </div>
+            <div class="glass-panel panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Performance by Service</h2>
+                  <p class="hint" style="margin-bottom:8px">Average rating per legal service. Click a service to view its vendors.</p>
+                </div>
+              </div>
+              <div class="bars" id="cService"></div>
+              <div class="show-more-wrap" id="svcMoreWrap" hidden>
+                <span class="show-more-meta" id="svcMoreMeta"></span>
+                <button type="button" class="show-more-btn" id="svcMoreBtn"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sechead"><h3>Decisions</h3><p>Action split, vendors needing replacement, and top benchmark performers</p></div>
           <div class="grid2">
             <div class="glass-panel panel">
               <h2>What to do with vendors</h2>
@@ -1439,6 +1847,17 @@
             </div>
           </div>
 
+          <div class="glass-panel panel" style="margin-top:18px">
+            <h2>Top Rated Benchmark Vendors</h2>
+            <p class="hint" id="topHint">Highest scoring active vendors you can rely on or replicate across branches.</p>
+            <div class="wrap" style="border:0;box-shadow:none;max-height:310px;overflow:auto">
+              <table style="min-width:620px">
+                <thead><tr><th>Vendor</th><th>Service</th><th>Branch</th><th>Region</th><th class="num">TAT / Behaviour</th><th class="num">Overall</th></tr></thead>
+                <tbody id="topBody"></tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="sechead"><h3>Regions</h3><p>RLM and ZLM for each region, with its results. Click a region to see its vendors.</p></div>
           <div class="glass-panel panel">
             <div class="wrap" style="border:0;box-shadow:none">
@@ -1449,17 +1868,64 @@
             </div>
           </div>
 
-          <div class="sechead"><h3>Branches</h3><p>Vendor count, rating spread and status</p></div>
+          <div class="sechead"><h3>Branches</h3><p>Compact branch view, single-vendor dependency alerts, rating spread and status</p></div>
           <div class="grid2">
-            <div class="glass-panel panel"><h2>Vendors in each branch</h2><p class="hint">Red means only one vendor. Click a branch for details.</p><div class="bars" id="cBranch"></div></div>
+            <div class="glass-panel panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Vendors in each branch</h2>
+                  <p class="hint" style="margin-bottom:8px">Red means only 1 vendor. Click any branch for full details.</p>
+                </div>
+                <div class="pill-switch" role="group" aria-label="Sort branches">
+                  <button type="button" id="bSortCount" class="active">Most</button>
+                  <button type="button" id="bSortRisk">1-Vendor Risk</button>
+                </div>
+              </div>
+              <div class="bars" id="cBranch"></div>
+              <div class="show-more-wrap" id="branchMoreWrap" hidden>
+                <span class="show-more-meta" id="branchMoreMeta"></span>
+                <button type="button" class="show-more-btn" id="branchMoreBtn"></button>
+              </div>
+            </div>
+
+            <div class="glass-panel panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Single-Vendor Risk Watchlist</h2>
+                  <p class="hint" style="margin-bottom:8px" id="riskHint">Branches dependent on a single legal vendor. Click to inspect.</p>
+                </div>
+              </div>
+              <div class="risk-list" id="cRisk"></div>
+              <div class="show-more-wrap" id="riskMoreWrap" hidden>
+                <span class="show-more-meta" id="riskMoreMeta"></span>
+                <button type="button" class="show-more-btn" id="riskMoreBtn"></button>
+              </div>
+            </div>
+
             <div class="glass-panel panel"><h2>How ratings are spread</h2><p class="hint">Number of vendors at each score level. Click a bar to see them.</p><div class="hist" id="cHist"></div></div>
             <div class="glass-panel panel"><h2>Vendor status</h2><p class="hint">Click a row to see those vendors.</p><div class="bars" id="cStatus"></div></div>
           </div>
 
           <div class="sechead"><h3>Managers</h3><p>Average overall score for each RLM and ZLM. Click a name to see their vendors.</p></div>
           <div class="grid2">
-            <div class="glass-panel panel"><h2>By RLM</h2><p class="hint">Regional Legal Manager</p><div class="bars" id="cRlm"></div></div>
-            <div class="glass-panel panel"><h2>By ZLM</h2><p class="hint">Zonal Legal Manager</p><div class="bars" id="cZlm"></div></div>
+            <div class="glass-panel panel">
+              <h2>By RLM</h2>
+              <p class="hint">Regional Legal Manager</p>
+              <div class="bars" id="cRlm"></div>
+              <div class="show-more-wrap" id="rlmMoreWrap" hidden>
+                <span class="show-more-meta" id="rlmMoreMeta"></span>
+                <button type="button" class="show-more-btn" id="rlmMoreBtn"></button>
+              </div>
+            </div>
+            <div class="glass-panel panel">
+              <h2>By ZLM</h2>
+              <p class="hint">Zonal Legal Manager</p>
+              <div class="bars" id="cZlm"></div>
+              <div class="show-more-wrap" id="zlmMoreWrap" hidden>
+                <span class="show-more-meta" id="zlmMoreMeta"></span>
+                <button type="button" class="show-more-btn" id="zlmMoreBtn"></button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1478,7 +1944,115 @@
     </div>
   </div>
 
+  <!-- PUBLISH FOR EVERYONE MODAL (ADMIN CLOUD SYNC) -->
+  <div id="pubModal" class="modal" hidden>
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pubTitle" style="max-width:680px">
+      <div class="dhead">
+        <h2 id="pubTitle"><i class="fas fa-cloud-arrow-up" style="color:var(--primary);margin-right:8px"></i>Publish Scorecard for Everyone</h2>
+        <button type="button" class="ghost-button" id="pubClose"><i class="fas fa-xmark"></i> Close</button>
+      </div>
+
+      <p class="hint" style="margin-bottom:14px">
+        Once published, every visitor opening this scorecard automatically sees the latest data in read-only Viewer Mode—no one else needs to upload Excel.
+      </p>
+
+      <div class="pub-tabs" role="tablist">
+        <button type="button" class="ptab active" data-ptab="gh"><i class="fab fa-github"></i> Publish to GitHub (Auto-Netlify)</button>
+        <button type="button" class="ptab" data-ptab="jb"><i class="fas fa-bolt"></i> Instant Cloud (JSONBin)</button>
+        <button type="button" class="ptab" data-ptab="dl"><i class="fas fa-download"></i> Download JSON File</button>
+      </div>
+
+      <!-- Tab 1: Direct GitHub API Publish -->
+      <div id="ptab-gh">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ghRepo">GitHub Repository (owner/repo)</label>
+            <input type="text" id="ghRepo" class="form-input" placeholder="e.g. ranjeetverma/collateral-portal" />
+          </div>
+          <div class="form-group">
+            <label for="ghBranch">Branch</label>
+            <input type="text" id="ghBranch" class="form-input" value="main" placeholder="main" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ghPath">Data File Path in Repo</label>
+            <input type="text" id="ghPath" class="form-input" value="vendors_data.json" placeholder="vendors_data.json" />
+          </div>
+          <div class="form-group">
+            <label for="ghToken">GitHub Personal Access Token (Contents: Read &amp; Write)</label>
+            <input type="password" id="ghToken" class="form-input" placeholder="ghp_... or github_pat_..." />
+          </div>
+        </div>
+        <label class="chk" style="margin-bottom:12px">
+          <input type="checkbox" id="ghRemember" checked /> Save repo &amp; token on this device only (so next upload is 1-click)
+        </label>
+        <p class="form-help" style="margin-bottom:14px">
+          Publishing commits <b>vendors_data.json</b> straight to your GitHub repo from any phone or laptop. Netlify auto-deploys in ~20 seconds and all viewers automatically load it.
+        </p>
+        <button type="button" class="primary-button" id="ghPublishBtn">
+          <i class="fas fa-rocket"></i> Publish Live to GitHub Now
+        </button>
+      </div>
+
+      <!-- Tab 2: Instant JSONBin.io Sync -->
+      <div id="ptab-jb" hidden>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="jbBinId">JSONBin Bin ID</label>
+            <input type="text" id="jbBinId" class="form-input" placeholder="e.g. 67b8f9c2acd3cb34a8..." />
+          </div>
+          <div class="form-group">
+            <label for="jbKey">JSONBin X-Master-Key</label>
+            <input type="password" id="jbKey" class="form-input" placeholder="$2a$10$..." />
+          </div>
+        </div>
+        <label class="chk" style="margin-bottom:10px">
+          <input type="checkbox" id="jbRemember" checked /> Remember Bin ID &amp; Key on this device
+        </label>
+        <p class="form-help" style="margin-bottom:12px">
+          Updates data in <b>1 second</b> without waiting for Netlify to rebuild. Create a free public bin at jsonbin.io, paste its URL into <code>CLOUD_CONFIG.liveDataUrl</code> in this HTML file once, and push anytime from here.
+        </p>
+        <button type="button" class="primary-button" id="jbPublishBtn">
+          <i class="fas fa-bolt"></i> Push Instant Update
+        </button>
+        <div id="jbSnippetWrap" hidden style="margin-top:12px">
+          <p class="form-help"><b>One-time setup for viewers:</b> Paste this line inside <code>CLOUD_CONFIG</code> in your HTML file:</p>
+          <div class="code-snippet" id="jbSnippet"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Download JSON File -->
+      <div id="ptab-dl" hidden>
+        <p class="form-help" style="margin-bottom:14px">
+          Don't want to set up an API token? Download <b>vendors_data.json</b> and upload/replace it in the root folder of your GitHub repository. As soon as Netlify finishes deploying, every viewer will automatically see your updated data.
+        </p>
+        <button type="button" class="primary-button" id="dlJsonBtn">
+          <i class="fas fa-file-arrow-down"></i> Download vendors_data.json
+        </button>
+      </div>
+
+      <div id="pubStatus" class="status-banner" hidden></div>
+    </div>
+  </div>
+
   <script>
+    // =========================================================================
+    // CLOUD / SHARED DATA CONFIGURATION (Edit once if using JSONBin / GSheet)
+    // =========================================================================
+    // Viewers automatically load data in this priority order:
+    //   1. CLOUD_CONFIG.liveDataUrl  (Optional: JSONBin public URL or Published Google Sheet CSV)
+    //   2. CLOUD_CONFIG.staticJsonUrl ('./vendors_data.json' in your GitHub/Netlify repo)
+    //   3. Local browser draft (localStorage)
+    const CLOUD_CONFIG = {
+      staticJsonUrl: './vendors_data.json',
+      liveDataUrl: '',        // Optional: e.g. 'https://api.jsonbin.io/v3/b/YOUR_BIN_ID/latest?meta=false' or Google Sheet CSV URL
+      jsonBinAccessKey: '',   // Optional: only if using a private JSONBin read key
+      githubRepo: '',         // Optional default: 'username/repo-name'
+      githubBranch: 'main',
+      githubFilePath: 'vendors_data.json'
+    };
+
     // --- Portal Theme Switcher (Synced with Collateral Portal via 'portalTheme') ---
     function setTheme(theme) {
       document.body.className = theme && theme !== 'default' ? `theme-${theme}` : '';
@@ -1501,13 +2075,33 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
 
     let data = [], view = [], page = 0;
+    let rawRows = [], currentFileName = '', isLivePublished = false, isAdminMode = false;
+    let dashRegionVal = '', dashServiceVal = '';
+    let branchSort = 'count';
+    const expandedLists = { branch: false, risk: false, service: false, rlm: false, zlm: false };
+    const COMPACT_LIMIT = 8;
     const PER = 50;
     const F = { rlm:'', zlm:'', region:'', branch:'', service:'', status:'', action:'', q:'', band:'', one:false };
 
-    function pickCol(row, names) {
-      for (const n of names) {
-        if (row[n] !== undefined && row[n] !== '') return row[n];
+    function setAdminMode(on) {
+      isAdminMode = !!on;
+      document.querySelectorAll('.admin-only').forEach(el => { el.hidden = !isAdminMode; });
+      const btn = document.getElementById('adminToggle');
+      if (btn) {
+        btn.innerHTML = isAdminMode
+          ? '<i class="fas fa-eye"></i> <span>Viewer Mode</span>'
+          : '<i class="fas fa-lock"></i> <span>Admin</span>';
       }
+      document.getElementById('publishBtn').disabled = rawRows.length === 0;
+    }
+
+    function setSourceBadge(text, live) {
+      const el = document.getElementById('src');
+      el.classList.toggle('live', !!live);
+      el.innerHTML = live ? `<span class="live-dot"></span><span>${esc(text)}</span>` : esc(text);
+    }
+
+    function pickCol(row, names) {
       const keys = Object.keys(row);
       for (const n of names) {
         const target = n.toLowerCase().replace(/\s+/g, '');
@@ -1614,7 +2208,6 @@
         const n = Math.max(0, Math.min(5, Math.round(x)));
         return `<div class="rb"><div class="rbt"><div class="rbf ${c}" style="width:${(x / 5 * 100).toFixed(0)}%"></div></div><span class="rbn ${c}">${x.toFixed(1)}</span></div><div class="stars ${c}" title="${x.toFixed(1)} out of 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div>`;
       };
-
       document.getElementById('tb').innerHTML = rows.map(v => `<tr class="bd-${scb(v.ov)}">
         <td><b>${esc(v.v)}</b></td>
         <td>${esc(v.s)}</td>
@@ -1626,13 +2219,7 @@
         <td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td>
         <td class="num">${pill(v.ov)}<small>Speed ${fmt(v.cT)} · Behaviour ${fmt(v.cB)}</small></td>
         <td class="${acss(v.act)}">${esc(v.act)}</td>
-      </tr>`).join('') ||
-      `<tr><td colspan="10" style="text-align:center;padding:34px 16px;color:var(--text-secondary)">${
-        data.length
-          ? 'No vendors match these filters. Try adjusting or clearing your filters.'
-          : 'No data yet. Click <b>Upload Excel / CSV</b> above to load your vendor scorecard.'
-      }</td></tr>`;
-
+      </tr>`).join('') || `<tr><td colspan="10" style="text-align:center;padding:34px 16px;color:var(--text-secondary)">${data.length ? 'No vendors match these filters.' : 'No data yet. Upload your Excel or CSV file to see vendors here.'}</td></tr>`;
       document.getElementById('count').textContent = `${view.length} of ${data.length} vendors`;
       document.getElementById('pg').textContent = `Page ${page + 1} of ${pages}`;
       document.getElementById('prev').disabled = page === 0;
@@ -1642,8 +2229,8 @@
 
     function fillSelect(id, label, values, key) {
       const s = document.getElementById(id);
-      const uniq = [...new Set(values.filter(Boolean))].sort();
-      s.innerHTML = `<option value="">All ${label}</option>` + uniq.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      const unique = [...new Set(values.filter(Boolean))].sort();
+      s.innerHTML = `<option value="">All ${label}</option>` + unique.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
       s.value = F[key];
     }
 
@@ -1660,7 +2247,7 @@
     function bars(el, items) {
       el.innerHTML = '';
       if (!items.length) {
-        el.innerHTML = '<p style="color:var(--text-secondary);font-size:13px;margin:4px 0">No data available.</p>';
+        el.innerHTML = '<div style="color:var(--text-secondary);font-size:13px;padding:8px 0">No data available.</div>';
         return;
       }
       const max = Math.max(...items.map(i => i.v), 1);
@@ -1675,18 +2262,62 @@
 
     function setFilter(key, val) {
       F[key] = val;
-      const id = { branch:'fBranch', service:'fService', status:'fStatus', action:'fAction' }[key];
+      const id = { region: 'fRegion', rlm: 'fRlm', zlm: 'fZlm', branch: 'fBranch', service: 'fService', status: 'fStatus', action: 'fAction' }[key];
       if (id) document.getElementById(id).value = val;
       apply();
       showTab('t1');
     }
 
-    function branchList() {
-      return [...new Set(data.map(v => v.b))].filter(Boolean);
+    function branchList(rows = data) {
+      return [...new Set(rows.map(v => v.b))].filter(Boolean);
     }
 
-    function serviceList() {
-      return [...new Set(data.map(v => v.s))].filter(Boolean);
+    function serviceList(rows = data) {
+      return [...new Set(rows.map(v => v.s))].filter(Boolean);
+    }
+
+    function renderExpandableBars(elId, wrapId, metaId, btnId, stateKey, items, noun) {
+      const el = document.getElementById(elId);
+      const wrap = document.getElementById(wrapId);
+      const meta = document.getElementById(metaId);
+      const btn = document.getElementById(btnId);
+      const isExp = expandedLists[stateKey];
+      const shown = isExp ? items : items.slice(0, COMPACT_LIMIT);
+      bars(el, shown);
+
+      if (items.length > COMPACT_LIMIT) {
+        wrap.hidden = false;
+        meta.textContent = `Showing ${shown.length} of ${items.length} ${noun}`;
+        btn.innerHTML = isExp
+          ? `<i class="fas fa-chevron-up"></i> Show less`
+          : `<i class="fas fa-chevron-down"></i> Show all ${items.length} ${noun}`;
+        btn.onclick = () => {
+          expandedLists[stateKey] = !expandedLists[stateKey];
+          renderDash();
+          renderAnalysis();
+        };
+      } else {
+        wrap.hidden = true;
+      }
+    }
+
+    function getDashRows() {
+      return data.filter(v =>
+        (!dashRegionVal || (v.rg || 'Unassigned') === dashRegionVal) &&
+        (!dashServiceVal || (v.s || 'Unassigned') === dashServiceVal)
+      );
+    }
+
+    function populateDashFilters() {
+      const rSel = document.getElementById('dashRegion');
+      const sSel = document.getElementById('dashService');
+      const regs = [...new Set(data.map(v => v.rg || 'Unassigned'))].sort();
+      const svcs = [...new Set(data.map(v => v.s).filter(Boolean))].sort();
+      rSel.innerHTML = `<option value="">All regions (${regs.length})</option>` + regs.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      sSel.innerHTML = `<option value="">All services (${svcs.length})</option>` + svcs.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      rSel.value = dashRegionVal;
+      sSel.value = dashServiceVal;
+      document.getElementById('dashReset').hidden = !(dashRegionVal || dashServiceVal);
     }
 
     function renderDash() {
@@ -1695,48 +2326,101 @@
       document.getElementById('dashContent').hidden = !hasData;
       if (!hasData) return;
 
-      const branches = branchList();
-      const scoreBars = (el, key, field) => {
-        const names = [...new Set(data.map(v => v[key]).filter(Boolean))].sort();
-        bars(el, names.map(x => {
-          const a = avg(data.filter(v => v[key] === x).map(v => v.ov));
+      populateDashFilters();
+      const rows = getDashRows();
+      document.getElementById('dashScopeCount').textContent =
+        (dashRegionVal || dashServiceVal)
+          ? `Showing ${rows.length} of ${data.length} vendors`
+          : `All ${data.length} vendors across ${branchList(data).length} branches`;
+
+      const branches = branchList(rows);
+      const scoreBars = (elId, wrapId, metaId, btnId, stateKey, key, field, noun) => {
+        const names = [...new Set(rows.map(v => v[key]).filter(Boolean))].sort();
+        const items = names.map(x => {
+          const sub = rows.filter(v => v[key] === x);
+          const a = avg(sub.map(v => v.ov));
           return {
-            label: x,
+            label: `${x} (${sub.length})`,
             v: a || 0,
             text: fmt(a),
             cls: a === null ? '' : a >= 3.5 ? 'a-retain' : a >= 2.5 ? 'a-improve' : 'a-replace',
             click: () => setPerson(field, x)
           };
-        }));
+        }).sort((a, b) => b.v - a.v);
+        renderExpandableBars(elId, wrapId, metaId, btnId, stateKey, items, noun);
       };
-      scoreBars(document.getElementById('cRlm'), 'rlm', 'rlm');
-      scoreBars(document.getElementById('cZlm'), 'zlm', 'zlm');
+      scoreBars('cRlm', 'rlmMoreWrap', 'rlmMoreMeta', 'rlmMoreBtn', 'rlm', 'rlm', 'rlm', 'RLMs');
+      scoreBars('cZlm', 'zlmMoreWrap', 'zlmMoreMeta', 'zlmMoreBtn', 'zlm', 'zlm', 'zlm', 'ZLMs');
 
       const counts = {};
-      data.forEach(v => counts[v.b] = (counts[v.b] || 0) + 1);
+      rows.forEach(v => counts[v.b] = (counts[v.b] || 0) + 1);
       const single = branches.filter(b => counts[b] < 2);
-      const active = data.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length;
-      const repl = data.filter(v => v.act === 'Replace vendor').length;
+      const active = rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length;
+      const repl = rows.filter(v => v.act === 'Replace vendor').length;
 
       document.getElementById('kpis').innerHTML = [
-        [data.length, 'Total vendors', ''],
+        [rows.length, 'Total vendors', ''],
         [active, 'Active vendors', ''],
-        [fmt(avg(data.map(v => v.ov))), 'Average rating', ''],
+        [fmt(avg(rows.map(v => v.ov))), 'Average rating', ''],
         [branches.length, 'Branches', ''],
         [single.length, 'Branches with 1 vendor', single.length ? 'alert' : ''],
         [repl, 'Vendors to replace', repl ? 'alert' : '']
       ].map(([a, b, c]) => `<div class="kpi ${c}"><b>${a}</b><span>${b}</span></div>`).join('');
 
-      bars(document.getElementById('cBranch'), Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(b => ({
+      // Compact "Vendors in each branch" with Most / 1-Vendor Risk sort + Show all toggle
+      const branchKeys = Object.keys(counts).sort((a, b) => {
+        if (branchSort === 'risk') {
+          const ra = counts[a] < 2 ? 0 : 1, rb = counts[b] < 2 ? 0 : 1;
+          if (ra !== rb) return ra - rb;
+          return counts[a] - counts[b] || a.localeCompare(b);
+        }
+        return counts[b] - counts[a] || a.localeCompare(b);
+      });
+      const branchItems = branchKeys.map(b => ({
         label: b,
         v: counts[b],
-        text: counts[b],
+        text: counts[b] < 2 ? '1 · Risk' : String(counts[b]),
         cls: counts[b] < 2 ? 'warn' : '',
         click: () => openBranch(b)
-      })));
+      }));
+      renderExpandableBars('cBranch', 'branchMoreWrap', 'branchMoreMeta', 'branchMoreBtn', 'branch', branchItems, 'branches');
 
+      // Single-Vendor Risk Watchlist
+      const riskEl = document.getElementById('cRisk');
+      const riskWrap = document.getElementById('riskMoreWrap');
+      const riskHint = document.getElementById('riskHint');
+      if (!single.length) {
+        riskHint.textContent = 'Great! Every branch in this scope has at least 2 backup vendors.';
+        riskEl.innerHTML = '<div style="padding:18px;border-radius:10px;background:var(--teal-bg);color:var(--teal);font-weight:600;font-size:13px"><i class="fas fa-circle-check" style="margin-right:8px"></i>Zero single-vendor dependency risks.</div>';
+        riskWrap.hidden = true;
+      } else {
+        riskHint.textContent = `${single.length} branch${single.length > 1 ? 'es rely' : ' relies'} on only 1 vendor. Click any branch to inspect.`;
+        const riskRows = single.map(b => {
+          const v = rows.find(x => x.b === b);
+          return { b, rg: v.rg || 'Unassigned', rlm: v.rlm || '–', vName: v.v, ov: v.ov };
+        }).sort((a, b) => (a.ov ?? 9) - (b.ov ?? 9));
+        const shownRisk = expandedLists.risk ? riskRows : riskRows.slice(0, 6);
+        riskEl.innerHTML = shownRisk.map(r => `<div class="risk-item" data-b="${esc(r.b)}">
+          <div><b>${esc(r.b)} <span style="font-weight:400;color:var(--text-secondary)">· ${esc(r.rg)}</span></b><small>${esc(r.vName)} · RLM: ${esc(r.rlm)}</small></div>
+          <span class="sc ${scb(r.ov)}">${fmt(r.ov)}</span>
+        </div>`).join('');
+        riskEl.querySelectorAll('.risk-item').forEach(el => el.onclick = () => openBranch(el.dataset.b));
+        if (riskRows.length > 6) {
+          riskWrap.hidden = false;
+          document.getElementById('riskMoreMeta').textContent = `Showing ${shownRisk.length} of ${riskRows.length} risk branches`;
+          const rb = document.getElementById('riskMoreBtn');
+          rb.innerHTML = expandedLists.risk
+            ? `<i class="fas fa-chevron-up"></i> Show less`
+            : `<i class="fas fa-chevron-down"></i> Show all ${riskRows.length} risk branches`;
+          rb.onclick = () => { expandedLists.risk = !expandedLists.risk; renderDash(); };
+        } else {
+          riskWrap.hidden = true;
+        }
+      }
+
+      // Rating Histogram
       const bands = [[1, 2, '1.0–1.9'], [2, 3, '2.0–2.9'], [3, 3.5, '3.0–3.4'], [3.5, 4, '3.5–3.9'], [4, 5.01, '4.0–5.0']];
-      const bc = bands.map(([lo, hi, l]) => ({ lo, hi, l, c: data.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi).length }));
+      const bc = bands.map(([lo, hi, l]) => ({ lo, hi, l, c: rows.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi).length }));
       const mx = Math.max(...bc.map(b => b.c), 1);
       document.getElementById('cHist').innerHTML = bc.map(b => `<div data-lo="${b.lo}" data-hi="${b.hi}"><b>${b.c}</b><i style="height:${Math.max(4, b.c / mx * 100)}%"></i>${b.l}</div>`).join('');
       document.querySelectorAll('#cHist div').forEach(d => d.onclick = () => {
@@ -1748,14 +2432,15 @@
         document.getElementById('fOne').checked = false;
         populate();
         updateFilterBadge();
-        view = data.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi);
+        view = rows.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi);
         page = 0;
         renderTable();
         showTab('t1');
       });
 
+      // Status Bars
       const sc = {};
-      data.forEach(v => sc[v.st] = (sc[v.st] || 0) + 1);
+      rows.forEach(v => sc[v.st] = (sc[v.st] || 0) + 1);
       bars(document.getElementById('cStatus'), Object.keys(sc).sort((a, b) => sc[b] - sc[a]).map(s => ({
         label: s,
         v: sc[s],
@@ -1778,51 +2463,131 @@
 
     function renderAnalysis() {
       if (!data.length) return;
-      renderReplace();
+      const rows = getDashRows();
+      renderReplace(rows);
+      renderTopPerformers(rows);
+      renderQualityAndServices(rows);
 
-      const branches = branchList();
+      const branches = branchList(rows);
       const sc = {};
-      branches.forEach(b => sc[b] = stats(data.filter(v => v.b === b)));
-      const all = stats(data);
+      branches.forEach(b => sc[b] = stats(rows.filter(v => v.b === b)));
+      const all = stats(rows);
       const usable = branches.filter(b => sc[b].n >= 2 && sc[b].ov !== null);
       const sorted = [...usable].sort((a, b) => sc[b].ov - sc[a].ov);
       const singles = branches.filter(b => sc[b].n < 2);
-      const services = serviceList();
-      const lowSvc = services.map(s => ({ s, a: avg(data.filter(v => v.s === s).map(v => v.ov)) })).filter(x => x.a !== null).sort((a, b) => a.a - b.a);
+      const services = serviceList(rows);
+      const lowSvc = services.map(s => ({ s, a: avg(rows.filter(v => v.s === s).map(v => v.ov)) })).filter(x => x.a !== null).sort((a, b) => a.a - b.a);
 
       const ins = [];
-      if (singles.length) ins.push(['warn', `${singles.length} branch${singles.length > 1 ? 'es have' : ' has'} only one vendor: ${singles.join(', ')}. Add a backup vendor so the branch is not dependent on one firm.`]);
-      if (sorted.length) ins.push(['good', `Best performing branch with 2 or more vendors is ${sorted[0]} with an overall score of ${fmt(sc[sorted[0]].ov)}.`]);
-      if (sorted.length > 1) ins.push(['bad', `Lowest overall score is at ${sorted[sorted.length - 1]} at ${fmt(sc[sorted[sorted.length - 1]].ov)}. Review its vendors first.`]);
+      if (singles.length) {
+        const preview = singles.slice(0, 5).join(', ') + (singles.length > 5 ? ` +${singles.length - 5} more` : '');
+        ins.push(['warn', `${singles.length} branch${singles.length > 1 ? 'es have' : ' has'} only one vendor: ${preview}. Add a backup vendor to avoid single-firm dependency.`]);
+      }
+      if (sorted.length) ins.push(['good', `Best performing multi-vendor branch is ${sorted[0]} with an overall score of ${fmt(sc[sorted[0]].ov)}.`]);
+      if (sorted.length > 1) ins.push(['bad', `Lowest overall score among multi-vendor branches is ${sorted[sorted.length - 1]} at ${fmt(sc[sorted[sorted.length - 1]].ov)}. Review its vendors first.`]);
       if (all.act > 0) ins.push([all.repl / all.act > 0.2 ? 'bad' : '', `${all.repl} active vendor${all.repl === 1 ? '' : 's'} (${((all.repl / all.act) * 100).toFixed(0)}% of active) fall below 2.5 and should be considered for replacement.`]);
       if (lowSvc.length > 1) ins.push(['warn', `${lowSvc[0].s} is the weakest service at ${fmt(lowSvc[0].a)} overall. ${lowSvc[lowSvc.length - 1].s} is the strongest at ${fmt(lowSvc[lowSvc.length - 1].a)}.`]);
-      if (all.cT !== null || all.cB !== null) ins.push(['', `Central TAT averages ${fmt(all.cT)} and behaviour ${fmt(all.cB)} across all rated vendors.`]);
-      document.getElementById('insights').innerHTML = ins.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('');
+      if (all.cT !== null && all.cB !== null) {
+        const gap = Math.abs(all.cT - all.cB);
+        const lag = all.cT < all.cB ? 'TAT (Speed) lags behind Behaviour' : 'Behaviour lags behind TAT (Speed)';
+        ins.push(['', `Central TAT averages ${fmt(all.cT)} and Behaviour averages ${fmt(all.cB)}${gap >= 0.2 ? ` (${lag} by ${gap.toFixed(1)} pts)` : ' (balanced performance)'}.`]);
+      }
+      document.getElementById('insights').innerHTML = ins.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('') || '<li>No insights available for this selection.</li>';
 
-      const regs = [...new Set(data.map(v => v.rg || 'Unassigned'))].sort();
+      const regs = [...new Set(rows.map(v => v.rg || 'Unassigned'))].sort();
       const tbR = document.getElementById('score');
       tbR.innerHTML = regs.map(rg => {
-        const rows = data.filter(v => (v.rg || 'Unassigned') === rg);
-        const bl = [...new Set(rows.map(v => v.b))];
-        const one = bl.filter(b => rows.filter(v => v.b === b).length < 2).length;
-        const ov = avg(rows.map(v => v.ov));
-        const rlm = [...new Set(rows.map(v => v.rlm).filter(Boolean))].join(', ') || '–';
-        const zlm = [...new Set(rows.map(v => v.zlm).filter(Boolean))].join(', ') || '–';
+        const rRows = rows.filter(v => (v.rg || 'Unassigned') === rg);
+        const bl = [...new Set(rRows.map(v => v.b))];
+        const one = bl.filter(b => rRows.filter(v => v.b === b).length < 2).length;
+        const ov = avg(rRows.map(v => v.ov));
+        const rlm = [...new Set(rRows.map(v => v.rlm).filter(Boolean))].join(', ') || '–';
+        const zlm = [...new Set(rRows.map(v => v.zlm).filter(Boolean))].join(', ') || '–';
         return `<tr class="clk" data-rg="${esc(rg === 'Unassigned' ? '' : rg)}">
           <td><b>${esc(rg)}</b></td>
           <td>${esc(rlm)}</td>
           <td>${esc(zlm)}</td>
           <td class="num">${bl.length}</td>
-          <td class="num">${rows.length}</td>
-          <td class="num">${rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length}</td>
+          <td class="num">${rRows.length}</td>
+          <td class="num">${rRows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length}</td>
           <td class="num"><span class="sc ${scb(ov)}">${fmt(ov)}</span></td>
-          <td class="num">${rows.filter(v => v.act === 'Replace vendor').length}</td>
+          <td class="num">${rRows.filter(v => v.act === 'Replace vendor').length}</td>
           <td>${one ? `<span class="flag">${one} branch${one > 1 ? 'es' : ''} with 1 vendor</span>` : ''}</td>
         </tr>`;
       }).join('');
       tbR.querySelectorAll('tr').forEach(r => r.onclick = () => { if (r.dataset.rg) setRegion(r.dataset.rg); });
 
-      renderCharts();
+      renderCharts(rows);
+    }
+
+    function renderQualityAndServices(rows) {
+      const cT = avg(rows.map(v => v.cT));
+      const cB = avg(rows.map(v => v.cB));
+      const rated = rows.filter(v => v.ov !== null);
+      const nGood = rated.filter(v => v.ov >= 3.5).length;
+      const nWatch = rated.filter(v => v.ov >= 2.5 && v.ov < 3.5).length;
+      const nLow = rated.filter(v => v.ov < 2.5).length;
+      const pct = x => rated.length ? `${Math.round(x / rated.length * 100)}%` : '0%';
+
+      document.getElementById('cQuality').innerHTML = `
+        <div class="metric-split">
+          <div class="metric-box">
+            <div class="mlabel"><span><i class="fas fa-stopwatch" style="margin-right:6px"></i>Central TAT (Speed)</span><span>out of 5</span></div>
+            <div class="mval ${rc(cT)}">${fmt(cT)}</div>
+            <div class="metric-track"><div class="metric-fill" style="width:${cT ? (cT / 5 * 100).toFixed(0) : 0}%;background:${cT >= 3.5 ? 'var(--teal)' : cT >= 2.5 ? 'var(--amber)' : 'var(--coral)'}"></div></div>
+          </div>
+          <div class="metric-box">
+            <div class="mlabel"><span><i class="fas fa-handshake" style="margin-right:6px"></i>Central Behaviour</span><span>out of 5</span></div>
+            <div class="mval ${rc(cB)}">${fmt(cB)}</div>
+            <div class="metric-track"><div class="metric-fill" style="width:${cB ? (cB / 5 * 100).toFixed(0) : 0}%;background:${cB >= 3.5 ? 'var(--teal)' : cB >= 2.5 ? 'var(--amber)' : 'var(--coral)'}"></div></div>
+          </div>
+        </div>
+        <div class="band-strip">
+          <div class="band-card good" data-band="good"><b>${nGood}</b><span>Good (${pct(nGood)})</span></div>
+          <div class="band-card watch" data-band="watch"><b>${nWatch}</b><span>Watch (${pct(nWatch)})</span></div>
+          <div class="band-card low" data-band="low"><b>${nLow}</b><span>Low (${pct(nLow)})</span></div>
+        </div>`;
+      document.querySelectorAll('#cQuality [data-band]').forEach(el => {
+        el.onclick = () => {
+          F.band = el.dataset.band;
+          document.getElementById('fBand').value = F.band;
+          apply();
+          showTab('t1');
+        };
+      });
+
+      // Service-wise rating bars (compact + Show all)
+      const svcs = serviceList(rows);
+      const svcItems = svcs.map(s => {
+        const sub = rows.filter(v => v.s === s);
+        const a = avg(sub.map(v => v.ov));
+        return {
+          label: `${s} (${sub.length})`,
+          v: a || 0,
+          text: fmt(a),
+          cls: a === null ? '' : a >= 3.5 ? 'a-retain' : a >= 2.5 ? 'a-improve' : 'a-replace',
+          click: () => setFilter('service', s)
+        };
+      }).sort((a, b) => b.v - a.v);
+      renderExpandableBars('cService', 'svcMoreWrap', 'svcMoreMeta', 'svcMoreBtn', 'service', svcItems, 'services');
+    }
+
+    function renderTopPerformers(rows) {
+      const list = rows
+        .filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st) && v.ov !== null && v.ov >= 3.5)
+        .sort((a, b) => (b.ov - a.ov) || ((b.cT ?? 0) - (a.cT ?? 0)))
+        .slice(0, 10);
+      document.getElementById('topHint').textContent = list.length
+        ? `Top ${list.length} active vendors scoring 3.5 or higher.`
+        : 'No active vendors scoring 3.5 or higher in this scope.';
+      document.getElementById('topBody').innerHTML = list.map(v => `<tr>
+        <td><b>${esc(v.v)}</b></td>
+        <td>${esc(v.s)}</td>
+        <td class="br">${esc(v.b)}</td>
+        <td>${esc(v.rg)}</td>
+        <td class="num" style="color:var(--text-secondary)">${fmt(v.cT)} / ${fmt(v.cB)}</td>
+        <td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td>
+      </tr>`).join('') || '<tr><td colspan="6" style="color:var(--text-secondary)">None</td></tr>';
     }
 
     const ACOL = {
@@ -1830,11 +2595,13 @@
       'Improve and watch': '#b7791f',
       'Replace vendor': '#c53030',
       'On hold – check': '#6c757d',
-      'Closed (inactive)': '#94a3b8',
+      'Closed (inactive)': '#9aa5b1',
       'Waiting for ratings': '#cbd5e1'
     };
 
-    function closeModal() { document.getElementById('modal').hidden = true; }
+    function closeModal() {
+      document.getElementById('modal').hidden = true;
+    }
 
     function openBranch(b) {
       const rows = data.filter(v => v.b === b);
@@ -1853,9 +2620,9 @@
       document.getElementById('mTitle').textContent = `${b} branch`;
       document.getElementById('mBody').innerHTML = `${warn}
         <div class="tg" style="margin-bottom:14px">
-          <div><span>Region</span><b style="font-size:15px">${esc(first.rg || '–')}</b></div>
-          <div><span>RLM</span><b style="font-size:15px">${esc(first.rlm || '–')}</b></div>
-          <div><span>ZLM</span><b style="font-size:15px">${esc(first.zlm || '–')}</b></div>
+          <div><span>Region</span><b>${esc(first.rg || '–')}</b></div>
+          <div><span>RLM</span><b>${esc(first.rlm || '–')}</b></div>
+          <div><span>ZLM</span><b>${esc(first.zlm || '–')}</b></div>
           <div><span>Vendors</span><b>${rows.length}</b></div>
           <div><span>Active</span><b>${act.length}</b></div>
           <div><span>Rating</span><b class="${rc(ov)}">${fmt(ov)}</b></div>
@@ -1879,17 +2646,17 @@
       document.getElementById('mClose').focus();
     }
 
-    function renderReplace() {
-      const list = data.filter(v => v.act === 'Replace vendor').sort((a, b) => (a.ov ?? 9) - (b.ov ?? 9));
+    function renderReplace(rows = data) {
+      const list = rows.filter(v => v.act === 'Replace vendor').sort((a, b) => (a.ov ?? 9) - (b.ov ?? 9));
       document.getElementById('replHint').textContent = list.length ? `${list.length} active vendor${list.length === 1 ? '' : 's'} score below 2.5. Lowest score first.` : 'No vendors need replacing right now.';
       document.getElementById('replBody').innerHTML = list.map(v => `<tr><td><b>${esc(v.v)}</b></td><td>${esc(v.s)}</td><td class="br">${esc(v.b)}</td><td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--text-secondary)">None</td></tr>';
     }
 
-    function renderCharts() {
+    function renderCharts(rows = data) {
       const ac = {};
-      data.forEach(v => ac[v.act] = (ac[v.act] || 0) + 1);
+      rows.forEach(v => ac[v.act] = (ac[v.act] || 0) + 1);
       const keys = Object.keys(ACOL).filter(k => ac[k]);
-      const tot = data.length || 1, C = 2 * Math.PI * 60;
+      const tot = rows.length || 1, C = 2 * Math.PI * 60;
       let off = 0;
       const segs = keys.map(k => {
         const len = ac[k] / tot * C;
@@ -1913,16 +2680,22 @@
       if (!t1) { renderDash(); renderAnalysis(); }
     }
 
-    function load(rows, label) {
-      data = build(rows);
+    function load(rows, label, opts = {}) {
+      rawRows = Array.isArray(rows) ? rows : [];
+      if (opts.fileName !== undefined) currentFileName = opts.fileName;
+      isLivePublished = !!opts.live;
+      data = build(rawRows);
       Object.keys(F).forEach(k => F[k] = '');
       F.one = false;
+      dashRegionVal = '';
+      dashServiceVal = '';
       document.getElementById('q').value = '';
       document.getElementById('fBand').value = '';
       document.getElementById('fOne').checked = false;
       populate();
       apply();
-      document.getElementById('src').textContent = label;
+      setSourceBadge(label, isLivePublished);
+      document.getElementById('publishBtn').disabled = rawRows.length === 0;
       if (!document.getElementById('v2').hidden) { renderDash(); renderAnalysis(); }
     }
 
@@ -1933,16 +2706,241 @@
         try {
           const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
           const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
-          load(rows, `Loaded ${file.name}: ${rows.length} vendors`);
+          load(rows, `Draft loaded: ${file.name} (${rows.length} vendors) — Click "Publish for Everyone" to share`, { fileName: file.name, live: false });
           saveData(rows, file.name);
         } catch (err) {
-          document.getElementById('src').textContent = 'Could not read file. Please upload a valid Excel or CSV file.';
+          setSourceBadge('Could not read file. Please upload a valid Excel or CSV file.', false);
         }
       };
       r.readAsArrayBuffer(file);
     }
 
-    // --- Local Storage Persistence (2-hour TTL) ---
+    // --- Shared Live Data Loader & Admin Publish Functions ---
+    function formatTimestamp(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    async function fetchPublishedData() {
+      const candidates = [];
+      if (CLOUD_CONFIG.liveDataUrl) {
+        candidates.push({ url: CLOUD_CONFIG.liveDataUrl, headers: CLOUD_CONFIG.jsonBinAccessKey ? { 'X-Access-Key': CLOUD_CONFIG.jsonBinAccessKey } : {} });
+      }
+      if (CLOUD_CONFIG.staticJsonUrl && window.location.protocol.startsWith('http')) {
+        const sep = CLOUD_CONFIG.staticJsonUrl.includes('?') ? '&' : '?';
+        candidates.push({ url: `${CLOUD_CONFIG.staticJsonUrl}${sep}t=${Date.now()}`, headers: {} });
+      }
+
+      for (const c of candidates) {
+        try {
+          const res = await fetch(c.url, { headers: c.headers, cache: 'no-store' });
+          if (!res.ok) continue;
+          const text = await res.text();
+          let rows = [], fileName = 'Published Scorecard', updatedAt = '';
+          if (text.trim().startsWith('{') || text.trim().startsWith('[')) {
+            const parsed = JSON.parse(text);
+            const payload = parsed.record ? parsed.record : parsed;
+            if (Array.isArray(payload)) {
+              rows = payload;
+            } else if (payload && Array.isArray(payload.rows)) {
+              rows = payload.rows;
+              fileName = payload.fileName || fileName;
+              updatedAt = payload.updatedAt || '';
+            }
+          } else {
+            // Support published Google Sheets CSV URLs automatically
+            const wb = XLSX.read(text, { type: 'string' });
+            rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+          }
+
+          if (rows.length > 0) {
+            const dt = formatTimestamp(updatedAt);
+            const label = `Live · ${rows.length} vendors${dt ? ` · Updated ${dt}` : ''}`;
+            load(rows, label, { fileName, live: true });
+            document.getElementById('refreshLive').hidden = false;
+            return true;
+          }
+        } catch (e) {
+          // Silently continue to next source
+        }
+      }
+      return false;
+    }
+
+    function buildPublishPayload() {
+      return {
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        fileName: currentFileName || 'vendor_scorecard.xlsx',
+        count: rawRows.length,
+        rows: rawRows
+      };
+    }
+
+    function showPubStatus(type, msg) {
+      const box = document.getElementById('pubStatus');
+      box.className = `status-banner ${type}`;
+      box.innerHTML = `<i class="fas ${type === 'ok' ? 'fa-circle-check' : type === 'err' ? 'fa-circle-exclamation' : 'fa-spinner fa-spin'}" style="margin-top:2px"></i><span>${msg}</span>`;
+      box.hidden = false;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin);
+    }
+
+    function openPublishModal() {
+      if (!rawRows.length) return;
+      document.getElementById('pubStatus').hidden = true;
+      try {
+        const savedGh = JSON.parse(localStorage.getItem('scorecard.ghCfg') || '{}');
+        document.getElementById('ghRepo').value = savedGh.repo || CLOUD_CONFIG.githubRepo || '';
+        document.getElementById('ghBranch').value = savedGh.branch || CLOUD_CONFIG.githubBranch || 'main';
+        document.getElementById('ghPath').value = savedGh.path || CLOUD_CONFIG.githubFilePath || 'vendors_data.json';
+        document.getElementById('ghToken').value = savedGh.token || '';
+
+        const savedJb = JSON.parse(localStorage.getItem('scorecard.jbCfg') || '{}');
+        document.getElementById('jbBinId').value = savedJb.binId || '';
+        document.getElementById('jbKey').value = savedJb.key || '';
+      } catch (e) {}
+      document.getElementById('pubModal').hidden = false;
+    }
+
+    function closePublishModal() {
+      document.getElementById('pubModal').hidden = true;
+    }
+
+    async function publishToGitHub() {
+      const repo = document.getElementById('ghRepo').value.trim();
+      const branch = document.getElementById('ghBranch').value.trim() || 'main';
+      const path = document.getElementById('ghPath').value.trim().replace(/^\/+/, '') || 'vendors_data.json';
+      const token = document.getElementById('ghToken').value.trim();
+      const remember = document.getElementById('ghRemember').checked;
+
+      if (!repo || !repo.includes('/') || !token) {
+        showPubStatus('err', 'Please enter a valid GitHub repository (owner/repo) and Personal Access Token.');
+        return;
+      }
+
+      if (remember) {
+        try { localStorage.setItem('scorecard.ghCfg', JSON.stringify({ repo, branch, path, token })); } catch (e) {}
+      } else {
+        try { localStorage.removeItem('scorecard.ghCfg'); } catch (e) {}
+      }
+
+      const btn = document.getElementById('ghPublishBtn');
+      btn.disabled = true;
+      showPubStatus('info', `Publishing ${rawRows.length} vendors to ${esc(repo)} (${esc(path)})...`);
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        // Step 1: Check if file exists to retrieve its SHA
+        let sha = null;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        } else if (getRes.status !== 404) {
+          const errData = await getRes.json().catch(() => ({}));
+          throw new Error(errData.message || `GitHub check failed (${getRes.status})`);
+        }
+
+        // Step 2: Commit updated JSON
+        const payloadStr = JSON.stringify(buildPublishPayload());
+        const body = {
+          message: `Update Legal Vendor Scorecard (${rawRows.length} vendors)`,
+          content: utf8ToBase64(payloadStr),
+          branch
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `GitHub publish failed (${putRes.status})`);
+        }
+
+        const dt = formatTimestamp(new Date().toISOString());
+        setSourceBadge(`Live · ${rawRows.length} vendors · Published ${dt}`, true);
+        document.getElementById('refreshLive').hidden = false;
+        showPubStatus('ok', `Published successfully! Netlify will automatically deploy <b>${esc(path)}</b> in ~20 seconds so all viewers see the updated scorecard without uploading anything.`);
+      } catch (err) {
+        showPubStatus('err', `Publish failed: ${esc(err.message)}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function publishToJsonBin() {
+      const binId = document.getElementById('jbBinId').value.trim();
+      const key = document.getElementById('jbKey').value.trim();
+      const remember = document.getElementById('jbRemember').checked;
+
+      if (!binId || !key) {
+        showPubStatus('err', 'Please enter both your JSONBin Bin ID and X-Master-Key.');
+        return;
+      }
+
+      if (remember) {
+        try { localStorage.setItem('scorecard.jbCfg', JSON.stringify({ binId, key })); } catch (e) {}
+      } else {
+        try { localStorage.removeItem('scorecard.jbCfg'); } catch (e) {}
+      }
+
+      const btn = document.getElementById('jbPublishBtn');
+      btn.disabled = true;
+      showPubStatus('info', `Pushing ${rawRows.length} vendors to JSONBin...`);
+
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': key
+          },
+          body: JSON.stringify(buildPublishPayload())
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `JSONBin update failed (${res.status})`);
+        }
+
+        const readUrl = `https://api.jsonbin.io/v3/b/${binId}/latest?meta=false`;
+        document.getElementById('jbSnippet').textContent = `liveDataUrl: '${readUrl}',`;
+        document.getElementById('jbSnippetWrap').hidden = false;
+        setSourceBadge(`Live · ${rawRows.length} vendors · Synced instantly`, true);
+        showPubStatus('ok', 'Pushed live! Every viewer refreshing the portal sees the new scorecard immediately.');
+      } catch (err) {
+        showPubStatus('err', `Sync failed: ${esc(err.message)}`);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function downloadPublishedJson() {
+      const blob = new Blob([JSON.stringify(buildPublishPayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vendors_data.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showPubStatus('ok', 'Downloaded <b>vendors_data.json</b>. Upload it to the root folder of your GitHub repo and Netlify will share it with everyone automatically.');
+    }
+
+    // --- Local Storage Persistence (2-hour TTL for Admin Drafts) ---
     const KEY = 'vendorScorecard.v1', TTL = 2 * 60 * 60 * 1000;
     function saveData(rows, name) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), name, rows })); } catch (e) {} }
     function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
@@ -1951,7 +2949,7 @@
         const j = JSON.parse(localStorage.getItem(KEY) || 'null');
         if (j && Date.now() - j.t < TTL && j.rows && j.rows.length) {
           saveData(j.rows, j.name);
-          load(j.rows, `Restored ${j.name} (${j.rows.length} vendors)`);
+          load(j.rows, `Local draft: ${j.name} (${j.rows.length} vendors)`, { fileName: j.name, live: false });
           return true;
         }
         if (j) clearSaved();
@@ -1963,7 +2961,7 @@
     function setRegion(rg) { F.region = rg; populate(); apply(); showTab('t1'); }
 
     // --- Initialize Page ---
-    window.addEventListener('DOMContentLoaded', function () {
+    window.addEventListener('DOMContentLoaded', async function () {
       const savedTheme = localStorage.getItem('portalTheme');
       if (savedTheme) setTheme(savedTheme);
 
@@ -1985,7 +2983,50 @@
       ['t1', 't2'].forEach(t => document.getElementById(t).onclick = () => showTab(t));
       document.getElementById('mClose').onclick = closeModal;
       document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+      document.getElementById('pubClose').onclick = closePublishModal;
+      document.getElementById('pubModal').onclick = e => { if (e.target.id === 'pubModal') closePublishModal(); };
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeModal(); closePublishModal(); }
+      });
+
+      // Admin Mode toggle & Publish modal tabs
+      document.getElementById('adminToggle').onclick = () => setAdminMode(!isAdminMode);
+      document.getElementById('publishBtn').onclick = openPublishModal;
+      document.getElementById('ghPublishBtn').onclick = publishToGitHub;
+      document.getElementById('jbPublishBtn').onclick = publishToJsonBin;
+      document.getElementById('dlJsonBtn').onclick = downloadPublishedJson;
+      document.getElementById('refreshLive').onclick = async () => {
+        setSourceBadge('Refreshing published data...', false);
+        const ok = await fetchPublishedData();
+        if (!ok) setSourceBadge('Could not reach live data source.', false);
+      };
+
+      document.querySelectorAll('.ptab').forEach(btn => {
+        btn.onclick = () => {
+          const target = btn.dataset.ptab;
+          document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('active', b === btn));
+          ['gh', 'jb', 'dl'].forEach(id => { document.getElementById(`ptab-${id}`).hidden = id !== target; });
+          document.getElementById('pubStatus').hidden = true;
+        };
+      });
+
+      // Overview scope filters & compact branch sort pills
+      document.getElementById('dashRegion').onchange = e => { dashRegionVal = e.target.value; renderDash(); renderAnalysis(); };
+      document.getElementById('dashService').onchange = e => { dashServiceVal = e.target.value; renderDash(); renderAnalysis(); };
+      document.getElementById('dashReset').onclick = () => { dashRegionVal = ''; dashServiceVal = ''; renderDash(); renderAnalysis(); };
+
+      document.getElementById('bSortCount').onclick = function () {
+        branchSort = 'count';
+        this.classList.add('active');
+        document.getElementById('bSortRisk').classList.remove('active');
+        renderDash();
+      };
+      document.getElementById('bSortRisk').onclick = function () {
+        branchSort = 'risk';
+        this.classList.add('active');
+        document.getElementById('bSortCount').classList.remove('active');
+        renderDash();
+      };
 
       ['fBranch', 'fService', 'fStatus', 'fAction'].forEach((id, i) => {
         const k = ['branch', 'service', 'status', 'action'][i];
@@ -2040,15 +3081,24 @@
 
       document.getElementById('prev').onclick = () => { page--; renderTable(); };
       document.getElementById('next').onclick = () => { page++; renderTable(); };
-      document.getElementById('clr').onclick = () => {
+      document.getElementById('clr').onclick = async () => {
         clearSaved();
-        load([], 'Saved data cleared. Upload your Excel file to start.');
+        const reloadedLive = await fetchPublishedData();
+        if (!reloadedLive) load([], 'Saved draft cleared. Upload your Excel file to start.', { fileName: '', live: false });
       };
 
       document.getElementById('file').onchange = e => { handleUpload(e.target.files[0]); e.target.value = ''; };
       document.getElementById('fileEmpty').onchange = e => { handleUpload(e.target.files[0]); e.target.value = ''; };
 
-      if (!restore()) load([], 'No data yet. Upload your Excel file to start.');
+      // Startup: load live published data for everyone automatically
+      const urlAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+      const loadedLive = await fetchPublishedData();
+      if (loadedLive) {
+        setAdminMode(urlAdmin);
+      } else {
+        setAdminMode(true);
+        if (!restore()) load([], 'No data published yet. Upload Excel & click "Publish for Everyone".', { fileName: '', live: false });
+      }
     });
   </script>
 </body>
