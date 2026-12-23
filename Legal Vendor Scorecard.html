@@ -212,6 +212,33 @@ thead th{position:sticky;top:0;z-index:2}
 /* headings and header in two rows at most */
 th{max-width:150px;line-height:1.25}
 @media (min-width:1280px){.top{flex-wrap:nowrap}th{max-width:170px}}
+/* theme: blue header band with coloured accents */
+body{background:#F2F6FA}
+.head{background:#FFFFFF;border-bottom:1px solid #DDE6EE;box-shadow:0 2px 10px rgba(10,94,150,.06)}
+.top{background:linear-gradient(90deg,#0A5E96 0%,#0E86B0 100%);color:#FFFFFF;border-radius:16px;padding:14px 20px;margin:4px 0 10px;align-items:center}
+.top h1{color:#FFFFFF;font-size:22px}
+.top .sub{color:rgba(255,255,255,.82)}
+.top .btn{background:#FFFFFF;color:#0A5E96;border-color:#FFFFFF}
+.top .btn.ghost{background:rgba(255,255,255,.14);color:#FFFFFF;border-color:rgba(255,255,255,.4)}
+.top .seg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.top .seg button{color:rgba(255,255,255,.88)}
+.top .seg button[aria-selected="true"]{background:#FFFFFF;color:#0A5E96}
+.btn{background:#0A5E96;border-color:#0A5E96;color:#FFFFFF}
+.btn.ghost{background:#FFFFFF;color:#0A5E96;border-color:#B9CCDB}
+.btn:disabled{opacity:.45;cursor:default}
+.seg button[aria-selected="true"]{background:#0A5E96;color:#FFFFFF}
+.panel,.kpi{border-radius:16px;box-shadow:0 1px 2px rgba(10,94,150,.05)}
+.kpis .kpi:nth-child(1)::before{background:#0E86B0}
+.kpis .kpi:nth-child(2)::before{background:#2E9E5B}
+.kpis .kpi:nth-child(3)::before{background:#F28C28}
+.kpis .kpi:nth-child(4)::before{background:#6B4FBB}
+.kpis .kpi:nth-child(5)::before{background:#0E86B0}
+.kpis .kpi:nth-child(6)::before{background:#0A5E96}
+.kpi.alert::before{background:#B23B3B !important}
+.sechead{border-bottom-color:#CFE0EC}
+.sechead h3,h1,.dhead h2{color:#0A5E96}
+.insights li{background:#EAF4FA}
+.tg div{background:#EEF5FA}
 </style>
 </head>
 <body>
@@ -222,9 +249,10 @@ th{max-width:150px;line-height:1.25}
       <h1>Legal Vendor Scorecard</h1>
       <p class="sub" id="src">Showing sample data</p>
     </div>
-    <div class="bar" style="margin:0">
+    <div class="bar" style="margin:0"><button class="btn ghost" id="back" disabled>&larr; Back</button>
       <label class="btn ghost" style="cursor:pointer">Upload your file<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label>
       <button class="btn ghost" id="tpl">Download template</button>
+      <button class="btn ghost" id="clr">Clear saved data</button>
       <div class="seg" role="tablist">
         <button id="t1" role="tab" aria-selected="true">Vendor list</button>
         <button id="t2" role="tab" aria-selected="false">Overview</button>
@@ -548,7 +576,16 @@ function renderCharts(branches,sc,all){
 
 }
 
-function showTab(id){
+let curTab='t1';const navStack=[];
+function goBack(){
+  if(!document.getElementById('modal').hidden){closeModal();return}
+  const prev=navStack.pop();
+  if(prev)showTab(prev,true);
+}
+function showTab(id,back){
+  if(!back&&curTab!==id)navStack.push(curTab);
+  curTab=id;
+  document.getElementById('back').disabled=!navStack.length;
   const t1=id==='t1';
   document.getElementById('v1').hidden=!t1;
   document.getElementById('v2').hidden=t1;
@@ -567,6 +604,7 @@ function load(rows,label){
 
 ['t1','t2'].forEach(t=>document.getElementById(t).onclick=()=>showTab(t));
 document.getElementById('mClose').onclick=closeModal;
+document.getElementById('back').onclick=goBack;
 document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 ['fBranch','fService','fStatus','fAction'].forEach((id,i)=>{
@@ -591,6 +629,7 @@ document.getElementById('exp').onclick=()=>{
 };
 document.getElementById('prev').onclick=()=>{page--;renderTable()};
 document.getElementById('next').onclick=()=>{page++;renderTable()};
+document.getElementById('clr').onclick=()=>{clearSaved();load([],'Saved data cleared. Upload your Excel file to start.')};
 document.getElementById('tpl').onclick=()=>{
   const wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Vendor','Service','Branch','Region','RLM','ZLM','Status','Central TAT','Central Behaviour']]),'Vendors');
@@ -603,11 +642,23 @@ document.getElementById('file').onchange=e=>{
     const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
     const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
     load(rows,`Loaded ${f.name}: ${rows.length} vendors`);
+    saveData(rows,f.name);
   };
   r.readAsArrayBuffer(f);
 };
 
-load([],'No data yet. Upload your Excel file to start.');
+const KEY='vendorScorecard.v1',TTL=2*60*60*1000;
+function saveData(rows,name){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),name,rows}))}catch(e){}}
+function clearSaved(){try{localStorage.removeItem(KEY)}catch(e){}}
+function restore(){
+  try{
+    const j=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(j&&Date.now()-j.t<TTL&&j.rows&&j.rows.length){saveData(j.rows,j.name);load(j.rows,`Restored ${j.name} (${j.rows.length} vendors). Upload a new file to replace it.`);return true}
+    if(j)clearSaved();
+  }catch(e){}
+  return false;
+}
+if(!restore())load([],'No data yet. Upload your Excel file to start.');
 </script>
 </body>
 </html>
