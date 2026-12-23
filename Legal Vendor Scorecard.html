@@ -330,7 +330,7 @@
       justify-content: space-between;
       gap: 12px 20px;
       padding: 12px 20px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .workspace-left {
@@ -398,6 +398,39 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
+    }
+
+    /* --- Draft Notice Banner (Admin Only) --- */
+    .draft-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      border-radius: var(--border-radius);
+      background: var(--amber-bg);
+      border: 1px solid rgba(183, 121, 31, 0.32);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+
+    .draft-banner[hidden] {
+      display: none !important;
+    }
+
+    .draft-banner-msg {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+    }
+
+    .draft-banner-msg i {
+      color: var(--amber);
+      font-size: 16px;
+      flex-shrink: 0;
     }
 
     /* --- Portal Buttons --- */
@@ -1530,6 +1563,48 @@
     .status-banner.info { background: var(--primary-light); color: var(--primary-dark); }
     .theme-dark .status-banner.info { background: rgba(207, 216, 220, 0.14); color: var(--primary-light); }
 
+    .diag-box {
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+
+    .diag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .diag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .diag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+    }
+
+    .diag-pill.ok {
+      background: var(--teal-bg);
+      color: var(--teal);
+    }
+
     .code-snippet {
       background: var(--sidebar-hover);
       border: 1px solid var(--sidebar-border);
@@ -1653,6 +1728,9 @@
     </div>
   </div>
 
+  <!-- Hidden File Input (triggered reliably by button click across all browsers) -->
+  <input type="file" id="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="position:fixed;left:-9999px;top:-9999px;opacity:0;width:1px;height:1px" />
+
   <!-- Main Container -->
   <div class="container">
     <div class="main" id="mainContent">
@@ -1672,10 +1750,9 @@
         </div>
 
         <div class="workspace-actions">
-          <label class="primary-button admin-only" id="uploadWrap" style="cursor:pointer" hidden>
+          <button type="button" class="primary-button admin-only" id="uploadBtn" hidden>
             <i class="fas fa-upload"></i> Upload Excel / CSV
-            <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden />
-          </label>
+          </button>
           <button type="button" class="ghost-button" id="refreshLive" title="Reload latest published data">
             <i class="fas fa-arrows-rotate"></i> Refresh
           </button>
@@ -1689,6 +1766,17 @@
             <i class="fas fa-lock"></i> <span>Admin</span>
           </button>
         </div>
+      </div>
+
+      <!-- Admin Local Draft Notice Banner -->
+      <div id="draftBanner" class="draft-banner" hidden>
+        <div class="draft-banner-msg">
+          <i class="fas fa-circle-info"></i>
+          <span id="draftBannerText"></span>
+        </div>
+        <button type="button" class="primary-button" id="draftPublishNow">
+          <i class="fas fa-cloud-arrow-up"></i> Publish for Everyone
+        </button>
       </div>
 
       <!-- VENDOR LIST TAB -->
@@ -1942,15 +2030,26 @@
 
   <!-- PUBLISH FOR EVERYONE MODAL (ADMIN CLOUD SYNC) -->
   <div id="pubModal" class="modal" hidden>
-    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pubTitle" style="max-width:680px">
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="pubTitle" style="max-width:700px">
       <div class="dhead">
         <h2 id="pubTitle"><i class="fas fa-cloud-arrow-up" style="color:var(--primary);margin-right:8px"></i>Publish Scorecard for Everyone</h2>
         <button type="button" class="ghost-button" id="pubClose"><i class="fas fa-xmark"></i> Close</button>
       </div>
 
-      <p class="hint" style="margin-bottom:14px">
-        Once published, every visitor opening this scorecard automatically sees the latest data in read-only Viewer Mode—no one else needs to upload Excel.
+      <p class="hint" style="margin-bottom:12px">
+        Uploading an Excel file inside your browser only creates a local preview. Publish it using one of the options below so every visitor automatically sees the latest scorecard in read-only Viewer Mode.
       </p>
+
+      <!-- Live Hosted File Diagnostics -->
+      <div class="diag-box">
+        <div class="diag-head">
+          <span><i class="fas fa-server" style="color:var(--primary);margin-right:6px"></i>Live Server Data Status</span>
+          <button type="button" class="ghost-button" id="recheckLiveBtn" style="padding:4px 10px;min-height:28px;font-size:12px">
+            <i class="fas fa-arrows-rotate"></i> Check Now
+          </button>
+        </div>
+        <div id="liveCheckBox" class="diag-list"></div>
+      </div>
 
       <div class="pub-tabs" role="tablist">
         <button type="button" class="ptab active" data-ptab="dl"><i class="fas fa-file-excel"></i> Direct Excel (Easiest)</button>
@@ -1961,7 +2060,7 @@
       <!-- Tab 1: Direct Excel Upload to GitHub (No Token Needed) -->
       <div id="ptab-dl">
         <p class="form-help" style="margin-bottom:14px">
-          <b>Sabse aasan tareeka:</b> Apni Excel file ka naam <b>vendors.xlsx</b> rakhein (ya neeche se download karein) aur use apne GitHub repository ke root folder (jahan <code>index.html</code> hai) mein upload/replace kar dein. Netlify ~20 seconds mein sabhi viewers ko automatic updated scorecard dikha dega.
+          <b>Easiest method (No token required):</b> Download <b>vendors.xlsx</b> below (or rename your own Excel file to <code>vendors.xlsx</code>) and upload or replace it in the root folder of your GitHub repository alongside <code>index.html</code>. Netlify will deploy it in ~20 seconds and every visitor will automatically see the updated data.
         </p>
         <div style="display:flex;flex-wrap:wrap;gap:10px">
           <button type="button" class="primary-button" id="dlExcelBtn">
@@ -1978,7 +2077,7 @@
         <div class="form-grid">
           <div class="form-group">
             <label for="ghRepo">GitHub Repository (owner/repo)</label>
-            <input type="text" id="ghRepo" class="form-input" placeholder="e.g. ranjeetverma/collateral-portal" />
+            <input type="text" id="ghRepo" class="form-input" placeholder="e.g. username/collateral-portal" />
           </div>
           <div class="form-group">
             <label for="ghBranch">Branch</label>
@@ -1996,10 +2095,10 @@
           </div>
         </div>
         <label class="chk" style="margin-bottom:12px">
-          <input type="checkbox" id="ghRemember" checked /> Save repo &amp; token on this device only (so next upload is 1-click)
+          <input type="checkbox" id="ghRemember" checked /> Save repository and token on this device only (enables 1-click publishing)
         </label>
         <p class="form-help" style="margin-bottom:14px">
-          Publishing commits <b>vendors_data.json</b> straight to your GitHub repo from any phone or laptop. Netlify auto-deploys in ~20 seconds and all viewers automatically load it.
+          Publishing commits <b>vendors_data.json</b> directly to your GitHub repository from any phone or laptop. Netlify auto-deploys in ~20 seconds and all visitors automatically load the latest scorecard.
         </p>
         <button type="button" class="primary-button" id="ghPublishBtn">
           <i class="fas fa-rocket"></i> Publish Live to GitHub Now
@@ -2019,10 +2118,10 @@
           </div>
         </div>
         <label class="chk" style="margin-bottom:10px">
-          <input type="checkbox" id="jbRemember" checked /> Remember Bin ID &amp; Key on this device
+          <input type="checkbox" id="jbRemember" checked /> Remember Bin ID and Key on this device
         </label>
         <p class="form-help" style="margin-bottom:12px">
-          Updates data in <b>1 second</b> without waiting for Netlify to rebuild. Create a free public bin at jsonbin.io, paste its URL into <code>CLOUD_CONFIG.liveDataUrl</code> in this HTML file once, and push anytime from here.
+          Updates live data in <b>1 second</b> without waiting for a Netlify rebuild. Create a free public bin at jsonbin.io, paste its URL into <code>CLOUD_CONFIG.liveDataUrl</code> in this HTML file once, and push updates anytime from here.
         </p>
         <button type="button" class="primary-button" id="jbPublishBtn">
           <i class="fas fa-bolt"></i> Push Instant Update
@@ -2066,20 +2165,18 @@
 
   <script>
     // =========================================================================
-    // CLOUD / SHARED DATA CONFIGURATION (Edit once if using JSONBin / GSheet)
+    // CLOUD / SHARED DATA CONFIGURATION
     // =========================================================================
-    // Viewers automatically load data in this priority order:
-    //   1. CLOUD_CONFIG.liveDataUrl    (Optional: JSONBin public URL or Published Google Sheet CSV)
-    //   2. CLOUD_CONFIG.staticExcelUrl ('./vendors.xlsx' directly in your GitHub/Netlify repo)
-    //   3. CLOUD_CONFIG.staticJsonUrl  ('./vendors_data.json' fallback in your GitHub/Netlify repo)
-    //   4. Local browser draft (localStorage)
+    // Viewers automatically check and load live data in this order:
+    //   1. CLOUD_CONFIG.liveDataUrl (Optional: Google Sheet Published CSV or JSONBin URL)
+    //   2. Hosted repo files: /vendors.xlsx, ./vendors.xlsx, /Vendors.xlsx, /vendors_data.json, /vendors.csv
+    //      (If both Excel and JSON exist, the most recently updated file is loaded automatically)
+    //   3. Local Admin browser draft (localStorage)
     const CLOUD_CONFIG = {
       adminPassword: 'Admin@123', // Change this password before uploading to GitHub
-      staticExcelUrl: './vendors.xlsx', // Upload vendors.xlsx directly to GitHub repo root
-      staticJsonUrl: './vendors_data.json',
-      liveDataUrl: '',        // Optional: e.g. 'https://api.jsonbin.io/v3/b/YOUR_BIN_ID/latest?meta=false' or Google Sheet CSV URL
-      jsonBinAccessKey: '',   // Optional: only if using a private JSONBin read key
-      githubRepo: '',         // Optional default: 'username/repo-name'
+      liveDataUrl: '',            // Optional: Published Google Sheet CSV URL or JSONBin public URL
+      jsonBinAccessKey: '',       // Optional: only if using a private JSONBin read key
+      githubRepo: '',             // Optional default: 'username/repo-name'
       githubBranch: 'main',
       githubFilePath: 'vendors_data.json'
     };
@@ -2107,12 +2204,25 @@
 
     let data = [], view = [], page = 0;
     let rawRows = [], currentFileName = '', isLivePublished = false, isAdminMode = false;
+    let lastLiveDiagnostics = [];
     let dashRegionVal = '', dashServiceVal = '';
     let branchSort = 'count';
     const expandedLists = { branch: false, risk: false, service: false, rlm: false, zlm: false };
     const COMPACT_LIMIT = 8;
     const PER = 50;
     const F = { rlm:'', zlm:'', region:'', branch:'', service:'', status:'', action:'', q:'', band:'', one:false };
+
+    function updateDraftBanner() {
+      const banner = document.getElementById('draftBanner');
+      const txt = document.getElementById('draftBannerText');
+      if (!banner || !txt) return;
+      if (isAdminMode && rawRows.length > 0 && !isLivePublished) {
+        txt.textContent = `Local preview loaded (${rawRows.length} vendors${currentFileName ? ` from ${currentFileName}` : ''}). Other visitors cannot see this yet — publish it to make it live for everyone.`;
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
+    }
 
     function setAdminMode(on) {
       isAdminMode = !!on;
@@ -2128,6 +2238,7 @@
           : '<i class="fas fa-lock"></i> <span>Admin</span>';
       }
       document.getElementById('publishBtn').disabled = rawRows.length === 0;
+      updateDraftBanner();
     }
 
     function openAdminModal() {
@@ -2151,40 +2262,101 @@
       el.innerHTML = live ? `<span class="live-dot"></span><span>${esc(text)}</span>` : esc(text);
     }
 
+    // --- Resilient Excel/CSV Sheet Parser (Handles title rows, blank sheets & trimmed headers) ---
+    function parseSheetRows(sheet) {
+      const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+      if (!matrix.length) return [];
+      const headerKeywords = ['vendor', 'firm', 'branch', 'service', 'region', 'rlm', 'zlm', 'status', 'tat', 'behaviour', 'behavior', 'rating'];
+      let headerIdx = 0;
+      let bestScore = -1;
+      const scanLimit = Math.min(matrix.length, 15);
+      for (let i = 0; i < scanLimit; i++) {
+        const row = matrix[i];
+        if (!Array.isArray(row)) continue;
+        let score = 0;
+        row.forEach(cell => {
+          const val = String(cell ?? '').trim().toLowerCase();
+          if (val && headerKeywords.some(k => val === k || val.includes(k))) score++;
+        });
+        if (score > bestScore && score >= 2) {
+          bestScore = score;
+          headerIdx = i;
+        }
+      }
+      const headers = matrix[headerIdx].map((h, idx) => {
+        const clean = String(h ?? '').trim();
+        return clean || `Column_${idx + 1}`;
+      });
+      const out = [];
+      for (let r = headerIdx + 1; r < matrix.length; r++) {
+        const line = matrix[r];
+        if (!Array.isArray(line)) continue;
+        const hasValue = line.some(cell => String(cell ?? '').trim() !== '');
+        if (!hasValue) continue;
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = line[idx] !== undefined ? line[idx] : '';
+        });
+        out.push(obj);
+      }
+      return out;
+    }
+
+    function extractRowsFromWorkbook(wb) {
+      for (const name of wb.SheetNames) {
+        const sheet = wb.Sheets[name];
+        if (!sheet) continue;
+        const rows = parseSheetRows(sheet);
+        if (rows.length > 0) return rows;
+      }
+      return [];
+    }
+
     function pickCol(row, names) {
       const keys = Object.keys(row);
+      const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
       for (const n of names) {
-        const target = n.toLowerCase().replace(/\s+/g, '');
-        const found = keys.find(k => k.toLowerCase().replace(/\s+/g, '') === target);
-        if (found && row[found] !== undefined && row[found] !== '') return row[found];
+        const target = norm(n);
+        const found = keys.find(k => norm(k) === target);
+        if (found && row[found] !== undefined && String(row[found]).trim() !== '') return row[found];
       }
       return '';
     }
 
     function build(rows) {
-      const cleanRows = rows.filter(r => pickCol(r, ['Vendor', 'Vendor Name']) || pickCol(r, ['Branch']) || pickCol(r, ['Service']));
+      const VENDOR_COLS = ['Vendor', 'Vendor Name', 'Firm', 'Firm Name', 'Advocate', 'Advocate Name', 'Lawyer', 'Lawyer Name', 'Name'];
+      const SERVICE_COLS = ['Service', 'Service Type', 'Legal Service', 'Category', 'Work Type'];
+      const BRANCH_COLS = ['Branch', 'Branch Name', 'Location', 'City', 'Hub'];
+      const REGION_COLS = ['Region', 'Region Name', 'State', 'Zone'];
+      const RLM_COLS = ['RLM', 'RLM Name', 'Regional Legal Manager'];
+      const ZLM_COLS = ['ZLM', 'ZLM Name', 'Zonal Legal Manager'];
+      const STATUS_COLS = ['Status', 'Vendor Status', 'Active Status', 'Empanelment Status'];
+      const TAT_COLS = ['Central TAT', 'TAT', 'TAT Rating', 'TAT Score', 'Speed', 'Turnaround Time'];
+      const BEH_COLS = ['Central Behaviour', 'Central Behavior', 'Behaviour', 'Behavior', 'Behaviour Rating', 'Behavior Rating', 'Behaviour Score', 'Behavior Score'];
+
+      const cleanRows = rows.filter(r => pickCol(r, VENDOR_COLS) || pickCol(r, BRANCH_COLS) || pickCol(r, SERVICE_COLS));
       const bc = {};
       cleanRows.forEach(r => {
-        const b = String(pickCol(r, ['Branch']) || 'Unassigned').trim();
+        const b = String(pickCol(r, BRANCH_COLS) || 'Unassigned').trim();
         bc[b] = (bc[b] || 0) + 1;
       });
       return cleanRows.map(r => {
-        const cT = num(pickCol(r, ['Central TAT', 'TAT', 'Speed']));
-        const cB = num(pickCol(r, ['Central Behaviour', 'Central Behavior', 'Behaviour', 'Behavior']));
+        const cT = num(pickCol(r, TAT_COLS));
+        const cB = num(pickCol(r, BEH_COLS));
         const ov = avg([cT, cB]);
-        const st = String(pickCol(r, ['Status']) || 'Active').trim();
-        const b = String(pickCol(r, ['Branch']) || 'Unassigned').trim();
+        const st = String(pickCol(r, STATUS_COLS) || 'Active').trim();
+        const b = String(pickCol(r, BRANCH_COLS) || 'Unassigned').trim();
         let act;
         if (/inactive|terminat/i.test(st)) act = 'Closed (inactive)';
         else if (/hold/i.test(st)) act = 'On hold – check';
         else if (ov === null) act = 'Waiting for ratings';
         else act = ov < 2.5 ? 'Replace vendor' : ov < 3.5 ? 'Improve and watch' : 'Keep';
         return {
-          rg: String(pickCol(r, ['Region']) || '').trim(),
-          rlm: String(pickCol(r, ['RLM']) || '').trim(),
-          zlm: String(pickCol(r, ['ZLM']) || '').trim(),
-          v: String(pickCol(r, ['Vendor', 'Vendor Name']) || 'Unnamed Vendor').trim(),
-          s: String(pickCol(r, ['Service']) || '').trim(),
+          rg: String(pickCol(r, REGION_COLS) || '').trim(),
+          rlm: String(pickCol(r, RLM_COLS) || '').trim(),
+          zlm: String(pickCol(r, ZLM_COLS) || '').trim(),
+          v: String(pickCol(r, VENDOR_COLS) || 'Unnamed Vendor').trim(),
+          s: String(pickCol(r, SERVICE_COLS) || '').trim(),
           b,
           st,
           bc: bc[b] || 1,
@@ -2440,7 +2612,7 @@
       const riskWrap = document.getElementById('riskMoreWrap');
       const riskHint = document.getElementById('riskHint');
       if (!single.length) {
-        riskHint.textContent = 'Great! Every branch in this scope has at least 2 backup vendors.';
+        riskHint.textContent = 'Every branch in this scope has at least 2 backup vendors.';
         riskEl.innerHTML = '<div style="padding:18px;border-radius:10px;background:var(--teal-bg);color:var(--teal);font-weight:600;font-size:13px"><i class="fas fa-circle-check" style="margin-right:8px"></i>Zero single-vendor dependency risks.</div>';
         riskWrap.hidden = true;
       } else {
@@ -2606,7 +2778,6 @@
         };
       });
 
-      // Service-wise rating bars (compact + Show all)
       const svcs = serviceList(rows);
       const svcItems = svcs.map(s => {
         const sub = rows.filter(v => v.s === s);
@@ -2746,26 +2917,48 @@
       apply();
       setSourceBadge(label, isLivePublished);
       document.getElementById('publishBtn').disabled = rawRows.length === 0;
+      updateDraftBanner();
       if (!document.getElementById('v2').hidden) { renderDash(); renderAnalysis(); }
     }
 
     function handleUpload(file) {
       if (!isAdminMode || !file) return;
+      if (typeof XLSX === 'undefined') {
+        setSourceBadge('Excel library failed to load. Please check your internet connection and refresh.', false);
+        return;
+      }
+      setSourceBadge(`Reading ${file.name}...`, false);
+      const isCsv = /\.csv$/i.test(file.name);
       const r = new FileReader();
+      r.onerror = () => {
+        setSourceBadge(`Unable to read ${file.name}. Please try selecting the file again.`, false);
+      };
       r.onload = ev => {
         try {
-          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
-          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
-          load(rows, `Draft loaded: ${file.name} (${rows.length} vendors) — Click "Publish for Everyone" to share`, { fileName: file.name, live: false });
+          const wb = isCsv
+            ? XLSX.read(ev.target.result, { type: 'string' })
+            : XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+          const rows = extractRowsFromWorkbook(wb);
+          if (!rows.length) {
+            setSourceBadge(`No data rows found in ${file.name}. Check that the sheet contains headers like Vendor, Branch, Service.`, false);
+            return;
+          }
+          const parsedCount = build(rows).length;
+          if (!parsedCount) {
+            setSourceBadge(`Could not match columns in ${file.name}. Expected columns: Vendor, Service, Branch, Region, Status, Central TAT, Central Behaviour.`, false);
+            return;
+          }
+          load(rows, `Draft: ${file.name} (${parsedCount} vendors)`, { fileName: file.name, live: false });
           saveData(rows, file.name);
         } catch (err) {
-          setSourceBadge('Could not read file. Please upload a valid Excel or CSV file.', false);
+          setSourceBadge(`Could not read ${file.name}: ${err.message || 'Invalid Excel or CSV file.'}`, false);
         }
       };
-      r.readAsArrayBuffer(file);
+      if (isCsv) r.readAsText(file);
+      else r.readAsArrayBuffer(file);
     }
 
-    // --- Shared Live Data Loader & Admin Publish Functions ---
+    // --- Shared Live Data Loader & Diagnostics ---
     function formatTimestamp(iso) {
       if (!iso) return '';
       const d = new Date(iso);
@@ -2773,42 +2966,96 @@
       return d.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' });
     }
 
+    function renderLiveDiagnostics() {
+      const box = document.getElementById('liveCheckBox');
+      if (!box) return;
+      if (!window.location.protocol.startsWith('http') && !CLOUD_CONFIG.liveDataUrl) {
+        box.innerHTML = '<span class="diag-pill"><i class="fas fa-laptop"></i> Opened locally (upload to GitHub/Netlify for shared live access)</span>';
+        return;
+      }
+      if (!lastLiveDiagnostics.length) {
+        box.innerHTML = '<span class="diag-pill">Click "Check Now" to test live server files.</span>';
+        return;
+      }
+      const found = lastLiveDiagnostics.filter(d => d.ok);
+      if (found.length) {
+        box.innerHTML = found.map(d => `<span class="diag-pill ok"><i class="fas fa-circle-check"></i> ${esc(d.label)}: ${esc(d.status)}</span>`).join('');
+      } else {
+        box.innerHTML = `<span class="diag-pill" style="background:var(--coral-bg);color:var(--coral)"><i class="fas fa-triangle-exclamation"></i> No published file found on server yet (checked vendors.xlsx &amp; vendors_data.json)</span>`;
+      }
+    }
+
     async function fetchPublishedData() {
       const candidates = [];
       if (CLOUD_CONFIG.liveDataUrl) {
-        candidates.push({ type: 'auto', url: CLOUD_CONFIG.liveDataUrl, headers: CLOUD_CONFIG.jsonBinAccessKey ? { 'X-Access-Key': CLOUD_CONFIG.jsonBinAccessKey } : {} });
+        candidates.push({ label: 'Live URL', type: 'auto', url: CLOUD_CONFIG.liveDataUrl, headers: CLOUD_CONFIG.jsonBinAccessKey ? { 'X-Access-Key': CLOUD_CONFIG.jsonBinAccessKey } : {} });
       }
-      if (CLOUD_CONFIG.staticExcelUrl && window.location.protocol.startsWith('http')) {
-        const sep = CLOUD_CONFIG.staticExcelUrl.includes('?') ? '&' : '?';
-        candidates.push({ type: 'excel', url: `${CLOUD_CONFIG.staticExcelUrl}${sep}t=${Date.now()}`, headers: {} });
+      if (window.location.protocol.startsWith('http')) {
+        const ts = Date.now();
+        const rawPaths = [
+          { label: './vendors.xlsx', type: 'excel', url: `./vendors.xlsx?t=${ts}` },
+          { label: '/vendors.xlsx', type: 'excel', url: `/vendors.xlsx?t=${ts}` },
+          { label: './Vendors.xlsx', type: 'excel', url: `./Vendors.xlsx?t=${ts}` },
+          { label: '/Vendors.xlsx', type: 'excel', url: `/Vendors.xlsx?t=${ts}` },
+          { label: './vendors_data.json', type: 'json', url: `./vendors_data.json?t=${ts}` },
+          { label: '/vendors_data.json', type: 'json', url: `/vendors_data.json?t=${ts}` },
+          { label: './vendors.csv', type: 'csv', url: `./vendors.csv?t=${ts}` },
+          { label: '/vendors.csv', type: 'csv', url: `/vendors.csv?t=${ts}` }
+        ];
+        const seen = new Set();
+        rawPaths.forEach(p => {
+          try {
+            const absPath = new URL(p.url, window.location.href).pathname;
+            if (!seen.has(absPath)) {
+              seen.add(absPath);
+              candidates.push({ ...p, headers: {} });
+            }
+          } catch (e) {
+            candidates.push({ ...p, headers: {} });
+          }
+        });
       }
-      if (CLOUD_CONFIG.staticJsonUrl && window.location.protocol.startsWith('http')) {
-        const sep = CLOUD_CONFIG.staticJsonUrl.includes('?') ? '&' : '?';
-        candidates.push({ type: 'json', url: `${CLOUD_CONFIG.staticJsonUrl}${sep}t=${Date.now()}`, headers: {} });
-      }
+
+      lastLiveDiagnostics = [];
+      const foundSources = [];
 
       for (const c of candidates) {
         try {
           const res = await fetch(c.url, { headers: c.headers, cache: 'no-store' });
-          if (!res.ok) continue;
+          if (!res.ok) {
+            lastLiveDiagnostics.push({ label: c.label, status: `HTTP ${res.status}`, ok: false });
+            continue;
+          }
           const contentType = (res.headers.get('content-type') || '').toLowerCase();
-          // Skip HTML fallback pages (e.g. Netlify 404/SPA redirect when file is missing)
-          if (contentType.includes('text/html')) continue;
+          if (contentType.includes('text/html')) {
+            lastLiveDiagnostics.push({ label: c.label, status: 'Not found', ok: false });
+            continue;
+          }
 
-          let rows = [], fileName = 'Published Scorecard', updatedAt = res.headers.get('last-modified') || '';
+          let rows = [], fileName = c.label.replace(/^\.?\//, ''), updatedAt = res.headers.get('last-modified') || '';
 
           if (c.type === 'excel' || /\.xlsx?(\?|$)/i.test(c.url)) {
+            if (typeof XLSX === 'undefined') throw new Error('Excel library unavailable');
             const buf = await res.arrayBuffer();
             const bytes = new Uint8Array(buf);
-            // Guard against HTML fallback content starting with '<'
-            if (!bytes.length || bytes[0] === 60) continue;
+            if (!bytes.length || bytes[0] === 60) {
+              lastLiveDiagnostics.push({ label: c.label, status: 'Invalid Excel file', ok: false });
+              continue;
+            }
             const wb = XLSX.read(bytes, { type: 'array' });
-            rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
-            fileName = 'vendors.xlsx';
+            rows = extractRowsFromWorkbook(wb);
+          } else if (c.type === 'csv' || /\.csv(\?|$)/i.test(c.url)) {
+            const text = await res.text();
+            if (!text.trim() || text.trim().startsWith('<')) continue;
+            const wb = XLSX.read(text, { type: 'string' });
+            rows = extractRowsFromWorkbook(wb);
           } else {
             const text = await res.text();
             const trimmed = text.trim();
-            if (!trimmed || trimmed.startsWith('<!') || trimmed.startsWith('<html')) continue;
+            if (!trimmed || trimmed.startsWith('<!') || trimmed.startsWith('<html')) {
+              lastLiveDiagnostics.push({ label: c.label, status: 'Not found', ok: false });
+              continue;
+            }
             if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
               const parsed = JSON.parse(trimmed);
               const payload = parsed.record ? parsed.record : parsed;
@@ -2820,22 +3067,33 @@
                 updatedAt = payload.updatedAt || updatedAt;
               }
             } else {
-              // Support published Google Sheets CSV URLs automatically
               const wb = XLSX.read(text, { type: 'string' });
-              rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+              rows = extractRowsFromWorkbook(wb);
             }
           }
 
           if (rows.length > 0) {
-            const dt = formatTimestamp(updatedAt);
-            const label = `Live · ${rows.length} vendors${dt ? ` · Updated ${dt}` : ''}`;
-            load(rows, label, { fileName, live: true });
-            document.getElementById('refreshLive').hidden = false;
-            return true;
+            const tsVal = updatedAt ? Date.parse(updatedAt) || 0 : 0;
+            lastLiveDiagnostics.push({ label: c.label, status: `${rows.length} rows`, ok: true });
+            foundSources.push({ rows, fileName, updatedAt, tsVal, label: c.label });
+            if (c.label === 'Live URL') break;
+          } else {
+            lastLiveDiagnostics.push({ label: c.label, status: '0 rows', ok: false });
           }
         } catch (e) {
-          // Silently continue to next source
+          lastLiveDiagnostics.push({ label: c.label, status: e.message || 'Error', ok: false });
         }
+      }
+
+      renderLiveDiagnostics();
+
+      if (foundSources.length > 0) {
+        foundSources.sort((a, b) => (b.label === 'Live URL' ? 1 : 0) - (a.label === 'Live URL' ? 1 : 0) || (b.tsVal - a.tsVal));
+        const best = foundSources[0];
+        const dt = formatTimestamp(best.updatedAt);
+        const label = `Live · ${best.rows.length} vendors${dt ? ` · Updated ${dt}` : ''}`;
+        load(best.rows, label, { fileName: best.fileName, live: true });
+        return true;
       }
       return false;
     }
@@ -2867,6 +3125,7 @@
     function openPublishModal() {
       if (!rawRows.length) return;
       document.getElementById('pubStatus').hidden = true;
+      renderLiveDiagnostics();
       try {
         const savedGh = JSON.parse(localStorage.getItem('scorecard.ghCfg') || '{}');
         document.getElementById('ghRepo').value = savedGh.repo || CLOUD_CONFIG.githubRepo || '';
@@ -2915,7 +3174,6 @@
           'Content-Type': 'application/json'
         };
 
-        // Step 1: Check if file exists to retrieve its SHA
         let sha = null;
         const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
         if (getRes.ok) {
@@ -2926,7 +3184,6 @@
           throw new Error(errData.message || `GitHub check failed (${getRes.status})`);
         }
 
-        // Step 2: Commit updated JSON
         const payloadStr = JSON.stringify(buildPublishPayload());
         const body = {
           message: `Update Legal Vendor Scorecard (${rawRows.length} vendors)`,
@@ -2941,10 +3198,11 @@
           throw new Error(errData.message || `GitHub publish failed (${putRes.status})`);
         }
 
+        isLivePublished = true;
+        updateDraftBanner();
         const dt = formatTimestamp(new Date().toISOString());
         setSourceBadge(`Live · ${rawRows.length} vendors · Published ${dt}`, true);
-        document.getElementById('refreshLive').hidden = false;
-        showPubStatus('ok', `Published successfully! Netlify will automatically deploy <b>${esc(path)}</b> in ~20 seconds so all viewers see the updated scorecard without uploading anything.`);
+        showPubStatus('ok', `Published successfully! Netlify will automatically deploy <b>${esc(path)}</b> in ~20 seconds so all visitors see the updated scorecard without uploading anything.`);
       } catch (err) {
         showPubStatus('err', `Publish failed: ${esc(err.message)}`);
       } finally {
@@ -2989,8 +3247,9 @@
         const readUrl = `https://api.jsonbin.io/v3/b/${binId}/latest?meta=false`;
         document.getElementById('jbSnippet').textContent = `liveDataUrl: '${readUrl}',`;
         document.getElementById('jbSnippetWrap').hidden = false;
+        isLivePublished = true;
+        updateDraftBanner();
         setSourceBadge(`Live · ${rawRows.length} vendors · Synced instantly`, true);
-        document.getElementById('refreshLive').hidden = false;
         showPubStatus('ok', 'Synced to JSONBin instantly! Anyone opening the page will now see the updated scorecard.');
       } catch (err) {
         showPubStatus('err', `JSONBin update failed: ${esc(err.message)}`);
@@ -3004,7 +3263,7 @@
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rawRows), 'Vendors');
       XLSX.writeFile(wb, 'vendors.xlsx');
-      showPubStatus('ok', 'Downloaded <b>vendors.xlsx</b>. Upload or replace it in the root folder of your GitHub repo and Netlify will share it with everyone automatically.');
+      showPubStatus('ok', 'Downloaded <b>vendors.xlsx</b>. Upload or replace it in the root folder of your GitHub repository and Netlify will share it with everyone automatically.');
     }
 
     function downloadPublishedJson() {
@@ -3017,7 +3276,7 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showPubStatus('ok', 'Downloaded <b>vendors_data.json</b>. Upload it to the root folder of your GitHub repo and Netlify will share it with everyone automatically.');
+      showPubStatus('ok', 'Downloaded <b>vendors_data.json</b>. Upload it to the root folder of your GitHub repository and Netlify will share it with everyone automatically.');
     }
 
     // --- Local Storage Persistence (2-hour TTL for Admin Drafts) ---
@@ -3072,7 +3331,20 @@
         if (e.key === 'Escape') { closeModal(); closePublishModal(); closeAdminModal(); }
       });
 
-      // Admin Mode password lock/unlock & Publish modal tabs
+      // Reliable button-triggered file picker for Admin upload
+      document.getElementById('uploadBtn').onclick = () => {
+        if (!isAdminMode) { openAdminModal(); return; }
+        const input = document.getElementById('file');
+        input.value = '';
+        input.click();
+      };
+      document.getElementById('file').onchange = e => {
+        const selected = e.target.files && e.target.files[0];
+        if (selected) handleUpload(selected);
+        e.target.value = '';
+      };
+
+      // Admin Mode password lock/unlock & Publish modal
       document.getElementById('adminToggle').onclick = () => {
         if (isAdminMode) setAdminMode(false);
         else openAdminModal();
@@ -3096,22 +3368,28 @@
           document.getElementById('adminPassInput').select();
         }
       };
+
       document.getElementById('publishBtn').onclick = openPublishModal;
+      document.getElementById('draftPublishNow').onclick = openPublishModal;
       document.getElementById('ghPublishBtn').onclick = publishToGitHub;
       document.getElementById('jbPublishBtn').onclick = publishToJsonBin;
       document.getElementById('dlExcelBtn').onclick = downloadPublishedExcel;
       document.getElementById('dlJsonBtn').onclick = downloadPublishedJson;
+      document.getElementById('recheckLiveBtn').onclick = async () => {
+        document.getElementById('liveCheckBox').innerHTML = '<span class="diag-pill"><i class="fas fa-spinner fa-spin"></i> Checking server files...</span>';
+        await fetchPublishedData();
+      };
       document.getElementById('refreshLive').onclick = async () => {
         setSourceBadge('Refreshing published data...', false);
         const ok = await fetchPublishedData();
-        if (!ok) setSourceBadge('Could not reach live data source.', false);
+        if (!ok) setSourceBadge('No published file found on server', false);
       };
 
       document.querySelectorAll('.ptab').forEach(btn => {
         btn.onclick = () => {
           const target = btn.dataset.ptab;
           document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('active', b === btn));
-          ['gh', 'jb', 'dl'].forEach(id => { document.getElementById(`ptab-${id}`).hidden = id !== target; });
+          ['dl', 'gh', 'jb'].forEach(id => { document.getElementById(`ptab-${id}`).hidden = id !== target; });
           document.getElementById('pubStatus').hidden = true;
         };
       });
@@ -3192,8 +3470,6 @@
         const reloadedLive = await fetchPublishedData();
         if (!reloadedLive) load([], 'Saved draft cleared.', { fileName: '', live: false });
       };
-
-      document.getElementById('file').onchange = e => { handleUpload(e.target.files[0]); e.target.value = ''; };
 
       // Startup: load live published data for everyone automatically
       const urlAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
