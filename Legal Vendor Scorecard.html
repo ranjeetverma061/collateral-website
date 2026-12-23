@@ -4,317 +4,701 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Legal Vendor Scorecard</title>
-<meta name="claude:search" content="Legal vendor rating workspace with branch and central team ratings, status tracking, Excel upload, dashboard charts, and analysis of branches with only one vendor, heatmaps, and replacement priorities.">
-<link rel="preconnect" href="https://fonts.gstatic.com">
+<meta name="description" content="Legal vendor rating workspace with central team ratings, status tracking, Excel/CSV upload, dashboard charts, and branch risk analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#F4F7F5;--surf:#FFFFFF;--surf2:#EEF3F0;--line:#DCE5E0;--tx:#15241C;--mut:#5B6D64;--teal:#1E6B45;--coral:#B23B3B;--amber:#B7791F;--sky:#1F3A6B;color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background:#FFFFFF;color:var(--tx);font:14px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-button,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
-.wrapper{max-width:1240px;margin:0 auto;padding:28px 24px 56px}
-.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-h1{font-size:28px;font-weight:800;letter-spacing:-.025em;margin:0;color:#13392A}
-.sub{color:var(--mut);margin:4px 0 0;font-size:13px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0}
-.seg{display:inline-flex;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px}
-.seg button{background:none;border:0;padding:8px 16px;border-radius:9px;color:var(--mut);cursor:pointer;font-weight:600;font-size:13px}
-.seg button:hover{color:var(--tx)}
-.seg button[aria-selected="true"]{background:var(--teal);color:#fff}
-.btn{background:var(--teal);color:#fff;border:1px solid var(--teal);border-radius:10px;padding:9px 15px;font-weight:700;font-size:13px;cursor:pointer}
-.btn:hover{filter:brightness(1.08)}
-.btn.ghost{background:var(--surf);color:var(--tx);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:#B6C6BE}
-.btn:disabled{opacity:.4;cursor:default}
-select{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;min-width:150px}
-.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
-.stack{display:grid;gap:18px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
-.kpi{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 22px;position:relative;overflow:hidden}
-.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
-.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;margin-bottom:4px}
-.kpi span{color:var(--mut);font-size:13px}
-.kpi.alert::before{background:var(--coral)}
-.kpi.alert b{color:var(--coral)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:18px}
-h2{font-size:16px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
-.hint{color:var(--mut);font-size:12.5px;margin:0 0 16px}
-.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;margin-bottom:12px;font-weight:600}
-.count{color:var(--mut);font-size:13px;margin-bottom:10px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
-.wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);background:var(--surf)}
-table{width:100%;border-collapse:separate;border-spacing:0;min-width:900px}
-th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;font-size:13.5px}
-th{font-size:12px;color:var(--mut);font-weight:700;background:var(--surf2)}
-tbody tr:hover td{background:#F7FAF8}
-tbody tr:last-child td{border-bottom:0}
-td small{display:block;color:var(--mut);font-size:11px;font-weight:500;margin-top:1px}
-.num{font-variant-numeric:tabular-nums;text-align:right}
-th.num{text-align:right}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--surf2);color:var(--tx)}
-.chip.one{background:rgba(178,59,59,.12);color:var(--coral)}
-.act-replace,.act-improve,.act-retain,.act-other{font-weight:700}
-.act-replace::before,.act-improve::before,.act-retain::before,.act-other::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:middle}
-.act-replace{color:var(--coral)}.act-improve{color:var(--amber)}.act-retain{color:var(--teal)}.act-other{color:var(--mut)}
-.r-hi{color:var(--teal);font-weight:700}.r-mid{color:var(--amber);font-weight:700}.r-lo{color:var(--coral);font-weight:700}
-.pager{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:14px;color:var(--mut);font-size:13px}
-.bars .r{display:grid;grid-template-columns:170px 1fr 60px;gap:12px;align-items:center;padding:8px;margin:0 -8px;border-radius:8px;cursor:pointer;font-size:13px}
-.bars .r:hover{background:var(--surf2)}
-.bars .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bars .t{background:var(--surf2);height:10px;border-radius:99px;overflow:hidden}
-.bars .f{display:block;height:100%;border-radius:99px;background:var(--sky)}
-.bars .r.warn .f{background:var(--coral)}
-.bars .r.a-replace .f{background:var(--coral)}.bars .r.a-improve .f{background:var(--amber)}.bars .r.a-retain .f{background:var(--teal)}.bars .r.a-other .f{background:var(--mut)}
-.bars .v{text-align:right;color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
-.hist{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:end;height:200px;padding-top:8px}
-.hist div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;cursor:pointer;font-size:12px;color:var(--mut)}
-.hist i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--sky);min-height:4px}
-.hist b{color:var(--tx);font-variant-numeric:tabular-nums;font-size:13px}
-.insights{display:grid;gap:10px;padding:0;margin:0;list-style:none}
-.insights li{display:flex;gap:12px;background:var(--surf2);border-radius:10px;padding:12px 14px;font-size:13.5px}
-.insights li::before{content:"";flex:0 0 8px;height:8px;margin-top:7px;border-radius:99px;background:var(--sky)}
-.insights li.bad::before{background:var(--coral)}.insights li.good::before{background:var(--teal)}.insights li.warn::before{background:var(--amber)}
-.heat td{text-align:center;font-variant-numeric:tabular-nums;font-weight:700;cursor:pointer;padding:10px 8px}
-.heat td.l{text-align:left;font-weight:700;color:var(--tx)}
-.heat td.e{color:var(--mut);font-weight:400;cursor:default}
-.heat thead th{text-align:center}
-.heat thead th:first-child{text-align:left}
-.flag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--coral);background:rgba(178,59,59,.1);padding:2px 8px;border-radius:999px;margin-right:4px}
-.flag.amb{color:var(--amber);background:rgba(183,121,31,.12)}
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.tg div{background:var(--surf2);border-radius:12px;padding:16px}
-.tg span{display:block;color:var(--mut);font-size:12.5px;margin-bottom:4px}
-.tg b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
-.search{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;min-width:260px;color:var(--tx)}
-.chk{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);padding:0 6px;cursor:pointer}
-.chk input{accent-color:var(--teal);width:16px;height:16px}
-thead th[data-k]{cursor:pointer;user-select:none}
-thead th[data-k]:hover{color:var(--tx)}
-thead th.on{color:var(--tx)}
-thead th.on::after{content:attr(data-arrow);margin-left:6px;color:var(--teal);font-size:10px}
-tbody tr:nth-child(even) td{background:#FBFCFB}
-tbody tr:hover td{background:#EDF5F0}
-tr.bd-good td:first-child{box-shadow:inset 4px 0 0 var(--teal)}
-tr.bd-watch td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
-tr.bd-low td:first-child{box-shadow:inset 4px 0 0 var(--coral)}
-td.br{color:var(--sky);font-weight:700}
-.sc{display:inline-block;min-width:46px;text-align:center;padding:3px 9px;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;font-size:13px}
-.sc.good{background:rgba(30,107,69,.13);color:#1E6B45}
-.sc.watch{background:rgba(183,121,31,.16);color:#8A5A12}
-.sc.low{background:rgba(178,59,59,.13);color:#B23B3B}
-.stp{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
-.st-active{background:#E3F2EA;color:#1E6B45}
-.st-inactive{background:#ECEFEE;color:#5B6D64}
-.st-hold{background:#FBF0DC;color:#8A5A12}
-.st-term{background:#F8E3E1;color:#B23B3B}
-.modal{position:fixed;inset:0;background:rgba(21,36,28,.4);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
-.modal[hidden]{display:none}
-.dlg{background:var(--surf);border-radius:18px;max-width:880px;width:100%;max-height:90vh;overflow:auto;padding:24px;border:1px solid var(--line)}
-.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.dhead h2{font-size:21px;color:#13392A}
-.dlg table{min-width:0}
-.stackbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--surf2);margin:4px 0 12px}
-.stackbar i{display:block;height:100%}
-.flagbox{background:rgba(178,59,59,.1);color:var(--coral);padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;margin:0 0 14px}
-.sechead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:22px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.sechead:first-child{margin-top:0}
-.sechead h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;color:#13392A}
-.sechead p{margin:0;color:var(--mut);font-size:13px}
-.stack-gap{height:0}
-.rb{display:flex;align-items:center;gap:10px;justify-content:flex-end}
-.rbt{width:120px;height:9px;background:var(--surf2);border-radius:99px;overflow:hidden}
-.rbf{height:100%;border-radius:99px}
-.rbf.good{background:var(--teal)}.rbf.watch{background:var(--amber)}.rbf.low{background:var(--coral)}
-.rbn{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:30px;text-align:right;color:var(--tx)}
-.rbn.good{color:var(--teal)}.rbn.watch{color:#8A5A12}.rbn.low{color:var(--coral)}
-.stars{font-size:12px;letter-spacing:2px;text-align:right;margin-top:3px;line-height:1}
-.stars.good{color:var(--teal)}.stars.watch{color:var(--amber)}.stars.low{color:var(--coral)}
-@media (max-width:640px){h1{font-size:23px}.bars .r{grid-template-columns:110px 1fr 46px}.wrapper{padding:20px 14px}}
-/* overrides: white page, dark blue table headers, fit tables to screen */
-body{background:#FFFFFF}
-table{min-width:0}
-th,td{white-space:normal;padding:10px 10px;font-size:13px}
-th{background:#1F3A6B;color:#FFFFFF;border-bottom:1px solid #1F3A6B}
-thead th[data-k]:hover,thead th.on{color:#FFFFFF}
-thead th.on::after{color:#9FD8C4}
-.rbt{width:90px}
-.rb{gap:8px}
-.wrap{border-color:#DCE5E0}
-/* dark blue theme */
-.btn{background:#1F3A6B;border-color:#1F3A6B;color:#FFFFFF}
-.seg button[aria-selected="true"]{background:#1F3A6B;color:#FFFFFF}
-.kpi::before{background:#1F3A6B}
-h1,.sechead h3,.dhead h2{color:#1F3A6B}
-.chk input{accent-color:#1F3A6B}
-.btn.ghost{background:#FFFFFF;color:#1F3A6B;border-color:#1F3A6B}
-.insights li::before{background:#1F3A6B}
-/* 16-inch laptop and large screens */
-@media (min-width:1280px){
-  body{font-size:15px}
-  .wrapper{max-width:1760px;padding:36px 48px 72px}
-  h1{font-size:34px}
-  .sub{font-size:14px}
-  .top{margin-bottom:28px;padding-bottom:24px}
-  .seg button,.btn,select,.search{font-size:14px}
-  .kpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-  .kpi{padding:20px 22px 20px 26px}
-  .kpi b{font-size:38px}
-  .kpi span{font-size:14px}
-  .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-  .panel{padding:26px 28px}
-  h2{font-size:18px}
-  .hint{font-size:13.5px}
-  .sechead h3{font-size:21px}
-  .sechead p{font-size:14px}
-  th,td{font-size:14.5px;padding:13px 16px}
-  th{font-size:13px}
-  td small{font-size:12px}
-  .bars .r{font-size:14px;grid-template-columns:200px 1fr 70px}
-  .rbt{width:150px}
-  .rbn{font-size:15px}
-  .stars{font-size:14px}
-  .chip,.stp,.sc{font-size:13px}
-  .dlg{max-width:1100px;padding:30px}
-  .dhead h2{font-size:24px}
-  .insights li{font-size:15px;padding:14px 18px}
+:root{
+  --bg:#F2F6FA;
+  --surf:#FFFFFF;
+  --surf2:#EEF3F0;
+  --line:#DCE5E0;
+  --tx:#15241C;
+  --mut:#5B6D64;
+  --teal:#1E6B45;
+  --coral:#B23B3B;
+  --amber:#B7791F;
+  --sky:#0A5E96;
+  --navy:#1F3A6B;
+  color-scheme:light;
 }
-/* frozen header and compact spacing */
-.wrapper{padding-top:0}
-.top{position:sticky;top:0;z-index:30;background:#FFFFFF;padding:10px 0;margin:0 0 14px;border-bottom:1px solid var(--line)}
-h1{font-size:20px;margin:0}
-.sub{font-size:12px;margin:2px 0 0}
-.top .bar{gap:8px}
-.seg button{padding:6px 12px}
-.btn{padding:7px 12px;font-size:13px}
-.sechead{margin:18px 0 6px;padding-bottom:6px}
-.sechead h3{font-size:16px}
-.sechead p{font-size:12.5px}
-.panel{padding:18px 20px}
-.kpis{gap:12px;margin-bottom:14px}
-.kpi{padding:14px 18px 14px 22px}
-.kpi b{font-size:30px}
-.grid2{gap:16px}
-.stack{gap:14px}
-.filters{margin-bottom:8px}
-#tableView .wrap{max-height:66vh;overflow:auto}
-thead th{position:sticky;top:0;z-index:2}
-/* one frozen header: title, tabs, upload, filters */
-.head{position:sticky;top:0;z-index:30;background:#FFFFFF;border-bottom:1px solid var(--line);margin:0 0 14px;padding-top:6px}
-.top{position:static;background:transparent;border-bottom:0;margin:0;padding:4px 0 8px}
-.filterbar{padding:0 0 10px}
-.filterbar .filters{margin:0}
-.filterbar .legend{margin:0 0 6px}
-.filterbar .count{margin:0}
-#tableView .wrap{max-height:calc(100vh - 250px);overflow:auto}
-/* headings and header in two rows at most */
-th{max-width:150px;line-height:1.25}
-@media (min-width:1280px){.top{flex-wrap:nowrap}th{max-width:170px}}
-/* theme: blue header band with coloured accents */
-body{background:#F2F6FA}
-.head{background:#FFFFFF;border-bottom:1px solid #DDE6EE;box-shadow:0 2px 10px rgba(10,94,150,.06)}
-.top{background:linear-gradient(90deg,#0A5E96 0%,#0E86B0 100%);color:#FFFFFF;border-radius:16px;padding:14px 20px;margin:4px 0 10px;align-items:center}
-.top h1{color:#FFFFFF;font-size:22px}
-.top .sub{color:rgba(255,255,255,.82)}
-.top .btn{background:#FFFFFF;color:#0A5E96;border-color:#FFFFFF}
-.top .btn.ghost{background:rgba(255,255,255,.14);color:#FFFFFF;border-color:rgba(255,255,255,.4)}
-.top .seg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
-.top .seg button{color:rgba(255,255,255,.88)}
-.top .seg button[aria-selected="true"]{background:#FFFFFF;color:#0A5E96}
-.btn{background:#0A5E96;border-color:#0A5E96;color:#FFFFFF}
-.btn.ghost{background:#FFFFFF;color:#0A5E96;border-color:#B9CCDB}
-.btn:disabled{opacity:.45;cursor:default}
-.seg button[aria-selected="true"]{background:#0A5E96;color:#FFFFFF}
-.panel,.kpi{border-radius:16px;box-shadow:0 1px 2px rgba(10,94,150,.05)}
+*{box-sizing:border-box}
+html{
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  max-width:100%;
+  overflow-x:clip;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  max-width:100%;
+  overflow-x:clip;
+  background:var(--bg);
+  color:var(--tx);
+  font:14px/1.55 'Manrope',system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+
+.wrapper{
+  width:100%;
+  max-width:none;
+  margin:0 auto;
+  padding:0 clamp(12px,2vw,28px) clamp(36px,5vw,64px);
+}
+
+/* Sticky Top Shell & Blue Gradient Header */
+.head{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:#FFFFFF;
+  border-bottom:1px solid #DDE6EE;
+  box-shadow:0 2px 10px rgba(10,94,150,.06);
+  margin:0 calc(-1 * clamp(12px,2vw,28px)) 16px;
+  padding:8px clamp(12px,2vw,28px) 10px;
+}
+.top{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 16px;
+  justify-content:space-between;
+  align-items:center;
+  background:linear-gradient(90deg,#0A5E96 0%,#0E86B0 100%);
+  color:#FFFFFF;
+  border-radius:16px;
+  padding:13px 18px;
+  margin:0 0 10px;
+}
+.top-title{min-width:0}
+h1{
+  font-size:clamp(18px,2.2vw,24px);
+  font-weight:800;
+  letter-spacing:-.025em;
+  margin:0;
+  color:#FFFFFF;
+  line-height:1.2;
+}
+.sub{
+  color:rgba(255,255,255,.86);
+  margin:3px 0 0;
+  font-size:clamp(11.5px,1.2vw,13px);
+  word-break:break-word;
+}
+.bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin:0;
+}
+
+/* Buttons & Segmented Tabs */
+.btn{
+  background:var(--sky);
+  color:#FFFFFF;
+  border:1px solid var(--sky);
+  border-radius:10px;
+  padding:7px 13px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:36px;
+  text-decoration:none;
+  transition:filter .15s ease,background-color .15s ease,border-color .15s ease;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{
+  background:#FFFFFF;
+  color:var(--sky);
+  border:1px solid #B9CCDB;
+}
+.btn.ghost:hover{border-color:var(--sky)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+
+.top .btn{
+  background:#FFFFFF;
+  color:var(--sky);
+  border-color:#FFFFFF;
+}
+.top .btn.ghost{
+  background:rgba(255,255,255,.14);
+  color:#FFFFFF;
+  border-color:rgba(255,255,255,.42);
+}
+.top .btn.ghost:hover{
+  background:rgba(255,255,255,.24);
+  border-color:#FFFFFF;
+}
+.top .btn.home-btn{
+  background:#FFFFFF;
+  color:var(--sky);
+  border-color:#FFFFFF;
+  box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+
+.seg{
+  display:inline-flex;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:11px;
+  padding:3px;
+  gap:2px;
+}
+.seg button{
+  background:none;
+  border:0;
+  padding:6px 14px;
+  border-radius:8px;
+  color:rgba(255,255,255,.92);
+  cursor:pointer;
+  font-weight:700;
+  font-size:13px;
+  white-space:nowrap;
+}
+.seg button:hover{color:#FFFFFF}
+.seg button[aria-selected="true"]{
+  background:#FFFFFF;
+  color:var(--sky);
+}
+
+/* Filter Bar */
+.filterbar{padding:0}
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+select,.search{
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:7px 11px;
+  font-size:13px;
+  color:var(--tx);
+  min-height:36px;
+}
+select{min-width:130px;max-width:100%}
+.search{min-width:210px;flex:1 1 210px;max-width:300px}
+.chk{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:13px;
+  color:var(--mut);
+  padding:4px 6px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.chk input{accent-color:var(--sky);width:16px;height:16px;flex:0 0 auto}
+.filter-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:8px;
+}
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  font-size:12.5px;
+  font-weight:600;
+}
+.count{color:var(--mut);font-size:13px;font-weight:600}
+.filter-toggle{display:none}
+.fbadge{
+  background:var(--sky);
+  color:#FFFFFF;
+  font-size:11px;
+  font-weight:800;
+  padding:1px 7px;
+  border-radius:999px;
+}
+
+/* Panels, KPIs & Section Headings */
+.panel{
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:clamp(16px,2vw,24px);
+  box-shadow:0 1px 3px rgba(10,94,150,.05);
+}
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:18px;
+}
+.kpi{
+  background:var(--surf);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px 18px 16px 22px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 1px 3px rgba(10,94,150,.05);
+}
+.kpi::before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:4px;
+  background:var(--sky);
+}
 .kpis .kpi:nth-child(1)::before{background:#0E86B0}
 .kpis .kpi:nth-child(2)::before{background:#2E9E5B}
 .kpis .kpi:nth-child(3)::before{background:#F28C28}
 .kpis .kpi:nth-child(4)::before{background:#6B4FBB}
 .kpis .kpi:nth-child(5)::before{background:#0E86B0}
 .kpis .kpi:nth-child(6)::before{background:#0A5E96}
-.kpi.alert::before{background:#B23B3B !important}
-.sechead{border-bottom-color:#CFE0EC}
-.sechead h3,h1,.dhead h2{color:#0A5E96}
-.insights li{background:#EAF4FA}
-.tg div{background:#EEF5FA}
-/* use the full browser width */
-.wrapper{max-width:none !important;width:100%;padding-left:20px !important;padding-right:20px !important}
+.kpi.alert::before{background:var(--coral) !important}
+.kpi b{
+  display:block;
+  font-size:clamp(24px,2.4vw,34px);
+  font-weight:800;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+  line-height:1.1;
+  margin-bottom:4px;
+}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi.alert b{color:var(--coral)}
+
+.sechead{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  margin:22px 0 10px;
+  padding-bottom:8px;
+  border-bottom:1px solid #CFE0EC;
+}
+.sechead h3{
+  margin:0;
+  font-size:clamp(16px,1.5vw,20px);
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:var(--sky);
+}
+.sechead p{margin:0;color:var(--mut);font-size:13px}
+
+.grid2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));
+  gap:18px;
+}
+h2{font-size:16px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em;color:var(--tx)}
+.hint{color:var(--mut);font-size:12.5px;margin:0 0 14px}
+
+/* Data Tables */
+.wrap{
+  overflow-x:auto;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--surf);
+  -webkit-overflow-scrolling:touch;
+}
+#v1 .wrap{max-height:calc(100dvh - 245px);overflow:auto}
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  min-width:860px;
+}
+th,td{
+  padding:11px 12px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  font-size:13.5px;
+  vertical-align:middle;
+}
+th{
+  font-size:12px;
+  color:#FFFFFF;
+  font-weight:700;
+  background:var(--navy);
+  border-bottom:1px solid var(--navy);
+  position:sticky;
+  top:0;
+  z-index:2;
+  line-height:1.25;
+}
+thead th[data-k]{cursor:pointer;user-select:none}
+thead th[data-k]:hover,thead th.on{color:#FFFFFF;background:#162B52}
+thead th.on::after{content:attr(data-arrow);margin-left:6px;color:#9FD8C4;font-size:10px}
+tbody tr:nth-child(even) td{background:#FBFCFB}
+tbody tr:hover td{background:#EDF5F0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.clk{cursor:pointer}
+td small{display:block;color:var(--mut);font-size:11px;font-weight:500;margin-top:2px}
+.num,th.num{font-variant-numeric:tabular-nums;text-align:right}
+
+tr.bd-good td:first-child{box-shadow:inset 4px 0 0 var(--teal)}
+tr.bd-watch td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+tr.bd-low td:first-child{box-shadow:inset 4px 0 0 var(--coral)}
+td.br{color:var(--sky);font-weight:700}
+
+/* Badges, Chips, Rating Bars & Stars */
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  background:var(--surf2);
+  color:var(--tx);
+  white-space:nowrap;
+}
+.chip.one{background:rgba(178,59,59,.12);color:var(--coral)}
+
+.stp{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.st-active{background:#E3F2EA;color:#1E6B45}
+.st-inactive{background:#ECEFEE;color:#5B6D64}
+.st-hold{background:#FBF0DC;color:#8A5A12}
+.st-term{background:#F8E3E1;color:#B23B3B}
+
+.sc{
+  display:inline-block;
+  min-width:46px;
+  text-align:center;
+  padding:3px 9px;
+  border-radius:8px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  font-size:13px;
+}
+.sc.good{background:rgba(30,107,69,.13);color:#1E6B45}
+.sc.watch{background:rgba(183,121,31,.16);color:#8A5A12}
+.sc.low{background:rgba(178,59,59,.13);color:#B23B3B}
+
+.act-replace,.act-improve,.act-retain,.act-other{font-weight:700;white-space:nowrap}
+.act-replace::before,.act-improve::before,.act-retain::before,.act-other::before{
+  content:"";
+  display:inline-block;
+  width:8px;height:8px;
+  border-radius:50%;
+  background:currentColor;
+  margin-right:8px;
+  vertical-align:middle;
+}
+.act-replace{color:var(--coral)}
+.act-improve{color:var(--amber)}
+.act-retain{color:var(--teal)}
+.act-other{color:var(--mut)}
+.r-hi{color:var(--teal);font-weight:700}
+.r-mid{color:var(--amber);font-weight:700}
+.r-lo{color:var(--coral);font-weight:700}
+
+.rb{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.rbt{width:100px;height:8px;background:var(--surf2);border-radius:99px;overflow:hidden;flex:0 0 auto}
+.rbf{height:100%;border-radius:99px}
+.rbf.good{background:var(--teal)}
+.rbf.watch{background:var(--amber)}
+.rbf.low{background:var(--coral)}
+.rbn{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:28px;text-align:right;color:var(--tx)}
+.rbn.good{color:var(--teal)}
+.rbn.watch{color:#8A5A12}
+.rbn.low{color:var(--coral)}
+.stars{font-size:12px;letter-spacing:1.5px;text-align:right;margin-top:2px;line-height:1}
+.stars.good{color:var(--teal)}
+.stars.watch{color:var(--amber)}
+.stars.low{color:var(--coral)}
+
+/* Pagination */
+.pager{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+  justify-content:flex-end;
+  margin-top:14px;
+  color:var(--mut);
+  font-size:13px;
+}
+
+/* Dashboard Charts & Insights */
+.bars .r{
+  display:grid;
+  grid-template-columns:minmax(110px,175px) 1fr 54px;
+  gap:12px;
+  align-items:center;
+  padding:8px;
+  margin:0 -8px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:13px;
+}
+.bars .r:hover{background:var(--surf2)}
+.bars .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.bars .t{background:var(--surf2);height:10px;border-radius:99px;overflow:hidden}
+.bars .f{display:block;height:100%;border-radius:99px;background:var(--sky)}
+.bars .r.warn .f{background:var(--coral)}
+.bars .r.a-replace .f{background:var(--coral)}
+.bars .r.a-improve .f{background:var(--amber)}
+.bars .r.a-retain .f{background:var(--teal)}
+.bars .r.a-other .f{background:var(--mut)}
+.bars .v{text-align:right;color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
+
+.hist{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  align-items:end;
+  height:195px;
+  padding-top:8px;
+}
+.hist div{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  height:100%;
+  gap:6px;
+  cursor:pointer;
+  font-size:12px;
+  color:var(--mut);
+  text-align:center;
+}
+.hist i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--sky);min-height:4px;transition:filter .15s}
+.hist div:hover i{filter:brightness(1.15)}
+.hist b{color:var(--tx);font-variant-numeric:tabular-nums;font-size:13px}
+
+.insights{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.insights li{
+  display:flex;
+  gap:12px;
+  background:#EAF4FA;
+  border-radius:10px;
+  padding:12px 14px;
+  font-size:13.5px;
+}
+.insights li::before{
+  content:"";
+  flex:0 0 8px;
+  height:8px;
+  margin-top:7px;
+  border-radius:99px;
+  background:var(--sky);
+}
+.insights li.bad::before{background:var(--coral)}
+.insights li.good::before{background:var(--teal)}
+.insights li.warn::before{background:var(--amber)}
+
+.flag{
+  display:inline-block;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--coral);
+  background:rgba(178,59,59,.1);
+  padding:2px 8px;
+  border-radius:999px;
+  margin-right:4px;
+  white-space:nowrap;
+}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(21,36,28,.45);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:60;
+}
+.modal[hidden]{display:none}
+.dlg{
+  background:var(--surf);
+  border-radius:18px;
+  max-width:920px;
+  width:100%;
+  max-height:92dvh;
+  overflow:auto;
+  padding:clamp(16px,2.5vw,26px);
+  border:1px solid var(--line);
+  box-shadow:0 20px 45px rgba(10,30,50,.22);
+}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.dhead h2{font-size:clamp(18px,2vw,22px);color:var(--sky);margin:0}
+.dlg table{min-width:520px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tg div{background:#EEF5FA;border-radius:12px;padding:12px 14px}
+.tg span{display:block;color:var(--mut);font-size:12px;margin-bottom:3px}
+.tg b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.stackbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--surf2);margin:4px 0 12px}
+.stackbar i{display:block;height:100%}
+.flagbox{background:rgba(178,59,59,.1);color:var(--coral);padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;margin:0 0 14px}
+
+/* Responsive Breakpoints: Large Monitors, Laptops, Tablets & Phones */
+@media (min-width:1440px){
+  body{font-size:15px}
+  th,td{font-size:14px;padding:12px 14px}
+  .rbt{width:130px}
+}
+@media (max-width:1200px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .top{flex-direction:column;align-items:stretch;padding:12px 14px}
+  .bar{width:100%;justify-content:flex-start}
+  .bar .home-btn{flex:1 1 100%}
+  .filter-toggle{display:inline-flex}
+  .filters{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .filters.open{display:flex}
+  .filters select,.filters .search{flex:1 1 calc(50% - 8px);max-width:none;min-width:140px}
+  .filters .chk{flex:1 1 100%}
+  #exp{margin-left:0 !important}
+  #v1 .wrap{max-height:none}
+}
+@media (max-width:600px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:12px 14px 12px 18px}
+  .bar label.btn,.bar button.btn{flex:1 1 calc(50% - 4px)}
+  .bar .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .filters select,.filters .search{flex:1 1 100%}
+  .bars .r{grid-template-columns:105px 1fr 44px;gap:8px;font-size:12.5px}
+  .hist{gap:6px;height:170px}
+  .hist div{font-size:11px}
+}
 </style>
 </head>
 <body>
 <div class="wrapper">
   <div class="head">
-  <div class="top">
-    <div>
-      <h1>Legal Vendor Scorecard</h1>
-      <p class="sub" id="src">Showing sample data</p>
+    <div class="top">
+      <div class="top-title">
+        <h1>Legal Vendor Scorecard</h1>
+        <p class="sub" id="src">No data yet. Upload your Excel file to start.</p>
+      </div>
+      <div class="bar">
+        <a class="btn home-btn" href="https://ranjeet-collateral.netlify.app/" id="homeBtn" title="Return to Collateral Policies Portal">&larr; Back to Collateral Policies</a>
+        <label class="btn ghost" style="cursor:pointer">Upload your file<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label>
+        <button class="btn ghost" id="clr">Clear saved data</button>
+        <div class="seg" role="tablist">
+          <button id="t1" role="tab" aria-selected="true">Vendor list</button>
+          <button id="t2" role="tab" aria-selected="false">Overview</button>
+        </div>
+      </div>
     </div>
-    <div class="bar" style="margin:0"><button class="btn ghost" id="back" disabled>&larr; Back</button>
-      <label class="btn ghost" style="cursor:pointer">Upload your file<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label>
-      <button class="btn ghost" id="tpl">Download template</button>
-      <button class="btn ghost" id="clr">Clear saved data</button>
-      <div class="seg" role="tablist">
-        <button id="t1" role="tab" aria-selected="true">Vendor list</button>
-        <button id="t2" role="tab" aria-selected="false">Overview</button>
+
+    <div id="filterBar" class="filterbar">
+      <div class="filter-meta" style="margin-top:0">
+        <button type="button" class="btn ghost filter-toggle" id="fToggle" aria-expanded="false">Filters <span class="fbadge" id="fBadge" hidden>0</span></button>
+        <div class="legend"><span class="r-hi">&#9679; Good: 3.5 and above</span> &nbsp; <span class="r-mid">&#9679; Watch: 2.5 to 3.5</span> &nbsp; <span class="r-lo">&#9679; Low: below 2.5</span></div>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="filters" id="filterFields" style="margin-top:8px">
+        <input id="q" type="search" placeholder="Search vendor, service or branch" aria-label="Search" class="search">
+        <select id="fRegion" aria-label="Region"></select>
+        <select id="fRlm" aria-label="RLM"></select>
+        <select id="fZlm" aria-label="ZLM"></select>
+        <select id="fBranch" aria-label="Branch"></select>
+        <select id="fService" aria-label="Service"></select>
+        <select id="fStatus" aria-label="Status"></select>
+        <select id="fAction" aria-label="Action"></select>
+        <select id="fBand" aria-label="Rating band">
+          <option value="">All ratings</option>
+          <option value="good">Good (3.5 and above)</option>
+          <option value="watch">Watch (2.5 to 3.5)</option>
+          <option value="low">Low (below 2.5)</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="fOne"> Only branches with 1 vendor</label>
+        <button class="btn ghost" id="clear">Clear</button>
+        <button class="btn" id="exp" style="margin-left:auto">Export filtered list</button>
       </div>
     </div>
   </div>
-    <div id="filterBar" class="filterbar">
-    <div class="filters">
-      <input id="q" type="search" placeholder="Search vendor, service or branch" aria-label="Search" class="search">
-      <select id="fRegion" aria-label="Region"></select>
-      <select id="fRlm" aria-label="RLM"></select>
-      <select id="fZlm" aria-label="ZLM"></select>
-      <select id="fBranch" aria-label="Branch"></select>
-      <select id="fService" aria-label="Service"></select>
-      <select id="fStatus" aria-label="Status"></select>
-      <select id="fAction" aria-label="Action"></select>
-      <select id="fBand" aria-label="Rating band"><option value="">All ratings</option><option value="good">Good (3.5 and above)</option><option value="watch">Watch (2.5 to 3.5)</option><option value="low">Low (below 2.5)</option></select>
-      <label class="chk"><input type="checkbox" id="fOne"> Only branches with 1 vendor</label>
-      <button class="btn ghost" id="clear">Clear</button>
-      <button class="btn" id="exp" style="margin-left:auto">Export filtered list</button>
-    </div>
-    <div class="legend"><span class="r-hi">● Good: 3.5 and above</span> &nbsp; <span class="r-mid">● Watch: 2.5 to 3.5</span> &nbsp; <span class="r-lo">● Low: below 2.5</span></div><div class="count" id="count"></div>
-    </div>
-  </div>
 
-  <!-- TABLE -->
+  <!-- VENDOR LIST VIEW -->
   <section id="v1">
     <div class="wrap">
       <table>
-        <thead><tr><th data-k="v">Vendor</th><th data-k="s">Service</th><th data-k="b">Branch</th><th data-k="rg">Region</th><th data-k="rlm">RLM</th><th data-k="zlm">ZLM</th><th data-k="bc" class="num">Vendors in branch</th><th data-k="st">Status</th><th data-k="ov" class="num">Rating</th><th data-k="act">Action</th></tr></thead>
+        <thead>
+          <tr>
+            <th data-k="v">Vendor</th>
+            <th data-k="s">Service</th>
+            <th data-k="b">Branch</th>
+            <th data-k="rg">Region</th>
+            <th data-k="rlm">RLM</th>
+            <th data-k="zlm">ZLM</th>
+            <th data-k="bc" class="num">Vendors in branch</th>
+            <th data-k="st">Status</th>
+            <th data-k="ov" class="num">Rating</th>
+            <th data-k="act">Action</th>
+          </tr>
+        </thead>
         <tbody id="tb"></tbody>
       </table>
     </div>
-    <div class="pager"><button class="btn ghost" id="prev">Previous</button><span id="pg"></span><button class="btn ghost" id="next">Next</button></div>
-    <p class="hint" style="margin-top:14px">Scores are out of 5. Rating is the average of TAT (turnaround time) and Behaviour scores from the Central reviewer. TAT means turnaround time. Below 2.5 means replace the vendor. 2.5 to 3.5 means improve and watch. 3.5 and above means keep. Inactive and terminated vendors are closed.</p>
+    <div class="pager">
+      <button class="btn ghost" id="prev">Previous</button>
+      <span id="pg"></span>
+      <button class="btn ghost" id="next">Next</button>
+    </div>
+    <p class="hint" style="margin-top:14px">Scores are out of 5. Rating is the average of TAT (turnaround time) and Behaviour scores from the Central reviewer. Below 2.5 means replace the vendor. 2.5 to 3.5 means improve and watch. 3.5 and above means keep. Inactive and terminated vendors are closed.</p>
   </section>
 
-  <!-- DASHBOARD -->
+  <!-- OVERVIEW DASHBOARD VIEW -->
   <section id="v2" hidden>
     <div class="kpis" id="kpis"></div>
 
     <div class="sechead"><h3>Summary</h3><p>What stands out in the current data</p></div>
-    <div class="panel"><h2>What the data says</h2><p class="hint">Updated automatically from your data.</p><ul class="insights" id="insights"></ul></div>
+    <div class="panel">
+      <h2>What the data says</h2>
+      <p class="hint">Updated automatically from your uploaded data.</p>
+      <ul class="insights" id="insights"></ul>
+    </div>
 
     <div class="sechead"><h3>Decisions</h3><p>Which vendors to act on, and how the vendors are split</p></div>
     <div class="grid2">
-      <div class="panel"><h2>What to do with vendors</h2><p class="hint">How many vendors fall in each group. Click a group to see them.</p><div id="cDonut" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"></div></div>
-      <div class="panel"><h2>Vendors to replace</h2><p class="hint" id="replHint"></p>
-        <div class="wrap" style="border:0;max-height:330px;overflow:auto"><table>
-          <thead><tr><th>Vendor</th><th>Service</th><th>Branch</th><th>Status</th><th class="num">Overall</th></tr></thead>
-          <tbody id="replBody"></tbody>
-        </table></div></div>
+      <div class="panel">
+        <h2>What to do with vendors</h2>
+        <p class="hint">How many vendors fall in each group. Click a group to see them.</p>
+        <div id="cDonut" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"></div>
+      </div>
+      <div class="panel">
+        <h2>Vendors to replace</h2>
+        <p class="hint" id="replHint"></p>
+        <div class="wrap" style="border:0;max-height:330px;overflow:auto">
+          <table style="min-width:520px">
+            <thead><tr><th>Vendor</th><th>Service</th><th>Branch</th><th>Status</th><th class="num">Overall</th></tr></thead>
+            <tbody id="replBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
     <div class="sechead"><h3>Regions</h3><p>RLM and ZLM for each region, with its results. Click a region to see its vendors.</p></div>
     <div class="panel">
-      <div class="wrap" style="border:0"><table>
-        <thead><tr><th>Region</th><th>RLM</th><th>ZLM</th><th class="num">Branches</th><th class="num">Vendors</th><th class="num">Active</th><th class="num">Rating</th><th class="num">To replace</th><th>Alert</th></tr></thead>
-        <tbody id="score"></tbody>
-      </table></div>
+      <div class="wrap" style="border:0">
+        <table style="min-width:740px">
+          <thead><tr><th>Region</th><th>RLM</th><th>ZLM</th><th class="num">Branches</th><th class="num">Vendors</th><th class="num">Active</th><th class="num">Rating</th><th class="num">To replace</th><th>Alert</th></tr></thead>
+          <tbody id="score"></tbody>
+        </table>
+      </div>
     </div>
 
     <div class="sechead"><h3>Branches</h3><p>Vendor count, rating spread and status</p></div>
@@ -332,217 +716,368 @@ body{background:#F2F6FA}
   </section>
 </div>
 
-<div id="modal" class="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="dhead"><h2 id="mTitle"></h2><button class="btn ghost" id="mClose">Close</button></div><div id="mBody"></div></div></div>
+<!-- BRANCH DETAIL MODAL -->
+<div id="modal" class="modal" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="dhead"><h2 id="mTitle"></h2><button class="btn ghost" id="mClose">Close</button></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
 <script>
-const SERVICES=['Litigation Support','Document Review','Court Filing','Due Diligence','Notary & Registration','IP Filing','Tax Legal','Arbitration'];
-const BRANCHES={'Mumbai':130,'Delhi':120,'Bengaluru':110,'Chennai':100,'Pune':90,'Hyderabad':100,'Ahmedabad':40,'Lucknow':2,'Kolkata':1,'Jaipur':1};
-let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-const rate=()=>Math.min(5,Math.max(1,Math.round(3+(rnd()+rnd()+rnd()-1.5)*2.6)));
-const stat=()=>{const x=rnd();return x<.8?'Active':x<.88?'Inactive':x<.95?'On Hold':'Terminated'};
-const REG={'Delhi':'North','Jaipur':'North','Lucknow':'North','Mumbai':'West','Pune':'West','Ahmedabad':'West','Bengaluru':'South','Chennai':'South','Hyderabad':'South','Kolkata':'East'};
-const RLMS={'North':'Amit Kapoor','West':'Sanjay Desai','South':'Kavya Reddy','East':'Soumya Roy'};
-const ZLMS={'North':'Neha Gupta','West':'Rohit Iyer','South':'Divya Menon','East':'Arjun Das'};
-const SAMPLE=[];let n=0;
-for(const b in BRANCHES)for(let i=0;i<BRANCHES[b];i++){n++;
-  SAMPLE.push({Vendor:'Firm '+String(n).padStart(3,'0')+' LLP',Service:SERVICES[n%8],Branch:b,Region:REG[b],RLM:RLMS[REG[b]],ZLM:ZLMS[REG[b]],Status:stat(),'Central TAT':rate(),'Central Behaviour':rate()});}
+const num = v => { const x = parseFloat(v); return isNaN(x) ? null : x; };
+const avg = a => { a = a.filter(x => x !== null && x !== undefined); return a.length ? a.reduce((p, c) => p + c, 0) / a.length : null; };
+const fmt = x => x === null || x === undefined ? '–' : x.toFixed(1);
+const rc = x => x === null ? '' : x >= 3.5 ? 'r-hi' : x >= 2.5 ? 'r-mid' : 'r-lo';
+const acss = a => a === 'Replace vendor' ? 'act-replace' : a === 'Improve and watch' ? 'act-improve' : a === 'Keep' ? 'act-retain' : 'act-other';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
 
-const num=v=>{const x=parseFloat(v);return isNaN(x)?null:x};
-const avg=a=>{a=a.filter(x=>x!==null&&x!==undefined);return a.length?a.reduce((p,c)=>p+c,0)/a.length:null};
-const fmt=x=>x===null||x===undefined?'–':x.toFixed(1);
-const rc=x=>x===null?'':x>=3.5?'r-hi':x>=2.5?'r-mid':'r-lo';
-const acls=a=>a==='Replace vendor'?'a-replace':a==='Improve and watch'?'a-improve':a==='Keep'?'a-retain':'a-other';
-const acss=a=>a==='Replace vendor'?'act-replace':a==='Improve and watch'?'act-improve':a==='Keep'?'act-retain':'act-other';
+let data = [], view = [], page = 0;
+const PER = 50;
+const F = { rlm:'', zlm:'', region:'', branch:'', service:'', status:'', action:'', q:'', band:'', one:false };
 
-let data=[],view=[],page=0,PER=50;
-const F={rlm:'',zlm:'',region:'',branch:'',service:'',status:'',action:'',q:'',band:'',one:false};
+function pickCol(row, names) {
+  for (const n of names) {
+    if (row[n] !== undefined && row[n] !== '') return row[n];
+  }
+  const keys = Object.keys(row);
+  for (const n of names) {
+    const target = n.toLowerCase().replace(/\s+/g, '');
+    const found = keys.find(k => k.toLowerCase().replace(/\s+/g, '') === target);
+    if (found && row[found] !== undefined && row[found] !== '') return row[found];
+  }
+  return '';
+}
 
-function build(rows){
-  const bc={};rows.forEach(r=>bc[r.Branch]=(bc[r.Branch]||0)+1);
-  return rows.map(r=>{
-    const cT=num(r['Central TAT']),cB=num(r['Central Behaviour']);
-    const ov=avg([cT,cB]);
-    const st=String(r.Status||'Active').trim();
+function build(rows) {
+  const cleanRows = rows.filter(r => pickCol(r, ['Vendor', 'Vendor Name']) || pickCol(r, ['Branch']) || pickCol(r, ['Service']));
+  const bc = {};
+  cleanRows.forEach(r => {
+    const b = String(pickCol(r, ['Branch']) || 'Unassigned').trim();
+    bc[b] = (bc[b] || 0) + 1;
+  });
+  return cleanRows.map(r => {
+    const cT = num(pickCol(r, ['Central TAT', 'TAT', 'Speed']));
+    const cB = num(pickCol(r, ['Central Behaviour', 'Central Behavior', 'Behaviour', 'Behavior']));
+    const ov = avg([cT, cB]);
+    const st = String(pickCol(r, ['Status']) || 'Active').trim();
+    const b = String(pickCol(r, ['Branch']) || 'Unassigned').trim();
     let act;
-    if(/inactive|terminat/i.test(st))act='Closed (inactive)';
-    else if(/hold/i.test(st))act='On hold – check';
-    else if(ov===null)act='Waiting for ratings';
-    else act=ov<2.5?'Replace vendor':ov<3.5?'Improve and watch':'Keep';
-    return{rg:String(r.Region||''),rlm:String(r.RLM||''),zlm:String(r.ZLM||''),v:String(r.Vendor),s:String(r.Service),b:String(r.Branch),st,bc:bc[r.Branch],cT,cB,ov,act};
+    if (/inactive|terminat/i.test(st)) act = 'Closed (inactive)';
+    else if (/hold/i.test(st)) act = 'On hold – check';
+    else if (ov === null) act = 'Waiting for ratings';
+    else act = ov < 2.5 ? 'Replace vendor' : ov < 3.5 ? 'Improve and watch' : 'Keep';
+    return {
+      rg: String(pickCol(r, ['Region']) || '').trim(),
+      rlm: String(pickCol(r, ['RLM']) || '').trim(),
+      zlm: String(pickCol(r, ['ZLM']) || '').trim(),
+      v: String(pickCol(r, ['Vendor', 'Vendor Name']) || 'Unnamed Vendor').trim(),
+      s: String(pickCol(r, ['Service']) || '').trim(),
+      b,
+      st,
+      bc: bc[b] || 1,
+      cT,
+      cB,
+      ov,
+      act
+    };
   });
 }
 
-function filtered(){
-  const q=(F.q||'').trim().toLowerCase();
-  const band=v=>v.ov===null?'':v.ov>=3.5?'good':v.ov>=2.5?'watch':'low';
-  return data.filter(v=>(!F.region||v.rg===F.region)&&(!F.rlm||v.rlm===F.rlm)&&(!F.zlm||v.zlm===F.zlm)&&(!F.branch||v.b===F.branch)&&(!F.service||v.s===F.service)&&(!F.status||v.st===F.status)&&(!F.action||v.act===F.action)
-    &&(!q||[v.v,v.s,v.b,v.rg,v.rlm,v.zlm,v.st,v.act].join(' ').toLowerCase().includes(q))
-    &&(!F.band||band(v)===F.band)
-    &&(!F.one||v.bc<2));
+function updateFilterBadge() {
+  const activeCount = [F.region, F.rlm, F.zlm, F.branch, F.service, F.status, F.action, F.q, F.band].filter(Boolean).length + (F.one ? 1 : 0);
+  const badge = document.getElementById('fBadge');
+  badge.textContent = activeCount;
+  badge.hidden = activeCount === 0;
 }
-function apply(){view=filtered();page=0;renderTable()}
 
-let sortKey='ov',sortDir=1;
-function sortRows(){
-  if(sortKey){view.sort((a,b)=>{let x=a[sortKey],y=b[sortKey];if(typeof x==='string')return x.localeCompare(y)*sortDir;x=x??-1;y=y??-1;return (x-y)*sortDir})}
-  document.querySelectorAll('thead th[data-k]').forEach(th=>{th.classList.toggle('on',th.dataset.k===sortKey);th.dataset.arrow=sortDir>0?'▲':'▼'});
+function filtered() {
+  const q = (F.q || '').trim().toLowerCase();
+  const band = v => v.ov === null ? '' : v.ov >= 3.5 ? 'good' : v.ov >= 2.5 ? 'watch' : 'low';
+  return data.filter(v =>
+    (!F.region || v.rg === F.region) &&
+    (!F.rlm || v.rlm === F.rlm) &&
+    (!F.zlm || v.zlm === F.zlm) &&
+    (!F.branch || v.b === F.branch) &&
+    (!F.service || v.s === F.service) &&
+    (!F.status || v.st === F.status) &&
+    (!F.action || v.act === F.action) &&
+    (!q || [v.v, v.s, v.b, v.rg, v.rlm, v.zlm, v.st, v.act].join(' ').toLowerCase().includes(q)) &&
+    (!F.band || band(v) === F.band) &&
+    (!F.one || v.bc < 2)
+  );
 }
-function scb(x){return x===null||x===undefined?'':x>=3.5?'good':x>=2.5?'watch':'low'}
-function stcls(st){return /active/i.test(st)?'st-active':/inactive/i.test(st)?'st-inactive':/hold/i.test(st)?'st-hold':/terminat/i.test(st)?'st-term':'st-inactive'}
-function renderTable(){
+
+function apply() {
+  updateFilterBadge();
+  view = filtered();
+  page = 0;
+  renderTable();
+}
+
+let sortKey = 'ov', sortDir = 1;
+function sortRows() {
+  if (sortKey) {
+    view.sort((a, b) => {
+      let x = a[sortKey], y = b[sortKey];
+      if (typeof x === 'string') return x.localeCompare(y) * sortDir;
+      x = x ?? -1;
+      y = y ?? -1;
+      return (x - y) * sortDir;
+    });
+  }
+  document.querySelectorAll('thead th[data-k]').forEach(th => {
+    th.classList.toggle('on', th.dataset.k === sortKey);
+    th.dataset.arrow = sortDir > 0 ? '▲' : '▼';
+  });
+}
+
+function scb(x) { return x === null || x === undefined ? '' : x >= 3.5 ? 'good' : x >= 2.5 ? 'watch' : 'low'; }
+function stcls(st) { return /active/i.test(st) ? 'st-active' : /inactive/i.test(st) ? 'st-inactive' : /hold/i.test(st) ? 'st-hold' : /terminat/i.test(st) ? 'st-term' : 'st-inactive'; }
+
+function renderTable() {
   sortRows();
-  const pages=Math.max(1,Math.ceil(view.length/PER));
-  page=Math.min(page,pages-1);
-  const rows=view.slice(page*PER,page*PER+PER);
-  const pill=x=>{if(x===null||x===undefined)return '<span class="rbn">–</span>';const c=scb(x);const n=Math.round(x);return `<div class="rb"><div class="rbt"><div class="rbf ${c}" style="width:${(x/5*100).toFixed(0)}%"></div></div><span class="rbn ${c}">${x.toFixed(1)}</span></div><div class="stars ${c}" title="${x.toFixed(1)} out of 5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</div>`};
-  document.getElementById('tb').innerHTML=rows.map(v=>`<tr class="bd-${scb(v.ov)}">
-    <td><b>${v.v}</b></td><td>${v.s}</td><td class="br">${v.b}</td><td>${v.rg}</td><td>${v.rlm}</td><td>${v.zlm}</td>
-    <td class="num"><span class="chip ${v.bc<2?'one':''}">${v.bc}${v.bc<2?' · only 1':''}</span></td>
-    <td><span class="stp ${stcls(v.st)}">${v.st}</span></td>
+  const pages = Math.max(1, Math.ceil(view.length / PER));
+  page = Math.min(page, pages - 1);
+  const rows = view.slice(page * PER, page * PER + PER);
+  const pill = x => {
+    if (x === null || x === undefined) return '<span class="rbn">–</span>';
+    const c = scb(x);
+    const n = Math.max(0, Math.min(5, Math.round(x)));
+    return `<div class="rb"><div class="rbt"><div class="rbf ${c}" style="width:${(x / 5 * 100).toFixed(0)}%"></div></div><span class="rbn ${c}">${x.toFixed(1)}</span></div><div class="stars ${c}" title="${x.toFixed(1)} out of 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div>`;
+  };
+  document.getElementById('tb').innerHTML = rows.map(v => `<tr class="bd-${scb(v.ov)}">
+    <td><b>${esc(v.v)}</b></td>
+    <td>${esc(v.s)}</td>
+    <td class="br">${esc(v.b)}</td>
+    <td>${esc(v.rg)}</td>
+    <td>${esc(v.rlm)}</td>
+    <td>${esc(v.zlm)}</td>
+    <td class="num"><span class="chip ${v.bc < 2 ? 'one' : ''}">${v.bc}${v.bc < 2 ? ' · only 1' : ''}</span></td>
+    <td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td>
     <td class="num">${pill(v.ov)}<small>Speed ${fmt(v.cT)} · Behaviour ${fmt(v.cB)}</small></td>
-    <td class="${acss(v.act)}">${v.act}</td></tr>`).join('')
-    ||`<tr><td colspan="10" style="color:var(--mut)">${data.length?'No vendors match these filters.':'No data yet. Upload your Excel file to see vendors here.'}</td></tr>`;
-  document.getElementById('count').textContent=`${view.length} of ${data.length} vendors`;
-  document.getElementById('pg').textContent=`Page ${page+1} of ${pages}`;
-  document.getElementById('prev').disabled=page===0;
-  document.getElementById('next').disabled=page>=pages-1;
+    <td class="${acss(v.act)}">${esc(v.act)}</td>
+  </tr>`).join('') ||
+  `<tr><td colspan="10" style="color:var(--mut);padding:20px 14px">${data.length ? 'No vendors match these filters.' : 'No data yet. Upload your Excel or CSV file using "Upload your file" above to view your vendors.'}</td></tr>`;
+
+  document.getElementById('count').textContent = `${view.length} of ${data.length} vendors`;
+  document.getElementById('pg').textContent = `Page ${page + 1} of ${pages}`;
+  document.getElementById('prev').disabled = page === 0;
+  document.getElementById('next').disabled = page >= pages - 1;
 }
 
-function fillSelect(id,label,values,key){
-  const s=document.getElementById(id);
-  s.innerHTML=`<option value="">All ${label}</option>`+[...new Set(values)].sort().map(x=>`<option>${x}</option>`).join('');
-  s.value=F[key];
-}
-function populate(){
-  fillSelect('fRegion','regions',data.map(v=>v.rg),'region');
-  fillSelect('fRlm','RLMs',data.map(v=>v.rlm),'rlm');
-  fillSelect('fZlm','ZLMs',data.map(v=>v.zlm),'zlm');
-  fillSelect('fBranch','branches',data.map(v=>v.b),'branch');
-  fillSelect('fService','services',data.map(v=>v.s),'service');
-  fillSelect('fStatus','statuses',data.map(v=>v.st),'status');
-  fillSelect('fAction','actions',data.map(v=>v.act),'action');
+function fillSelect(id, label, values, key) {
+  const s = document.getElementById(id);
+  const uniq = [...new Set(values.filter(Boolean))].sort();
+  s.innerHTML = `<option value="">All ${label}</option>` + uniq.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+  s.value = F[key];
 }
 
-function bars(el,items){
-  el.innerHTML='';
-  const max=Math.max(...items.map(i=>i.v),1);
-  items.forEach(it=>{
-    const d=document.createElement('div');
-    d.className='r '+(it.cls||'');
-    d.innerHTML=`<span class="lb">${it.label}</span><span class="t"><span class="f" style="width:${(it.v/max*100).toFixed(1)}%"></span></span><span class="v">${it.text}</span>`;
-    if(it.click)d.onclick=it.click;
+function populate() {
+  fillSelect('fRegion', 'regions', data.map(v => v.rg), 'region');
+  fillSelect('fRlm', 'RLMs', data.map(v => v.rlm), 'rlm');
+  fillSelect('fZlm', 'ZLMs', data.map(v => v.zlm), 'zlm');
+  fillSelect('fBranch', 'branches', data.map(v => v.b), 'branch');
+  fillSelect('fService', 'services', data.map(v => v.s), 'service');
+  fillSelect('fStatus', 'statuses', data.map(v => v.st), 'status');
+  fillSelect('fAction', 'actions', data.map(v => v.act), 'action');
+}
+
+function bars(el, items) {
+  el.innerHTML = '';
+  if (!items.length) {
+    el.innerHTML = '<p style="color:var(--mut);font-size:13px;margin:4px 0">No data available yet.</p>';
+    return;
+  }
+  const max = Math.max(...items.map(i => i.v), 1);
+  items.forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'r ' + (it.cls || '');
+    d.innerHTML = `<span class="lb" title="${esc(it.label)}">${esc(it.label)}</span><span class="t"><span class="f" style="width:${(it.v / max * 100).toFixed(1)}%"></span></span><span class="v">${esc(it.text)}</span>`;
+    if (it.click) d.onclick = it.click;
     el.appendChild(d);
   });
 }
 
-function setFilter(key,val){
-  F[key]=val;
-  const id={branch:'fBranch',service:'fService',status:'fStatus',action:'fAction'}[key];
-  document.getElementById(id).value=val;
-  apply();showTab('t1');
+function setFilter(key, val) {
+  F[key] = val;
+  const id = { branch:'fBranch', service:'fService', status:'fStatus', action:'fAction' }[key];
+  if (id) document.getElementById(id).value = val;
+  apply();
+  showTab('t1');
 }
 
-function branchList(){return Object.keys(BRANCHES).filter(b=>data.some(v=>v.b===b))}
+function branchList() {
+  return [...new Set(data.map(v => v.b).filter(Boolean))];
+}
 
-function renderDash(){
-  const branches=branchList();
-  const scoreBars=(el,key,field)=>{const names=[...new Set(data.map(v=>v[key]))].sort();
-    bars(el,names.map(x=>{const a=avg(data.filter(v=>v[key]===x).map(v=>v.ov));return{label:x,v:a||0,text:fmt(a),cls:a===null?'':a>=3.5?'a-retain':a>=2.5?'a-improve':'a-replace',click:()=>setPerson(field,x)}}))};
-  scoreBars(document.getElementById('cRlm'),'rlm','rlm');
-  scoreBars(document.getElementById('cZlm'),'zlm','zlm');
-  const counts={};data.forEach(v=>counts[v.b]=(counts[v.b]||0)+1);
-  const single=branches.filter(b=>counts[b]<2);
-  const active=data.filter(v=>v.st==='Active').length;
-  const repl=data.filter(v=>v.act==='Replace vendor').length;
-  document.getElementById('kpis').innerHTML=[
-    [data.length,'Total vendors',''],[active,'Active vendors',''],[fmt(avg(data.map(v=>v.ov))),'Average rating',''],
-    [branches.length,'Branches',''],[single.length,'Branches with 1 vendor',single.length?'alert':''],[repl,'Vendors to replace',repl?'alert':'']
-  ].map(([a,b,c])=>`<div class="kpi ${c}"><b>${a}</b><span>${b}</span></div>`).join('');
+function renderDash() {
+  const branches = branchList();
+  const scoreBars = (el, key, field) => {
+    const names = [...new Set(data.map(v => v[key]).filter(Boolean))].sort();
+    bars(el, names.map(x => {
+      const a = avg(data.filter(v => v[key] === x).map(v => v.ov));
+      return {
+        label: x,
+        v: a || 0,
+        text: fmt(a),
+        cls: a === null ? '' : a >= 3.5 ? 'a-retain' : a >= 2.5 ? 'a-improve' : 'a-replace',
+        click: () => setPerson(field, x)
+      };
+    }));
+  };
+  scoreBars(document.getElementById('cRlm'), 'rlm', 'rlm');
+  scoreBars(document.getElementById('cZlm'), 'zlm', 'zlm');
 
-  bars(document.getElementById('cBranch'),Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).map(b=>({label:b,v:counts[b],text:counts[b],cls:counts[b]<2?'warn':'',click:()=>openBranch(b)})));
+  const counts = {};
+  data.forEach(v => counts[v.b] = (counts[v.b] || 0) + 1);
+  const single = branches.filter(b => counts[b] < 2);
+  const active = data.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length;
+  const repl = data.filter(v => v.act === 'Replace vendor').length;
 
-  const ac={};data.forEach(v=>ac[v.act]=(ac[v.act]||0)+1);
+  document.getElementById('kpis').innerHTML = [
+    [data.length, 'Total vendors', ''],
+    [active, 'Active vendors', ''],
+    [fmt(avg(data.map(v => v.ov))), 'Average rating', ''],
+    [branches.length, 'Branches', ''],
+    [single.length, 'Branches with 1 vendor', single.length ? 'alert' : ''],
+    [repl, 'Vendors to replace', repl ? 'alert' : '']
+  ].map(([a, b, c]) => `<div class="kpi ${c}"><b>${a}</b><span>${b}</span></div>`).join('');
 
-  const bands=[[1,2,'1.0–1.9'],[2,3,'2.0–2.9'],[3,3.5,'3.0–3.4'],[3.5,4,'3.5–3.9'],[4,5.01,'4.0–5.0']];
-  const bc=bands.map(([lo,hi,l])=>({lo,hi,l,c:data.filter(v=>v.ov!==null&&v.ov>=lo&&v.ov<hi).length}));
-  const mx=Math.max(...bc.map(b=>b.c),1);
-  document.getElementById('cHist').innerHTML=bc.map(b=>`<div data-lo="${b.lo}" data-hi="${b.hi}"><b>${b.c}</b><i style="height:${Math.max(4,b.c/mx*100)}%"></i>${b.l}</div>`).join('');
-  document.querySelectorAll('#cHist div').forEach(d=>d.onclick=()=>{
-    const lo=+d.dataset.lo,hi=+d.dataset.hi;
-    view=data.filter(v=>v.ov!==null&&v.ov>=lo&&v.ov<hi);page=0;
-    F.branch=F.service=F.status=F.action='';populate();renderTable();showTab('t1');
+  bars(document.getElementById('cBranch'), Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(b => ({
+    label: b,
+    v: counts[b],
+    text: counts[b],
+    cls: counts[b] < 2 ? 'warn' : '',
+    click: () => openBranch(b)
+  })));
+
+  const bands = [[1, 2, '1.0–1.9'], [2, 3, '2.0–2.9'], [3, 3.5, '3.0–3.4'], [3.5, 4, '3.5–3.9'], [4, 5.01, '4.0–5.0']];
+  const bc = bands.map(([lo, hi, l]) => ({ lo, hi, l, c: data.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi).length }));
+  const mx = Math.max(...bc.map(b => b.c), 1);
+  document.getElementById('cHist').innerHTML = bc.map(b => `<div data-lo="${b.lo}" data-hi="${b.hi}"><b>${b.c}</b><i style="height:${Math.max(4, b.c / mx * 100)}%"></i>${b.l}</div>`).join('');
+  document.querySelectorAll('#cHist div').forEach(d => d.onclick = () => {
+    const lo = +d.dataset.lo, hi = +d.dataset.hi;
+    Object.keys(F).forEach(k => F[k] = '');
+    F.one = false;
+    document.getElementById('q').value = '';
+    document.getElementById('fBand').value = '';
+    document.getElementById('fOne').checked = false;
+    populate();
+    updateFilterBadge();
+    view = data.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi);
+    page = 0;
+    renderTable();
+    showTab('t1');
   });
 
-  const sc={};data.forEach(v=>sc[v.st]=(sc[v.st]||0)+1);
-  bars(document.getElementById('cStatus'),Object.keys(sc).sort((a,b)=>sc[b]-sc[a]).map(s=>({label:s,v:sc[s],text:sc[s],click:()=>setFilter('status',s)})));
-
+  const sc = {};
+  data.forEach(v => sc[v.st] = (sc[v.st] || 0) + 1);
+  bars(document.getElementById('cStatus'), Object.keys(sc).sort((a, b) => sc[b] - sc[a]).map(s => ({
+    label: s,
+    v: sc[s],
+    text: sc[s],
+    click: () => setFilter('status', s)
+  })));
 }
 
-function stats(rows){
-  const a=rows.filter(v=>v.st==='Active');
-  return{n:rows.length,act:a.length,ov:avg(rows.map(v=>v.ov)),repl:rows.filter(v=>v.act==='Replace vendor').length,cT:avg(rows.map(v=>v.cT)),cB:avg(rows.map(v=>v.cB))};
+function stats(rows) {
+  const a = rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st));
+  return {
+    n: rows.length,
+    act: a.length,
+    ov: avg(rows.map(v => v.ov)),
+    repl: rows.filter(v => v.act === 'Replace vendor').length,
+    cT: avg(rows.map(v => v.cT)),
+    cB: avg(rows.map(v => v.cB))
+  };
 }
 
-function renderAnalysis(){
+function renderAnalysis() {
   renderReplace();
-  const branches=branchList();
-  const sc={};branches.forEach(b=>sc[b]=stats(data.filter(v=>v.b===b)));
-  const all=stats(data);
-  const usable=branches.filter(b=>sc[b].n>=2);
-  const sorted=[...usable].sort((a,b)=>sc[b].ov-sc[a].ov);
-  const singles=branches.filter(b=>sc[b].n<2);
-  const lowSvc=SERVICES.map(s=>({s,a:avg(data.filter(v=>v.s===s).map(v=>v.ov))})).filter(x=>x.a!==null).sort((a,b)=>a.a-b.a);
+  if (!data.length) {
+    document.getElementById('insights').innerHTML = '<li>Upload your Excel or CSV file to generate automatic insights.</li>';
+    document.getElementById('score').innerHTML = '<tr><td colspan="9" style="color:var(--mut)">No regional data yet.</td></tr>';
+    document.getElementById('cDonut').innerHTML = '<p style="color:var(--mut);font-size:13px;margin:0">Upload data to see action breakdown.</p>';
+    return;
+  }
 
-  const ins=[];
-  if(singles.length)ins.push(['warn',`${singles.length} branch${singles.length>1?'es have':' has'} only one vendor: ${singles.map(b=>`${b} (${sc[b].n})`).join(', ')}. Add a backup vendor so the branch is not dependent on one firm.`]);
-  if(sorted.length)ins.push(['good',`Best performing branch with 2 or more vendors is ${sorted[0]} with an overall score of ${fmt(sc[sorted[0]].ov)}.`]);
-  if(sorted.length>1)ins.push(['bad',`Lowest overall score is at ${sorted[sorted.length-1]} at ${fmt(sc[sorted[sorted.length-1]].ov)}. Review its vendors first.`]);
-  ins.push([all.repl/all.act>0.2?'bad':'',`${all.repl} active vendors (${((all.repl/Math.max(all.act,1))*100).toFixed(0)}% of active) fall below 2.5 and should be considered for replacement.`]);
-  if(lowSvc.length)ins.push(['warn',`${lowSvc[0].s} is the weakest service at ${fmt(lowSvc[0].a)} overall. ${lowSvc[lowSvc.length-1].s} is the strongest at ${fmt(lowSvc[lowSvc.length-1].a)}.`]);
-  ins.push(['',`Central TAT averages ${fmt(all.cT)} and behaviour ${fmt(all.cB)} across all vendors.`]);
-  document.getElementById('insights').innerHTML=ins.map(([c,t])=>`<li class="${c}">${t}</li>`).join('');
+  const branches = branchList();
+  const sc = {};
+  branches.forEach(b => sc[b] = stats(data.filter(v => v.b === b)));
+  const all = stats(data);
+  const usable = branches.filter(b => sc[b].n >= 2 && sc[b].ov !== null);
+  const sorted = [...usable].sort((a, b) => sc[b].ov - sc[a].ov);
+  const singles = branches.filter(b => sc[b].n < 2);
+  const svcList = [...new Set(data.map(v => v.s).filter(Boolean))];
+  const lowSvc = svcList.map(s => ({ s, a: avg(data.filter(v => v.s === s).map(v => v.ov)) })).filter(x => x.a !== null).sort((a, b) => a.a - b.a);
 
-  const regs=[...new Set(data.map(v=>v.rg))].sort();
-  const tbR=document.getElementById('score');
-  tbR.innerHTML=regs.map(rg=>{
-    const rows=data.filter(v=>v.rg===rg);
-    const bl=[...new Set(rows.map(v=>v.b))];
-    const one=bl.filter(b=>rows.filter(v=>v.b===b).length<2).length;
-    const ov=avg(rows.map(v=>v.ov));
-    const rlm=[...new Set(rows.map(v=>v.rlm))].join(', '),zlm=[...new Set(rows.map(v=>v.zlm))].join(', ');
-    return `<tr class="clk" data-rg="${rg}"><td><b>${rg}</b></td><td>${rlm}</td><td>${zlm}</td>
-      <td class="num">${bl.length}</td><td class="num">${rows.length}</td><td class="num">${rows.filter(v=>v.st==='Active').length}</td>
+  const ins = [];
+  if (singles.length) ins.push(['warn', `${singles.length} branch${singles.length > 1 ? 'es have' : ' has'} only one vendor: ${singles.join(', ')}. Add a backup vendor so the branch is not dependent on one firm.`]);
+  if (sorted.length) ins.push(['good', `Best performing branch with 2 or more vendors is ${sorted[0]} with an overall score of ${fmt(sc[sorted[0]].ov)}.`]);
+  if (sorted.length > 1) ins.push(['bad', `Lowest overall score is at ${sorted[sorted.length - 1]} at ${fmt(sc[sorted[sorted.length - 1]].ov)}. Review its vendors first.`]);
+  if (all.act > 0) ins.push([all.repl / all.act > 0.2 ? 'bad' : '', `${all.repl} active vendor${all.repl === 1 ? '' : 's'} (${((all.repl / all.act) * 100).toFixed(0)}% of active) fall below 2.5 and should be considered for replacement.`]);
+  if (lowSvc.length > 1) ins.push(['warn', `${lowSvc[0].s} is the weakest service at ${fmt(lowSvc[0].a)} overall. ${lowSvc[lowSvc.length - 1].s} is the strongest at ${fmt(lowSvc[lowSvc.length - 1].a)}.`]);
+  if (all.cT !== null || all.cB !== null) ins.push(['', `Central TAT averages ${fmt(all.cT)} and behaviour ${fmt(all.cB)} across all rated vendors.`]);
+  document.getElementById('insights').innerHTML = ins.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('');
+
+  const regs = [...new Set(data.map(v => v.rg || 'Unassigned'))].sort();
+  const tbR = document.getElementById('score');
+  tbR.innerHTML = regs.map(rg => {
+    const rows = data.filter(v => (v.rg || 'Unassigned') === rg);
+    const bl = [...new Set(rows.map(v => v.b))];
+    const one = bl.filter(b => rows.filter(v => v.b === b).length < 2).length;
+    const ov = avg(rows.map(v => v.ov));
+    const rlm = [...new Set(rows.map(v => v.rlm).filter(Boolean))].join(', ') || '–';
+    const zlm = [...new Set(rows.map(v => v.zlm).filter(Boolean))].join(', ') || '–';
+    return `<tr class="clk" data-rg="${esc(rg === 'Unassigned' ? '' : rg)}">
+      <td><b>${esc(rg)}</b></td>
+      <td>${esc(rlm)}</td>
+      <td>${esc(zlm)}</td>
+      <td class="num">${bl.length}</td>
+      <td class="num">${rows.length}</td>
+      <td class="num">${rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length}</td>
       <td class="num"><span class="sc ${scb(ov)}">${fmt(ov)}</span></td>
-      <td class="num">${rows.filter(v=>v.act==='Replace vendor').length}</td>
-      <td>${one?`<span class="flag">${one} branch${one>1?'es':''} with 1 vendor</span>`:''}</td></tr>`;
+      <td class="num">${rows.filter(v => v.act === 'Replace vendor').length}</td>
+      <td>${one ? `<span class="flag">${one} branch${one > 1 ? 'es' : ''} with 1 vendor</span>` : ''}</td>
+    </tr>`;
   }).join('');
-  tbR.querySelectorAll('tr').forEach(r=>r.onclick=()=>setRegion(r.dataset.rg));
+  tbR.querySelectorAll('tr').forEach(r => r.onclick = () => { if (r.dataset.rg) setRegion(r.dataset.rg); });
 
-
-
-  renderCharts(branches,sc,all);
+  renderCharts();
 }
 
-const ACOL={'Keep':'#1E6B45','Improve and watch':'#B7791F','Replace vendor':'#B23B3B','On hold – check':'#7A8A83','Closed (inactive)':'#B9C4BE','Waiting for ratings':'#D2DDD7'};
-function closeModal(){document.getElementById('modal').hidden=true}
-function openBranch(b){
-  const rows=data.filter(v=>v.b===b);
-  const act=rows.filter(v=>v.st==='Active');
-  const ov=avg(rows.map(v=>v.ov));
-  const rep=rows.filter(v=>v.act==='Replace vendor').length;
-  const ac={};rows.forEach(v=>ac[v.act]=(ac[v.act]||0)+1);
-  const n=rows.length||1;
-  const keys=Object.keys(ACOL).filter(k=>ac[k]);
-  const stack=keys.map(k=>`<i title="${k}: ${ac[k]}" style="width:${(ac[k]/n*100).toFixed(1)}%;background:${ACOL[k]}"></i>`).join('');
-  const legend=keys.map(k=>`<span style="margin-right:14px;font-size:12.5px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ACOL[k]};margin-right:6px"></i>${k}: <b>${ac[k]}</b></span>`).join('');
-  const warn=rows.length<2?`<p class="flagbox">Only ${rows.length} vendor in this branch. Add a backup vendor.</p>`:'';
-  const list=[...rows].sort((x,y)=>(x.ov??9)-(y.ov??9));
-  const first=rows[0]||{};
-  document.getElementById('mTitle').textContent=`${b} branch`;
-  document.getElementById('mBody').innerHTML=`${warn}
-    <div class="tg" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px">
-      <div><span>Region</span><b style="font-size:18px">${first.rg||'–'}</b></div>
-      <div><span>RLM</span><b style="font-size:18px">${first.rlm||'–'}</b></div>
-      <div><span>ZLM</span><b style="font-size:18px">${first.zlm||'–'}</b></div>
+const ACOL = {
+  'Keep': '#1E6B45',
+  'Improve and watch': '#B7791F',
+  'Replace vendor': '#B23B3B',
+  'On hold – check': '#7A8A83',
+  'Closed (inactive)': '#B9C4BE',
+  'Waiting for ratings': '#D2DDD7'
+};
+
+function closeModal() { document.getElementById('modal').hidden = true; }
+
+function openBranch(b) {
+  const rows = data.filter(v => v.b === b);
+  const act = rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st));
+  const ov = avg(rows.map(v => v.ov));
+  const rep = rows.filter(v => v.act === 'Replace vendor').length;
+  const ac = {};
+  rows.forEach(v => ac[v.act] = (ac[v.act] || 0) + 1);
+  const n = rows.length || 1;
+  const keys = Object.keys(ACOL).filter(k => ac[k]);
+  const stack = keys.map(k => `<i title="${esc(k)}: ${ac[k]}" style="width:${(ac[k] / n * 100).toFixed(1)}%;background:${ACOL[k]}"></i>`).join('');
+  const legend = keys.map(k => `<span style="margin-right:14px;font-size:12.5px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ACOL[k]};margin-right:6px"></i>${esc(k)}: <b>${ac[k]}</b></span>`).join('');
+  const warn = rows.length < 2 ? `<p class="flagbox">Only ${rows.length} vendor in this branch. Add a backup vendor.</p>` : '';
+  const list = [...rows].sort((x, y) => (x.ov ?? 9) - (y.ov ?? 9));
+  const first = rows[0] || {};
+  document.getElementById('mTitle').textContent = `${b} branch`;
+  document.getElementById('mBody').innerHTML = `${warn}
+    <div class="tg" style="margin-bottom:14px">
+      <div><span>Region</span><b style="font-size:17px">${esc(first.rg || '–')}</b></div>
+      <div><span>RLM</span><b style="font-size:17px">${esc(first.rlm || '–')}</b></div>
+      <div><span>ZLM</span><b style="font-size:17px">${esc(first.zlm || '–')}</b></div>
       <div><span>Vendors</span><b>${rows.length}</b></div>
       <div><span>Active</span><b>${act.length}</b></div>
       <div><span>Rating</span><b class="${rc(ov)}">${fmt(ov)}</b></div>
@@ -550,117 +1085,179 @@ function openBranch(b){
     </div>
     <div class="stackbar">${stack}</div>
     <div style="margin-bottom:16px">${legend}</div>
-    <div class="wrap dl" style="border:0;max-height:340px;overflow:auto"><table>
-      <thead><tr><th>Vendor</th><th>Service</th><th>Status</th><th class="num">Rating</th><th>Action</th></tr></thead>
-      <tbody>${list.map(v=>`<tr><td><b>${v.v}</b></td><td>${v.s}</td><td><span class="stp ${stcls(v.st)}">${v.st}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td><td class="${acss(v.act)}">${v.act}</td></tr>`).join('')}</tbody>
-    </table></div>
-    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px"><button class="btn ghost" id="mClose2">Close</button><button class="btn" id="mShow">Show in vendor list</button></div>`;
-  document.getElementById('modal').hidden=false;
-  document.getElementById('mClose2').onclick=closeModal;
-  document.getElementById('mShow').onclick=()=>{closeModal();setFilter('branch',b)};
+    <div class="wrap" style="border:0;max-height:340px;overflow:auto">
+      <table>
+        <thead><tr><th>Vendor</th><th>Service</th><th>Status</th><th class="num">Rating</th><th>Action</th></tr></thead>
+        <tbody>${list.map(v => `<tr><td><b>${esc(v.v)}</b></td><td>${esc(v.s)}</td><td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td><td class="${acss(v.act)}">${esc(v.act)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
+      <button class="btn ghost" id="mClose2">Close</button>
+      <button class="btn" id="mShow">Show in vendor list</button>
+    </div>`;
+  document.getElementById('modal').hidden = false;
+  document.getElementById('mClose2').onclick = closeModal;
+  document.getElementById('mShow').onclick = () => { closeModal(); setFilter('branch', b); };
   document.getElementById('mClose').focus();
 }
-function renderReplace(){
-  const list=data.filter(v=>v.act==='Replace vendor').sort((a,b)=>a.ov-b.ov);
-  document.getElementById('replHint').textContent=list.length?`${list.length} active vendors score below 2.5. Lowest score first. Check these first.`:'No vendors need replacing right now.';
-  document.getElementById('replBody').innerHTML=list.map(v=>`<tr><td><b>${v.v}</b></td><td>${v.s}</td><td class="br">${v.b}</td><td><span class="stp ${stcls(v.st)}">${v.st}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td></tr>`).join('')||'<tr><td colspan="5" style="color:var(--mut)">None</td></tr>';
-}
-function renderCharts(branches,sc,all){
-  const A={'Keep':'#1E6B45','Improve and watch':'#B7791F','Replace vendor':'#B23B3B','On hold – check':'#7A8A83','Closed (inactive)':'#B9C4BE','Waiting for ratings':'#D2DDD7'};
-  const ac={};data.forEach(v=>ac[v.act]=(ac[v.act]||0)+1);
-  const keys=Object.keys(A).filter(k=>ac[k]);
-  const tot=data.length||1,C=2*Math.PI*60;let off=0;
-  const segs=keys.map(k=>{const len=ac[k]/tot*C;const x=`<circle r="60" cx="80" cy="80" fill="none" stroke="${A[k]}" stroke-width="24" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-a="${k}" style="cursor:pointer"></circle>`;off+=len;return x}).join('');
-  const legend=keys.map(k=>`<div data-a="${k}" style="display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${A[k]};margin-right:8px"></i>${k}</span><b style="font-variant-numeric:tabular-nums">${ac[k]} · ${(ac[k]/tot*100).toFixed(0)}%</b></div>`).join('');
-  document.getElementById('cDonut').innerHTML=`<svg viewBox="0 0 160 160" width="160" height="160" style="transform:rotate(-90deg);flex:0 0 160px">${segs}</svg><div style="flex:1;min-width:200px;display:grid;gap:10px">${legend}</div>`;
-  document.querySelectorAll('#cDonut [data-a]').forEach(el=>el.onclick=()=>setFilter('action',el.dataset.a));
 
-
+function renderReplace() {
+  const list = data.filter(v => v.act === 'Replace vendor').sort((a, b) => (a.ov ?? 9) - (b.ov ?? 9));
+  document.getElementById('replHint').textContent = list.length ? `${list.length} active vendor${list.length === 1 ? '' : 's'} score below 2.5. Lowest score first.` : 'No vendors need replacing right now.';
+  document.getElementById('replBody').innerHTML = list.map(v => `<tr><td><b>${esc(v.v)}</b></td><td>${esc(v.s)}</td><td class="br">${esc(v.b)}</td><td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--mut)">None</td></tr>';
 }
 
-let curTab='t1';const navStack=[];
-function goBack(){
-  if(!document.getElementById('modal').hidden){closeModal();return}
-  const prev=navStack.pop();
-  if(prev)showTab(prev,true);
-}
-function showTab(id,back){
-  if(!back&&curTab!==id)navStack.push(curTab);
-  curTab=id;
-  document.getElementById('back').disabled=!navStack.length;
-  const t1=id==='t1';
-  document.getElementById('v1').hidden=!t1;
-  document.getElementById('v2').hidden=t1;
-  document.getElementById('filterBar').hidden=!t1;
-  document.getElementById('t1').setAttribute('aria-selected',t1);
-  document.getElementById('t2').setAttribute('aria-selected',!t1);
-  if(!t1){renderDash();renderAnalysis();}
+function renderCharts() {
+  const ac = {};
+  data.forEach(v => ac[v.act] = (ac[v.act] || 0) + 1);
+  const keys = Object.keys(ACOL).filter(k => ac[k]);
+  const tot = data.length || 1, C = 2 * Math.PI * 60;
+  let off = 0;
+  const segs = keys.map(k => {
+    const len = ac[k] / tot * C;
+    const x = `<circle r="60" cx="80" cy="80" fill="none" stroke="${ACOL[k]}" stroke-width="24" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-a="${esc(k)}" style="cursor:pointer"></circle>`;
+    off += len;
+    return x;
+  }).join('');
+  const legend = keys.map(k => `<div data-a="${esc(k)}" style="display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ACOL[k]};margin-right:8px"></i>${esc(k)}</span><b style="font-variant-numeric:tabular-nums">${ac[k]} · ${(ac[k] / tot * 100).toFixed(0)}%</b></div>`).join('');
+  document.getElementById('cDonut').innerHTML = `<svg viewBox="0 0 160 160" width="160" height="160" style="transform:rotate(-90deg);flex:0 0 160px">${segs}</svg><div style="flex:1;min-width:190px;display:grid;gap:10px">${legend}</div>`;
+  document.querySelectorAll('#cDonut [data-a]').forEach(el => el.onclick = () => setFilter('action', el.dataset.a));
 }
 
-function load(rows,label){
-  data=build(rows);
-  Object.keys(F).forEach(k=>F[k]='');
-  populate();apply();
-  document.getElementById('src').textContent=label;
+function showTab(id) {
+  const t1 = id === 't1';
+  document.getElementById('v1').hidden = !t1;
+  document.getElementById('v2').hidden = t1;
+  document.getElementById('filterBar').hidden = !t1;
+  document.getElementById('t1').setAttribute('aria-selected', t1);
+  document.getElementById('t2').setAttribute('aria-selected', !t1);
+  if (!t1) { renderDash(); renderAnalysis(); }
 }
 
-['t1','t2'].forEach(t=>document.getElementById(t).onclick=()=>showTab(t));
-document.getElementById('mClose').onclick=closeModal;
-document.getElementById('back').onclick=goBack;
-document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-['fBranch','fService','fStatus','fAction'].forEach((id,i)=>{
-  const k=['branch','service','status','action'][i];
-  document.getElementById(id).onchange=e=>{F[k]=e.target.value;apply()};
+function load(rows, label) {
+  data = build(rows);
+  Object.keys(F).forEach(k => F[k] = '');
+  F.one = false;
+  document.getElementById('q').value = '';
+  document.getElementById('fBand').value = '';
+  document.getElementById('fOne').checked = false;
+  populate();
+  apply();
+  document.getElementById('src').textContent = label;
+}
+
+// Event Listeners
+document.getElementById('homeBtn').onclick = function(e) {
+  if (window.location.hostname.includes('ranjeet-collateral.netlify.app')) {
+    e.preventDefault();
+    window.location.href = '/';
+  }
+};
+
+document.getElementById('fToggle').onclick = function() {
+  const box = document.getElementById('filterFields');
+  const open = box.classList.toggle('open');
+  this.setAttribute('aria-expanded', open);
+};
+
+['t1', 't2'].forEach(t => document.getElementById(t).onclick = () => showTab(t));
+document.getElementById('mClose').onclick = closeModal;
+document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+['fBranch', 'fService', 'fStatus', 'fAction'].forEach((id, i) => {
+  const k = ['branch', 'service', 'status', 'action'][i];
+  document.getElementById(id).onchange = e => { F[k] = e.target.value; apply(); };
 });
-document.getElementById('clear').onclick=()=>{Object.keys(F).forEach(k=>F[k]='');F.one=false;document.getElementById('q').value='';document.getElementById('fBand').value='';document.getElementById('fOne').checked=false;populate();apply()};
-document.getElementById('q').oninput=e=>{F.q=e.target.value;apply()};
-document.getElementById('fBand').onchange=e=>{F.band=e.target.value;apply()};
-document.getElementById('fRegion').onchange=e=>{F.region=e.target.value;apply()};
-document.getElementById('fRlm').onchange=e=>{F.rlm=e.target.value;apply()};
-document.getElementById('fZlm').onchange=e=>{F.zlm=e.target.value;apply()};
-function setPerson(key,val){F[key]=val;populate();apply();showTab('t1')}
-function setRegion(rg){F.region=rg;populate();apply();showTab('t1')}
-document.getElementById('fOne').onchange=e=>{F.one=e.target.checked;apply()};
-document.querySelectorAll('thead th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1}renderTable()});
-const r2=x=>x==null?'':+x.toFixed(2);
-document.getElementById('exp').onclick=()=>{
-  const rows=view.map(v=>({Vendor:v.v,Service:v.s,Branch:v.b,Region:v.rg,RLM:v.rlm,ZLM:v.zlm,'Vendors in branch':v.bc,Status:v.st,'Central TAT':r2(v.cT),'Central Behaviour':r2(v.cB),Rating:r2(v.ov),Action:v.act}));
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Vendors');
-  XLSX.writeFile(wb,'vendor_rating_export.xlsx');
+
+document.getElementById('clear').onclick = () => {
+  Object.keys(F).forEach(k => F[k] = '');
+  F.one = false;
+  document.getElementById('q').value = '';
+  document.getElementById('fBand').value = '';
+  document.getElementById('fOne').checked = false;
+  populate();
+  apply();
 };
-document.getElementById('prev').onclick=()=>{page--;renderTable()};
-document.getElementById('next').onclick=()=>{page++;renderTable()};
-document.getElementById('clr').onclick=()=>{clearSaved();load([],'Saved data cleared. Upload your Excel file to start.')};
-document.getElementById('tpl').onclick=()=>{
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Vendor','Service','Branch','Region','RLM','ZLM','Status','Central TAT','Central Behaviour']]),'Vendors');
-  XLSX.writeFile(wb,'vendor_rating_template.xlsx');
+
+document.getElementById('q').oninput = e => { F.q = e.target.value; apply(); };
+document.getElementById('fBand').onchange = e => { F.band = e.target.value; apply(); };
+document.getElementById('fRegion').onchange = e => { F.region = e.target.value; apply(); };
+document.getElementById('fRlm').onchange = e => { F.rlm = e.target.value; apply(); };
+document.getElementById('fZlm').onchange = e => { F.zlm = e.target.value; apply(); };
+document.getElementById('fOne').onchange = e => { F.one = e.target.checked; apply(); };
+
+function setPerson(key, val) { F[key] = val; populate(); apply(); showTab('t1'); }
+function setRegion(rg) { F.region = rg; populate(); apply(); showTab('t1'); }
+
+document.querySelectorAll('thead th[data-k]').forEach(th => th.onclick = () => {
+  const k = th.dataset.k;
+  if (sortKey === k) sortDir *= -1;
+  else { sortKey = k; sortDir = 1; }
+  renderTable();
+});
+
+const r2 = x => x == null ? '' : +x.toFixed(2);
+document.getElementById('exp').onclick = () => {
+  const rows = view.map(v => ({
+    Vendor: v.v,
+    Service: v.s,
+    Branch: v.b,
+    Region: v.rg,
+    RLM: v.rlm,
+    ZLM: v.zlm,
+    'Vendors in branch': v.bc,
+    Status: v.st,
+    'Central TAT': r2(v.cT),
+    'Central Behaviour': r2(v.cB),
+    Rating: r2(v.ov),
+    Action: v.act
+  }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Vendors');
+  XLSX.writeFile(wb, 'vendor_rating_export.xlsx');
 };
-document.getElementById('file').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=ev=>{
-    const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
-    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
-    load(rows,`Loaded ${f.name}: ${rows.length} vendors`);
-    saveData(rows,f.name);
+
+document.getElementById('prev').onclick = () => { page--; renderTable(); };
+document.getElementById('next').onclick = () => { page++; renderTable(); };
+document.getElementById('clr').onclick = () => {
+  clearSaved();
+  load([], 'Saved data cleared. Upload your Excel file to start.');
+  if (!document.getElementById('v2').hidden) { renderDash(); renderAnalysis(); }
+};
+
+document.getElementById('file').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+    load(rows, `Loaded ${f.name}: ${rows.length} vendors`);
+    saveData(rows, f.name);
+    if (!document.getElementById('v2').hidden) { renderDash(); renderAnalysis(); }
   };
   r.readAsArrayBuffer(f);
 };
 
-const KEY='vendorScorecard.v1',TTL=2*60*60*1000;
-function saveData(rows,name){try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),name,rows}))}catch(e){}}
-function clearSaved(){try{localStorage.removeItem(KEY)}catch(e){}}
-function restore(){
-  try{
-    const j=JSON.parse(localStorage.getItem(KEY)||'null');
-    if(j&&Date.now()-j.t<TTL&&j.rows&&j.rows.length){saveData(j.rows,j.name);load(j.rows,`Restored ${j.name} (${j.rows.length} vendors). Upload a new file to replace it.`);return true}
-    if(j)clearSaved();
-  }catch(e){}
+// Local Storage Persistence (2-hour TTL)
+const KEY = 'vendorScorecard.v1', TTL = 2 * 60 * 60 * 1000;
+function saveData(rows, name) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), name, rows })); } catch (e) {} }
+function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+function restore() {
+  try {
+    const j = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (j && Date.now() - j.t < TTL && j.rows && j.rows.length) {
+      saveData(j.rows, j.name);
+      load(j.rows, `Restored ${j.name} (${j.rows.length} vendors). Upload a new file to replace it.`);
+      return true;
+    }
+    if (j) clearSaved();
+  } catch (e) {}
   return false;
 }
-if(!restore())load([],'No data yet. Upload your Excel file to start.');
+
+if (!restore()) load([], 'No data yet. Upload your Excel file to start.');
 </script>
 </body>
 </html>
