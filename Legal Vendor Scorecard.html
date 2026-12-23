@@ -374,7 +374,7 @@ function renderTable(){
     <td><span class="stp ${stcls(v.st)}">${v.st}</span></td>
     <td class="num">${pill(v.ov)}<small>Speed ${fmt(v.cT)} · Behaviour ${fmt(v.cB)}</small></td>
     <td class="${acss(v.act)}">${v.act}</td></tr>`).join('')
-    ||'<tr><td colspan="10" style="color:var(--mut)">No vendors match these filters.</td></tr>';
+    ||`<tr><td colspan="10" style="color:var(--mut)">${data.length?'No vendors match these filters.':'No data yet. Upload your Excel file to see vendors here.'}</td></tr>`;
   document.getElementById('count').textContent=`${view.length} of ${data.length} vendors`;
   document.getElementById('pg').textContent=`Page ${page+1} of ${pages}`;
   document.getElementById('prev').disabled=page===0;
@@ -602,7 +602,7 @@ document.getElementById('prev').onclick=()=>{page--;renderTable()};
 document.getElementById('next').onclick=()=>{page++;renderTable()};
 document.getElementById('tpl').onclick=()=>{
   const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(SAMPLE.slice(0,3).map(r=>({Vendor:r.Vendor,Service:r.Service,Branch:r.Branch,Region:r.Region,RLM:r.RLM,ZLM:r.ZLM,Status:r.Status,'Central TAT':r['Central TAT'],'Central Behaviour':r['Central Behaviour']}))),'Vendors');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Vendor','Service','Branch','Region','RLM','ZLM','Status','Central TAT','Central Behaviour']]),'Vendors');
   XLSX.writeFile(wb,'vendor_rating_template.xlsx');
 };
 document.getElementById('file').onchange=e=>{
@@ -616,7 +616,7 @@ document.getElementById('file').onchange=e=>{
   r.readAsArrayBuffer(f);
 };
 
-load(SAMPLE,'Sample data is shown. Upload your Excel file to see your own vendors.');
+load([],'No data yet. Upload your Excel file to start.');
 </script>
 </body>
 </html>
