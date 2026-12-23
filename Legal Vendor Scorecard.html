@@ -1,1263 +1,2055 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Legal Vendor Scorecard</title>
-<meta name="description" content="Legal vendor rating workspace with central team ratings, status tracking, Excel/CSV upload, dashboard charts, and branch risk analysis.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<style>
-:root{
-  --bg:#F2F6FA;
-  --surf:#FFFFFF;
-  --surf2:#EEF3F0;
-  --line:#DCE5E0;
-  --tx:#15241C;
-  --mut:#5B6D64;
-  --teal:#1E6B45;
-  --coral:#B23B3B;
-  --amber:#B7791F;
-  --sky:#0A5E96;
-  --navy:#1F3A6B;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{
-  scroll-padding-top:env(safe-area-inset-top,0px);
-  max-width:100%;
-  overflow-x:clip;
-}
-body{
-  margin:0;
-  min-height:100vh;
-  min-height:100dvh;
-  max-width:100%;
-  overflow-x:clip;
-  background:var(--bg);
-  color:var(--tx);
-  font:14px/1.55 'Manrope',system-ui,-apple-system,sans-serif;
-  -webkit-font-smoothing:antialiased;
-  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
-}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Legal Vendor Scorecard - Collateral Portal</title>
+  <meta name="description" content="Legal vendor rating workspace unified with the Collateral Portal, featuring Excel/CSV upload, status tracking, KPI overview, and branch risk analysis." />
 
-.wrapper{
-  width:100%;
-  max-width:none;
-  margin:0 auto;
-  padding:0 clamp(12px,2vw,28px) clamp(36px,5vw,64px);
-}
+  <!-- Collateral Portal Icons & Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-/* Sticky Top Shell & Blue Gradient Header */
-.head{
-  position:sticky;
-  top:0;
-  z-index:30;
-  background:#FFFFFF;
-  border-bottom:1px solid #DDE6EE;
-  box-shadow:0 2px 10px rgba(10,94,150,.06);
-  margin:0 calc(-1 * clamp(12px,2vw,28px)) 16px;
-  padding:8px clamp(12px,2vw,28px) 10px;
-}
-.top{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px 16px;
-  justify-content:space-between;
-  align-items:center;
-  background:linear-gradient(90deg,#0A5E96 0%,#0E86B0 100%);
-  color:#FFFFFF;
-  border-radius:16px;
-  padding:13px 18px;
-  margin:0 0 10px;
-}
-.top-title{min-width:0}
-h1{
-  font-size:clamp(18px,2.2vw,24px);
-  font-weight:800;
-  letter-spacing:-.025em;
-  margin:0;
-  color:#FFFFFF;
-  line-height:1.2;
-}
-.sub{
-  color:rgba(255,255,255,.86);
-  margin:3px 0 0;
-  font-size:clamp(11.5px,1.2vw,13px);
-  word-break:break-word;
-}
-.bar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  align-items:center;
-  margin:0;
-}
+  <!-- SheetJS for Excel/CSV Upload & Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-/* Buttons & Segmented Tabs */
-.btn{
-  background:var(--sky);
-  color:#FFFFFF;
-  border:1px solid var(--sky);
-  border-radius:10px;
-  padding:7px 13px;
-  font-weight:700;
-  font-size:13px;
-  cursor:pointer;
-  white-space:nowrap;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  min-height:36px;
-  text-decoration:none;
-  transition:filter .15s ease,background-color .15s ease,border-color .15s ease;
-}
-.btn:hover{filter:brightness(1.07)}
-.btn.ghost{
-  background:#FFFFFF;
-  color:var(--sky);
-  border:1px solid #B9CCDB;
-}
-.btn.ghost:hover{border-color:var(--sky)}
-.btn:disabled{opacity:.45;cursor:default;filter:none}
+  <style>
+    /* --- Exact Base Styles & Variables from Collateral Portal --- */
+    :root {
+      --primary: #006ca7;
+      --primary-dark: #005a8c;
+      --primary-light: #e1f0fa;
+      --accent: #17a2b8;
+      --accent-dark: #13899c;
+      --bg-light: #f7f9fc;
+      --sidebar-bg: #ffffff;
+      --sidebar-border: #eef2f7;
+      --sidebar-text: #333333;
+      --sidebar-hover: #f0f4f9;
+      --sidebar-active: #e1f0fa;
+      --sidebar-icon: #6c757d;
+      --text-primary: #2d3748;
+      --text-secondary: #4a5568;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 20px rgba(0,0,0,0.07), 0 6px 6px rgba(0,0,0,0.06);
+      --border-radius: 12px;
 
-.top .btn{
-  background:#FFFFFF;
-  color:var(--sky);
-  border-color:#FFFFFF;
-}
-.top .btn.ghost{
-  background:rgba(255,255,255,.14);
-  color:#FFFFFF;
-  border-color:rgba(255,255,255,.42);
-}
-.top .btn.ghost:hover{
-  background:rgba(255,255,255,.24);
-  border-color:#FFFFFF;
-}
-.top .btn.home-btn{
-  background:#FFFFFF;
-  color:var(--sky);
-  border-color:#FFFFFF;
-  box-shadow:0 2px 6px rgba(0,0,0,.1);
-}
+      /* Semantic Scorecard Colors */
+      --teal: #1e7e4f;
+      --teal-bg: rgba(30, 126, 79, 0.13);
+      --coral: #c53030;
+      --coral-bg: rgba(197, 48, 48, 0.12);
+      --amber: #b7791f;
+      --amber-bg: rgba(183, 121, 31, 0.15);
+      --input-bg: #ffffff;
+      --input-border: #d5dde7;
+      --row-stripe: #fafbfd;
+      --row-hover: #f0f5fa;
+      --track-bg: #e5ecf2;
+      --chip-bg: #eef2f7;
+    }
 
-.seg{
-  display:inline-flex;
-  background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.32);
-  border-radius:11px;
-  padding:3px;
-  gap:2px;
-}
-.seg button{
-  background:none;
-  border:0;
-  padding:6px 14px;
-  border-radius:8px;
-  color:rgba(255,255,255,.92);
-  cursor:pointer;
-  font-weight:700;
-  font-size:13px;
-  white-space:nowrap;
-}
-.seg button:hover{color:#FFFFFF}
-.seg button[aria-selected="true"]{
-  background:#FFFFFF;
-  color:var(--sky);
-}
+    .theme-green {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --primary-light: #e8f5e9;
+      --accent: #43a047;
+      --accent-dark: #388e3c;
+    }
 
-/* Filter Bar */
-.filterbar{padding:0}
-.filters{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  align-items:center;
-}
-select,.search{
-  background:var(--surf);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:7px 11px;
-  font-size:13px;
-  color:var(--tx);
-  min-height:36px;
-}
-select{min-width:130px;max-width:100%}
-.search{min-width:210px;flex:1 1 210px;max-width:300px}
-.chk{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  font-size:13px;
-  color:var(--mut);
-  padding:4px 6px;
-  cursor:pointer;
-  white-space:nowrap;
-}
-.chk input{accent-color:var(--sky);width:16px;height:16px;flex:0 0 auto}
-.filter-meta{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px 16px;
-  align-items:center;
-  justify-content:space-between;
-  margin-top:8px;
-}
-.legend{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px 14px;
-  font-size:12.5px;
-  font-weight:600;
-}
-.count{color:var(--mut);font-size:13px;font-weight:600}
-.filter-toggle{display:none}
-.fbadge{
-  background:var(--sky);
-  color:#FFFFFF;
-  font-size:11px;
-  font-weight:800;
-  padding:1px 7px;
-  border-radius:999px;
-}
+    .theme-purple {
+      --primary: #6a1b9a;
+      --primary-dark: #4a148c;
+      --primary-light: #f3e5f5;
+      --accent: #9c27b0;
+      --accent-dark: #7b1fa2;
+    }
 
-/* Panels, KPIs & Section Headings */
-.panel{
-  background:var(--surf);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:clamp(16px,2vw,24px);
-  box-shadow:0 1px 3px rgba(10,94,150,.05);
-}
-.kpis{
-  display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:14px;
-  margin-bottom:18px;
-}
-.kpi{
-  background:var(--surf);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px 18px 16px 22px;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 1px 3px rgba(10,94,150,.05);
-}
-.kpi::before{
-  content:"";
-  position:absolute;
-  left:0;top:0;bottom:0;
-  width:4px;
-  background:var(--sky);
-}
-.kpis .kpi:nth-child(1)::before{background:#0E86B0}
-.kpis .kpi:nth-child(2)::before{background:#2E9E5B}
-.kpis .kpi:nth-child(3)::before{background:#F28C28}
-.kpis .kpi:nth-child(4)::before{background:#6B4FBB}
-.kpis .kpi:nth-child(5)::before{background:#0E86B0}
-.kpis .kpi:nth-child(6)::before{background:#0A5E96}
-.kpi.alert::before{background:var(--coral) !important}
-.kpi b{
-  display:block;
-  font-size:clamp(24px,2.4vw,34px);
-  font-weight:800;
-  letter-spacing:-.02em;
-  font-variant-numeric:tabular-nums;
-  line-height:1.1;
-  margin-bottom:4px;
-}
-.kpi span{color:var(--mut);font-size:13px}
-.kpi.alert b{color:var(--coral)}
+    .theme-dark {
+      --primary: #37474f;
+      --primary-dark: #263238;
+      --primary-light: #cfd8dc;
+      --accent: #546e7a;
+      --accent-dark: #455a64;
+      --bg-light: #1a1d21;
+      --sidebar-bg: #212529;
+      --sidebar-border: #32383e;
+      --sidebar-text: #f8f9fa;
+      --sidebar-hover: #343a40;
+      --sidebar-active: #0d6efd;
+      --sidebar-icon: #adb5bd;
+      --text-primary: #f8f9fa;
+      --text-secondary: #ced4da;
 
-.sechead{
-  display:flex;
-  align-items:baseline;
-  flex-wrap:wrap;
-  gap:4px 14px;
-  margin:22px 0 10px;
-  padding-bottom:8px;
-  border-bottom:1px solid #CFE0EC;
-}
-.sechead h3{
-  margin:0;
-  font-size:clamp(16px,1.5vw,20px);
-  font-weight:800;
-  letter-spacing:-.01em;
-  color:var(--sky);
-}
-.sechead p{margin:0;color:var(--mut);font-size:13px}
+      /* Dark Mode Semantic Overrides */
+      --teal: #4ade80;
+      --teal-bg: rgba(74, 222, 128, 0.16);
+      --coral: #f87171;
+      --coral-bg: rgba(248, 113, 113, 0.16);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.16);
+      --input-bg: #2b3035;
+      --input-border: #495057;
+      --row-stripe: #262b30;
+      --row-hover: #2f363d;
+      --track-bg: #343a40;
+      --chip-bg: #343a40;
+    }
 
-.grid2{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));
-  gap:18px;
-}
-h2{font-size:16px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em;color:var(--tx)}
-.hint{color:var(--mut);font-size:12.5px;margin:0 0 14px}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Data Tables */
-.wrap{
-  overflow-x:auto;
-  border-radius:14px;
-  border:1px solid var(--line);
-  background:var(--surf);
-  -webkit-overflow-scrolling:touch;
-}
-#v1 .wrap{max-height:calc(100dvh - 245px);overflow:auto}
-table{
-  width:100%;
-  border-collapse:separate;
-  border-spacing:0;
-  min-width:860px;
-}
-th,td{
-  padding:11px 12px;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-  font-size:13.5px;
-  vertical-align:middle;
-}
-th{
-  font-size:12px;
-  color:#FFFFFF;
-  font-weight:700;
-  background:var(--navy);
-  border-bottom:1px solid var(--navy);
-  position:sticky;
-  top:0;
-  z-index:2;
-  line-height:1.25;
-}
-thead th[data-k]{cursor:pointer;user-select:none}
-thead th[data-k]:hover,thead th.on{color:#FFFFFF;background:#162B52}
-thead th.on::after{content:attr(data-arrow);margin-left:6px;color:#9FD8C4;font-size:10px}
-tbody tr:nth-child(even) td{background:#FBFCFB}
-tbody tr:hover td{background:#EDF5F0}
-tbody tr:last-child td{border-bottom:0}
-tbody tr.clk{cursor:pointer}
-td small{display:block;color:var(--mut);font-size:11px;font-weight:500;margin-top:2px}
-.num,th.num{font-variant-numeric:tabular-nums;text-align:right}
+    html {
+      scroll-padding-top: 72px;
+      max-width: 100%;
+      overflow-x: clip;
+    }
 
-tr.bd-good td:first-child{box-shadow:inset 4px 0 0 var(--teal)}
-tr.bd-watch td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
-tr.bd-low td:first-child{box-shadow:inset 4px 0 0 var(--coral)}
-td.br{color:var(--sky);font-weight:700}
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Nunito', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-primary);
+      line-height: 1.6;
+      max-width: 100%;
+      overflow-x: clip;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-size: 14px;
+      transition: background 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* Badges, Chips, Rating Bars & Stars */
-.chip{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  padding:3px 10px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:600;
-  background:var(--surf2);
-  color:var(--tx);
-  white-space:nowrap;
-}
-.chip.one{background:rgba(178,59,59,.12);color:var(--coral)}
+    button, select, input {
+      font: inherit;
+      color: inherit;
+    }
 
-.stp{
-  display:inline-block;
-  padding:3px 10px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:700;
-  white-space:nowrap;
-}
-.st-active{background:#E3F2EA;color:#1E6B45}
-.st-inactive{background:#ECEFEE;color:#5B6D64}
-.st-hold{background:#FBF0DC;color:#8A5A12}
-.st-term{background:#F8E3E1;color:#B23B3B}
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
-.sc{
-  display:inline-block;
-  min-width:46px;
-  text-align:center;
-  padding:3px 9px;
-  border-radius:8px;
-  font-weight:700;
-  font-variant-numeric:tabular-nums;
-  font-size:13px;
-}
-.sc.good{background:rgba(30,107,69,.13);color:#1E6B45}
-.sc.watch{background:rgba(183,121,31,.16);color:#8A5A12}
-.sc.low{background:rgba(178,59,59,.13);color:#B23B3B}
+    /* --- Fixed Portal Header (Exact match to Collateral / PDF Tools) --- */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary);
+      padding: 12px 20px;
+      box-shadow: var(--shadow-md);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 64px;
+      gap: 12px;
+      transition: background 0.3s ease;
+    }
 
-.act-replace,.act-improve,.act-retain,.act-other{font-weight:700;white-space:nowrap}
-.act-replace::before,.act-improve::before,.act-retain::before,.act-other::before{
-  content:"";
-  display:inline-block;
-  width:8px;height:8px;
-  border-radius:50%;
-  background:currentColor;
-  margin-right:8px;
-  vertical-align:middle;
-}
-.act-replace{color:var(--coral)}
-.act-improve{color:var(--amber)}
-.act-retain{color:var(--teal)}
-.act-other{color:var(--mut)}
-.r-hi{color:var(--teal);font-weight:700}
-.r-mid{color:var(--amber);font-weight:700}
-.r-lo{color:var(--coral);font-weight:700}
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
 
-.rb{display:flex;align-items:center;gap:8px;justify-content:flex-end}
-.rbt{width:100px;height:8px;background:var(--surf2);border-radius:99px;overflow:hidden;flex:0 0 auto}
-.rbf{height:100%;border-radius:99px}
-.rbf.good{background:var(--teal)}
-.rbf.watch{background:var(--amber)}
-.rbf.low{background:var(--coral)}
-.rbn{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;min-width:28px;text-align:right;color:var(--tx)}
-.rbn.good{color:var(--teal)}
-.rbn.watch{color:#8A5A12}
-.rbn.low{color:var(--coral)}
-.stars{font-size:12px;letter-spacing:1.5px;text-align:right;margin-top:2px;line-height:1}
-.stars.good{color:var(--teal)}
-.stars.watch{color:var(--amber)}
-.stars.low{color:var(--coral)}
+    .icon {
+      font-size: 1.25em;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 40px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
 
-/* Pagination */
-.pager{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  align-items:center;
-  justify-content:flex-end;
-  margin-top:14px;
-  color:var(--mut);
-  font-size:13px;
-}
+    .header-title {
+      font-size: 1.15em;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-/* Dashboard Charts & Insights */
-.bars .r{
-  display:grid;
-  grid-template-columns:minmax(110px,175px) 1fr 54px;
-  gap:12px;
-  align-items:center;
-  padding:8px;
-  margin:0 -8px;
-  border-radius:8px;
-  cursor:pointer;
-  font-size:13px;
-}
-.bars .r:hover{background:var(--surf2)}
-.bars .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.bars .t{background:var(--surf2);height:10px;border-radius:99px;overflow:hidden}
-.bars .f{display:block;height:100%;border-radius:99px;background:var(--sky)}
-.bars .r.warn .f{background:var(--coral)}
-.bars .r.a-replace .f{background:var(--coral)}
-.bars .r.a-improve .f{background:var(--amber)}
-.bars .r.a-retain .f{background:var(--teal)}
-.bars .r.a-other .f{background:var(--mut)}
-.bars .v{text-align:right;color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
 
-.hist{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:10px;
-  align-items:end;
-  height:195px;
-  padding-top:8px;
-}
-.hist div{
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  align-items:center;
-  height:100%;
-  gap:6px;
-  cursor:pointer;
-  font-size:12px;
-  color:var(--mut);
-  text-align:center;
-}
-.hist i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--sky);min-height:4px;transition:filter .15s}
-.hist div:hover i{filter:brightness(1.15)}
-.hist b{color:var(--tx);font-variant-numeric:tabular-nums;font-size:13px}
+    .header-nav a {
+      padding: 8px 14px;
+      border-radius: 20px;
+      transition: var(--transition);
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.85em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-.insights{display:grid;gap:10px;padding:0;margin:0;list-style:none}
-.insights li{
-  display:flex;
-  gap:12px;
-  background:#EAF4FA;
-  border-radius:10px;
-  padding:12px 14px;
-  font-size:13.5px;
-}
-.insights li::before{
-  content:"";
-  flex:0 0 8px;
-  height:8px;
-  margin-top:7px;
-  border-radius:99px;
-  background:var(--sky);
-}
-.insights li.bad::before{background:var(--coral)}
-.insights li.good::before{background:var(--teal)}
-.insights li.warn::before{background:var(--amber)}
+    .header-nav a:hover,
+    .header-nav a.active {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+    }
 
-.flag{
-  display:inline-block;
-  font-size:11.5px;
-  font-weight:700;
-  color:var(--coral);
-  background:rgba(178,59,59,.1);
-  padding:2px 8px;
-  border-radius:999px;
-  margin-right:4px;
-  white-space:nowrap;
-}
+    .theme-switcher {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-left: 4px;
+    }
 
-/* Modal */
-.modal{
-  position:fixed;
-  inset:0;
-  background:rgba(21,36,28,.45);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:16px;
-  z-index:60;
-}
-.modal[hidden]{display:none}
-.dlg{
-  background:var(--surf);
-  border-radius:18px;
-  max-width:920px;
-  width:100%;
-  max-height:92dvh;
-  overflow:auto;
-  padding:clamp(16px,2.5vw,26px);
-  border:1px solid var(--line);
-  box-shadow:0 20px 45px rgba(10,30,50,.22);
-}
-.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.dhead h2{font-size:clamp(18px,2vw,22px);color:var(--sky);margin:0}
-.dlg table{min-width:520px}
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.tg div{background:#EEF5FA;border-radius:12px;padding:12px 14px}
-.tg span{display:block;color:var(--mut);font-size:12px;margin-bottom:3px}
-.tg b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
-.stackbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--surf2);margin:4px 0 12px}
-.stackbar i{display:block;height:100%}
-.flagbox{background:rgba(178,59,59,.1);color:var(--coral);padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;margin:0 0 14px}
+    .theme-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
 
-/* Responsive Breakpoints: Large Monitors, Laptops, Tablets & Phones */
-@media (min-width:1440px){
-  body{font-size:15px}
-  th,td{font-size:14px;padding:12px 14px}
-  .rbt{width:130px}
-}
-@media (max-width:1200px){
-  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:900px){
-  .top{flex-direction:column;align-items:stretch;padding:12px 14px}
-  .bar{width:100%;justify-content:flex-start}
-  .bar .home-btn{flex:1 1 100%}
-  .filter-toggle{display:inline-flex}
-  .filters{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-  .filters.open{display:flex}
-  .filters select,.filters .search{flex:1 1 calc(50% - 8px);max-width:none;min-width:140px}
-  .filters .chk{flex:1 1 100%}
-  #exp{margin-left:0 !important}
-  #v1 .wrap{max-height:none}
-}
-@media (max-width:600px){
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .kpi{padding:12px 14px 12px 18px}
-  .bar label.btn,.bar button.btn{flex:1 1 calc(50% - 4px)}
-  .bar .seg{width:100%;display:grid;grid-template-columns:1fr 1fr}
-  .filters select,.filters .search{flex:1 1 100%}
-  .bars .r{grid-template-columns:105px 1fr 44px;gap:8px;font-size:12.5px}
-  .hist{gap:6px;height:170px}
-  .hist div{font-size:11px}
-}
-</style>
+    .theme-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .theme-options {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      background: var(--sidebar-bg);
+      border: 1px solid var(--sidebar-border);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-lg);
+      padding: 10px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 1001;
+      min-width: 140px;
+      color: var(--text-primary);
+    }
+
+    .theme-options.show {
+      display: flex;
+    }
+
+    .theme-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .theme-option:hover {
+      background: var(--sidebar-hover);
+    }
+
+    .theme-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      flex: 0 0 16px;
+    }
+    .theme-color.default { background: linear-gradient(135deg, #006ca7, #17a2b8); }
+    .theme-color.green { background: linear-gradient(135deg, #2e7d32, #43a047); }
+    .theme-color.purple { background: linear-gradient(135deg, #6a1b9a, #9c27b0); }
+    .theme-color.dark { background: linear-gradient(135deg, #37474f, #546e7a); }
+
+    /* --- Main Layout Container --- */
+    .container {
+      display: flex;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      padding-top: 64px;
+      width: 100%;
+    }
+
+    .main {
+      flex: 1;
+      padding: clamp(14px, 2vw, 25px);
+      background-color: var(--bg-light);
+      min-height: calc(100vh - 64px);
+      width: 100%;
+      max-width: 100%;
+      transition: var(--transition);
+    }
+
+    /* --- Glass Panel & Portal Cards --- */
+    .glass-panel {
+      background: var(--sidebar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--sidebar-border);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .theme-dark .glass-panel {
+      background: rgba(33, 37, 41, 0.88);
+      border-color: var(--sidebar-border);
+    }
+
+    /* --- Workspace Toolbar & Portal Underline Tabs --- */
+    .workspace-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 12px 20px;
+      margin-bottom: 18px;
+    }
+
+    .workspace-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 20px;
+      min-width: 0;
+    }
+
+    .tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 0;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: var(--transition);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      margin-bottom: -1px;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .theme-dark .tab-btn:hover,
+    .theme-dark .tab-btn.active {
+      color: var(--primary-light);
+      border-bottom-color: var(--primary-light);
+    }
+
+    .src-badge {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .workspace-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* --- Portal Buttons --- */
+    .primary-button {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      box-shadow: 0 3px 10px rgba(0, 108, 167, 0.22);
+      transition: var(--transition);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .primary-button:hover {
+      background-color: var(--primary-dark);
+      border-color: var(--primary-dark);
+      box-shadow: 0 5px 14px rgba(0, 108, 167, 0.28);
+    }
+
+    .primary-button:disabled {
+      opacity: 0.45;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .ghost-button {
+      background: var(--input-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 500;
+      font-size: 13px;
+      transition: var(--transition);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .ghost-button:hover {
+      background: var(--sidebar-hover);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .theme-dark .ghost-button:hover {
+      color: var(--primary-light);
+      border-color: var(--primary-light);
+    }
+
+    .ghost-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* --- Filter Panel --- */
+    .filter-panel {
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .filter-quick {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+
+    .filters-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .search,
+    select {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+      color: var(--text-primary);
+      min-height: 36px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 108, 167, 0.14);
+    }
+
+    .search {
+      min-width: 220px;
+      flex: 1 1 230px;
+      max-width: 320px;
+    }
+
+    select {
+      min-width: 130px;
+      max-width: 100%;
+    }
+
+    .chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 4px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chk input {
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    .filter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--sidebar-border);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .r-hi { color: var(--teal); }
+    .r-mid { color: var(--amber); }
+    .r-lo { color: var(--coral); }
+
+    .count {
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .filter-toggle {
+      display: none;
+    }
+
+    .fbadge {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* --- Data Tables --- */
+    .wrap {
+      overflow-x: auto;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--sidebar-border);
+      background: var(--sidebar-bg);
+      box-shadow: var(--shadow-sm);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #v1 .wrap {
+      max-height: calc(100dvh - 300px);
+      min-height: 240px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 880px;
+    }
+
+    th, td {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--sidebar-border);
+      text-align: left;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 12px;
+      color: #ffffff;
+      font-weight: 600;
+      background: var(--primary);
+      border-bottom: 1px solid var(--primary-dark);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    thead th[data-k] {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th[data-k]:hover,
+    thead th.on {
+      background: var(--primary-dark);
+    }
+
+    thead th.on::after {
+      content: attr(data-arrow);
+      margin-left: 6px;
+      color: var(--primary-light);
+      font-size: 10px;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--row-stripe);
+    }
+
+    tbody tr:hover td {
+      background: var(--row-hover);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr.clk {
+      cursor: pointer;
+    }
+
+    td b {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    td small {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .num, th.num {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    tr.bd-good td:first-child { box-shadow: inset 3px 0 0 var(--teal); }
+    tr.bd-watch td:first-child { box-shadow: inset 3px 0 0 var(--amber); }
+    tr.bd-low td:first-child { box-shadow: inset 3px 0 0 var(--coral); }
+
+    td.br {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .theme-dark td.br {
+      color: var(--primary-light);
+    }
+
+    /* --- Chips, Pills, Progress Bars, Stars --- */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .chip.one {
+      background: var(--coral-bg);
+      color: var(--coral);
+    }
+
+    .stp {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .st-active { background: var(--teal-bg); color: var(--teal); }
+    .st-inactive { background: var(--chip-bg); color: var(--text-secondary); }
+    .st-hold { background: var(--amber-bg); color: var(--amber); }
+    .st-term { background: var(--coral-bg); color: var(--coral); }
+
+    .sc {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+
+    .sc.good { background: var(--teal-bg); color: var(--teal); }
+    .sc.watch { background: var(--amber-bg); color: var(--amber); }
+    .sc.low { background: var(--coral-bg); color: var(--coral); }
+
+    .act-replace, .act-improve, .act-retain, .act-other {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .act-replace::before, .act-improve::before, .act-retain::before, .act-other::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    .act-replace { color: var(--coral); }
+    .act-improve { color: var(--amber); }
+    .act-retain { color: var(--teal); }
+    .act-other { color: var(--text-secondary); }
+
+    .rb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .rbt {
+      width: 92px;
+      height: 7px;
+      background: var(--track-bg);
+      border-radius: 99px;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+
+    .rbf { height: 100%; border-radius: 99px; }
+    .rbf.good { background: var(--teal); }
+    .rbf.watch { background: var(--amber); }
+    .rbf.low { background: var(--coral); }
+
+    .rbn {
+      font-weight: 700;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      min-width: 28px;
+      text-align: right;
+      color: var(--text-primary);
+    }
+    .rbn.good { color: var(--teal); }
+    .rbn.watch { color: var(--amber); }
+    .rbn.low { color: var(--coral); }
+
+    .stars {
+      font-size: 11.5px;
+      letter-spacing: 1.5px;
+      text-align: right;
+      margin-top: 2px;
+      line-height: 1;
+    }
+    .stars.good { color: var(--teal); }
+    .stars.watch { color: var(--amber); }
+    .stars.low { color: var(--coral); }
+
+    /* --- Pagination & Footnote --- */
+    .pager {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 14px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hint {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      margin: 0 0 14px;
+    }
+
+    /* --- Empty State Card --- */
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .theme-dark .empty-icon {
+      background: rgba(207, 216, 220, 0.14);
+      color: var(--primary-light);
+    }
+
+    .empty-state h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      max-width: 440px;
+    }
+
+    /* --- Overview Dashboard --- */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi {
+      background: var(--sidebar-bg);
+      border: 1px solid var(--sidebar-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--border-radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .kpi:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpis .kpi:nth-child(1) { border-top-color: var(--primary); }
+    .kpis .kpi:nth-child(2) { border-top-color: var(--teal); }
+    .kpis .kpi:nth-child(3) { border-top-color: var(--amber); }
+    .kpis .kpi:nth-child(4) { border-top-color: var(--accent); }
+    .kpis .kpi:nth-child(5) { border-top-color: var(--primary-dark); }
+    .kpis .kpi:nth-child(6) { border-top-color: var(--primary); }
+    .kpi.alert { border-top-color: var(--coral) !important; }
+
+    .kpi b {
+      display: block;
+      font-size: clamp(22px, 2.1vw, 30px);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .kpi.alert b {
+      color: var(--coral);
+    }
+
+    .kpi span {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .sechead {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin: 22px 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .sechead h3 {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sechead p {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+    }
+
+    .panel {
+      padding: clamp(16px, 2vw, 22px);
+    }
+
+    .panel h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      gap: 18px;
+    }
+
+    /* --- Insights, Bars & Histogram --- */
+    .insights {
+      display: grid;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .insights li {
+      display: flex;
+      gap: 12px;
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .insights li::before {
+      content: "";
+      flex: 0 0 8px;
+      height: 8px;
+      margin-top: 7px;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    .insights li.bad::before { background: var(--coral); }
+    .insights li.good::before { background: var(--teal); }
+    .insights li.warn::before { background: var(--amber); }
+
+    .bars .r {
+      display: grid;
+      grid-template-columns: minmax(110px, 175px) 1fr 54px;
+      gap: 12px;
+      align-items: center;
+      padding: 7px 8px;
+      margin: 0 -8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s ease;
+    }
+
+    .bars .r:hover {
+      background: var(--sidebar-hover);
+    }
+
+    .bars .lb {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .bars .t {
+      background: var(--track-bg);
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .bars .f {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    .bars .r.warn .f,
+    .bars .r.a-replace .f { background: var(--coral); }
+    .bars .r.a-improve .f { background: var(--amber); }
+    .bars .r.a-retain .f { background: var(--teal); }
+    .bars .r.a-other .f { background: var(--text-secondary); }
+
+    .bars .v {
+      text-align: right;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hist {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 190px;
+      padding-top: 8px;
+    }
+
+    .hist div {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      height: 100%;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .hist i {
+      display: block;
+      width: 100%;
+      border-radius: 6px 6px 3px 3px;
+      background: var(--primary);
+      min-height: 4px;
+      transition: background 0.2s ease;
+    }
+
+    .hist div:hover i {
+      background: var(--accent);
+    }
+
+    .hist b {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+
+    .flag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--coral);
+      background: var(--coral-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* --- Modal Dialog --- */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal[hidden] {
+      display: none;
+    }
+
+    .dlg {
+      background: var(--sidebar-bg);
+      color: var(--text-primary);
+      border-radius: var(--border-radius);
+      max-width: 920px;
+      width: 100%;
+      max-height: 90dvh;
+      overflow: auto;
+      padding: clamp(16px, 2.5vw, 24px);
+      border: 1px solid var(--sidebar-border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .dhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .dhead h2 {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .dlg table {
+      min-width: 520px;
+    }
+
+    .tg {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+    }
+
+    .tg div {
+      background: var(--sidebar-hover);
+      border: 1px solid var(--sidebar-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .tg span {
+      display: block;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      margin-bottom: 2px;
+    }
+
+    .tg b {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stackbar {
+      display: flex;
+      height: 12px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: var(--track-bg);
+      margin: 4px 0 12px;
+    }
+
+    .stackbar i {
+      display: block;
+      height: 100%;
+    }
+
+    .flagbox {
+      background: var(--coral-bg);
+      color: var(--coral);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    /* --- Responsive Breakpoints --- */
+    @media (max-width: 1279px) {
+      .kpis {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .filter-toggle {
+        display: inline-flex;
+      }
+      .filters-grid {
+        display: none;
+        padding-top: 10px;
+        border-top: 1px solid var(--sidebar-border);
+      }
+      .filters-grid.open {
+        display: flex;
+      }
+      .filters-grid select {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 140px;
+      }
+      .filters-grid .chk {
+        flex: 1 1 100%;
+      }
+      #v1 .wrap {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header {
+        padding: 10px 14px;
+      }
+      .header-title {
+        font-size: 1em;
+      }
+      .header-nav a span.nav-label-full {
+        display: none;
+      }
+      .workspace-bar {
+        padding: 12px 14px;
+      }
+      .workspace-actions {
+        width: 100%;
+      }
+      .workspace-actions > * {
+        flex: 1 1 calc(50% - 5px);
+      }
+      .filter-quick .search {
+        flex: 1 1 100%;
+        max-width: none;
+      }
+      .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .kpi {
+        padding: 13px 14px;
+      }
+      .filters-grid select {
+        flex: 1 1 100%;
+      }
+      .bars .r {
+        grid-template-columns: 105px 1fr 44px;
+        gap: 8px;
+        font-size: 12.5px;
+      }
+      .hist {
+        gap: 6px;
+        height: 165px;
+      }
+      .hist div {
+        font-size: 11px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrapper">
-  <div class="head">
-    <div class="top">
-      <div class="top-title">
-        <h1>Legal Vendor Scorecard</h1>
-        <p class="sub" id="src">No data yet. Upload your Excel file to start.</p>
-      </div>
-      <div class="bar">
-        <a class="btn home-btn" href="https://ranjeet-collateral.netlify.app/" id="homeBtn" title="Return to Collateral Policies Portal">&larr; Back to Collateral Policies</a>
-        <label class="btn ghost" style="cursor:pointer">Upload your file<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label>
-        <button class="btn ghost" id="clr">Clear saved data</button>
-        <div class="seg" role="tablist">
-          <button id="t1" role="tab" aria-selected="true">Vendor list</button>
-          <button id="t2" role="tab" aria-selected="false">Overview</button>
-        </div>
-      </div>
+  <!-- Fixed Portal Header matching Collateral.html & PDF Tools -->
+  <div class="header">
+    <div class="header-left">
+      <span class="icon"><i class="fas fa-scale-balanced"></i></span>
+      <h2 class="header-title">Legal Vendor Scorecard</h2>
     </div>
-
-    <div id="filterBar" class="filterbar">
-      <div class="filter-meta" style="margin-top:0">
-        <button type="button" class="btn ghost filter-toggle" id="fToggle" aria-expanded="false">Filters <span class="fbadge" id="fBadge" hidden>0</span></button>
-        <div class="legend"><span class="r-hi">&#9679; Good: 3.5 and above</span> &nbsp; <span class="r-mid">&#9679; Watch: 2.5 to 3.5</span> &nbsp; <span class="r-lo">&#9679; Low: below 2.5</span></div>
-        <div class="count" id="count"></div>
-      </div>
-      <div class="filters" id="filterFields" style="margin-top:8px">
-        <input id="q" type="search" placeholder="Search vendor, service or branch" aria-label="Search" class="search">
-        <select id="fRegion" aria-label="Region"></select>
-        <select id="fRlm" aria-label="RLM"></select>
-        <select id="fZlm" aria-label="ZLM"></select>
-        <select id="fBranch" aria-label="Branch"></select>
-        <select id="fService" aria-label="Service"></select>
-        <select id="fStatus" aria-label="Status"></select>
-        <select id="fAction" aria-label="Action"></select>
-        <select id="fBand" aria-label="Rating band">
-          <option value="">All ratings</option>
-          <option value="good">Good (3.5 and above)</option>
-          <option value="watch">Watch (2.5 to 3.5)</option>
-          <option value="low">Low (below 2.5)</option>
-        </select>
-        <label class="chk"><input type="checkbox" id="fOne"> Only branches with 1 vendor</label>
-        <button class="btn ghost" id="clear">Clear</button>
-        <button class="btn" id="exp" style="margin-left:auto">Export filtered list</button>
+    <div class="header-nav">
+      <a href="/"><i class="fas fa-arrow-left"></i> <span>Go to Collateral Policies</span></a>
+      <div class="theme-switcher">
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">
+          <i class="fas fa-palette"></i>
+        </button>
+        <div class="theme-options" id="themeOptions">
+          <div class="theme-option" onclick="setTheme('default')"><div class="theme-color default"></div><span>Default</span></div>
+          <div class="theme-option" onclick="setTheme('green')"><div class="theme-color green"></div><span>Green</span></div>
+          <div class="theme-option" onclick="setTheme('purple')"><div class="theme-color purple"></div><span>Purple</span></div>
+          <div class="theme-option" onclick="setTheme('dark')"><div class="theme-color dark"></div><span>Dark</span></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- VENDOR LIST VIEW -->
-  <section id="v1">
-    <div class="wrap">
-      <table>
-        <thead>
-          <tr>
-            <th data-k="v">Vendor</th>
-            <th data-k="s">Service</th>
-            <th data-k="b">Branch</th>
-            <th data-k="rg">Region</th>
-            <th data-k="rlm">RLM</th>
-            <th data-k="zlm">ZLM</th>
-            <th data-k="bc" class="num">Vendors in branch</th>
-            <th data-k="st">Status</th>
-            <th data-k="ov" class="num">Rating</th>
-            <th data-k="act">Action</th>
-          </tr>
-        </thead>
-        <tbody id="tb"></tbody>
-      </table>
-    </div>
-    <div class="pager">
-      <button class="btn ghost" id="prev">Previous</button>
-      <span id="pg"></span>
-      <button class="btn ghost" id="next">Next</button>
-    </div>
-    <p class="hint" style="margin-top:14px">Scores are out of 5. Rating is the average of TAT (turnaround time) and Behaviour scores from the Central reviewer. Below 2.5 means replace the vendor. 2.5 to 3.5 means improve and watch. 3.5 and above means keep. Inactive and terminated vendors are closed.</p>
-  </section>
+  <!-- Main Container -->
+  <div class="container">
+    <div class="main" id="mainContent">
 
-  <!-- OVERVIEW DASHBOARD VIEW -->
-  <section id="v2" hidden>
-    <div class="kpis" id="kpis"></div>
+      <!-- Workspace Toolbar & Portal Tabs -->
+      <div class="glass-panel workspace-bar">
+        <div class="workspace-left">
+          <div class="tabs" role="tablist">
+            <button type="button" id="t1" class="tab-btn active" role="tab" aria-selected="true">
+              <i class="fas fa-table"></i> Vendor List
+            </button>
+            <button type="button" id="t2" class="tab-btn" role="tab" aria-selected="false">
+              <i class="fas fa-chart-pie"></i> Overview
+            </button>
+          </div>
+          <span id="src" class="src-badge">No data yet. Upload your Excel file to start.</span>
+        </div>
 
-    <div class="sechead"><h3>Summary</h3><p>What stands out in the current data</p></div>
-    <div class="panel">
-      <h2>What the data says</h2>
-      <p class="hint">Updated automatically from your uploaded data.</p>
-      <ul class="insights" id="insights"></ul>
-    </div>
-
-    <div class="sechead"><h3>Decisions</h3><p>Which vendors to act on, and how the vendors are split</p></div>
-    <div class="grid2">
-      <div class="panel">
-        <h2>What to do with vendors</h2>
-        <p class="hint">How many vendors fall in each group. Click a group to see them.</p>
-        <div id="cDonut" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"></div>
+        <div class="workspace-actions">
+          <label class="primary-button" style="cursor:pointer">
+            <i class="fas fa-upload"></i> Upload Excel / CSV
+            <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden />
+          </label>
+          <button type="button" class="ghost-button" id="clr">
+            <i class="fas fa-trash-can"></i> Clear saved data
+          </button>
+        </div>
       </div>
-      <div class="panel">
-        <h2>Vendors to replace</h2>
-        <p class="hint" id="replHint"></p>
-        <div class="wrap" style="border:0;max-height:330px;overflow:auto">
-          <table style="min-width:520px">
-            <thead><tr><th>Vendor</th><th>Service</th><th>Branch</th><th>Status</th><th class="num">Overall</th></tr></thead>
-            <tbody id="replBody"></tbody>
+
+      <!-- VENDOR LIST TAB -->
+      <section id="v1">
+        <!-- Filter Bar -->
+        <div id="filterBar" class="glass-panel filter-panel">
+          <div class="filter-top-row">
+            <div class="filter-quick">
+              <button type="button" class="ghost-button filter-toggle" id="fToggle" aria-expanded="false">
+                <i class="fas fa-sliders"></i> Filters <span class="fbadge" id="fBadge" hidden>0</span>
+              </button>
+              <input id="q" type="search" placeholder="Search vendor, service, branch, RLM..." aria-label="Search vendors" class="search" />
+            </div>
+            <button type="button" class="primary-button" id="exp" disabled>
+              <i class="fas fa-file-excel"></i> Export filtered list
+            </button>
+          </div>
+
+          <div class="filters-grid" id="filterFields">
+            <select id="fRegion" aria-label="Region"></select>
+            <select id="fRlm" aria-label="RLM"></select>
+            <select id="fZlm" aria-label="ZLM"></select>
+            <select id="fBranch" aria-label="Branch"></select>
+            <select id="fService" aria-label="Service"></select>
+            <select id="fStatus" aria-label="Status"></select>
+            <select id="fAction" aria-label="Action"></select>
+            <select id="fBand" aria-label="Rating band">
+              <option value="">All ratings</option>
+              <option value="good">Good (3.5 and above)</option>
+              <option value="watch">Watch (2.5 to 3.5)</option>
+              <option value="low">Low (below 2.5)</option>
+            </select>
+            <label class="chk"><input type="checkbox" id="fOne" /> Only branches with 1 vendor</label>
+            <button type="button" class="ghost-button" id="clear"><i class="fas fa-rotate-left"></i> Clear</button>
+          </div>
+
+          <div class="filter-meta">
+            <div class="legend">
+              <span class="r-hi">&#9679; Good: 3.5 and above</span>
+              <span class="r-mid">&#9679; Watch: 2.5 to 3.5</span>
+              <span class="r-lo">&#9679; Low: below 2.5</span>
+            </div>
+            <div class="count" id="count">0 of 0 vendors</div>
+          </div>
+        </div>
+
+        <!-- Vendor Table -->
+        <div class="wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-k="v">Vendor</th>
+                <th data-k="s">Service</th>
+                <th data-k="b">Branch</th>
+                <th data-k="rg">Region</th>
+                <th data-k="rlm">RLM</th>
+                <th data-k="zlm">ZLM</th>
+                <th data-k="bc" class="num">Vendors in branch</th>
+                <th data-k="st">Status</th>
+                <th data-k="ov" class="num">Rating</th>
+                <th data-k="act">Action</th>
+              </tr>
+            </thead>
+            <tbody id="tb"></tbody>
           </table>
         </div>
-      </div>
-    </div>
 
-    <div class="sechead"><h3>Regions</h3><p>RLM and ZLM for each region, with its results. Click a region to see its vendors.</p></div>
-    <div class="panel">
-      <div class="wrap" style="border:0">
-        <table style="min-width:740px">
-          <thead><tr><th>Region</th><th>RLM</th><th>ZLM</th><th class="num">Branches</th><th class="num">Vendors</th><th class="num">Active</th><th class="num">Rating</th><th class="num">To replace</th><th>Alert</th></tr></thead>
-          <tbody id="score"></tbody>
-        </table>
-      </div>
-    </div>
+        <div class="pager">
+          <button type="button" class="ghost-button" id="prev">Previous</button>
+          <span id="pg">Page 1 of 1</span>
+          <button type="button" class="ghost-button" id="next">Next</button>
+        </div>
 
-    <div class="sechead"><h3>Branches</h3><p>Vendor count, rating spread and status</p></div>
-    <div class="grid2">
-      <div class="panel"><h2>Vendors in each branch</h2><p class="hint">Red means only one vendor. Click a branch for details.</p><div class="bars" id="cBranch"></div></div>
-      <div class="panel"><h2>How ratings are spread</h2><p class="hint">Number of vendors at each score level. Click a bar to see them.</p><div class="hist" id="cHist"></div></div>
-      <div class="panel"><h2>Vendor status</h2><p class="hint">Click a row to see those vendors.</p><div class="bars" id="cStatus"></div></div>
-    </div>
+        <p class="hint" style="margin-top: 14px">
+          Scores are out of 5. Rating is the average of TAT (turnaround time) and Behaviour scores from the Central reviewer. Below 2.5 means replace the vendor. 2.5 to 3.5 means improve and watch. 3.5 and above means keep. Inactive and terminated vendors are closed.
+        </p>
+      </section>
 
-    <div class="sechead"><h3>Managers</h3><p>Average overall score for each RLM and ZLM. Click a name to see their vendors.</p></div>
-    <div class="grid2">
-      <div class="panel"><h2>By RLM</h2><p class="hint">Regional Legal Manager</p><div class="bars" id="cRlm"></div></div>
-      <div class="panel"><h2>By ZLM</h2><p class="hint">Zonal Legal Manager</p><div class="bars" id="cZlm"></div></div>
-    </div>
-  </section>
-</div>
+      <!-- OVERVIEW DASHBOARD TAB -->
+      <section id="v2" hidden>
+        <div id="dashEmpty" class="glass-panel empty-state" hidden>
+          <div class="empty-icon"><i class="fas fa-chart-column"></i></div>
+          <h3>No scorecard data loaded yet</h3>
+          <p>Upload your Excel (.xlsx, .xls) or CSV file to view KPIs, automated insights, branch risk alerts, and manager scorecards.</p>
+          <label class="primary-button" style="cursor:pointer;margin-top:6px">
+            <i class="fas fa-upload"></i> Upload Excel / CSV
+            <input type="file" id="fileEmpty" accept=".xlsx,.xls,.csv" hidden />
+          </label>
+        </div>
 
-<!-- BRANCH DETAIL MODAL -->
-<div id="modal" class="modal" hidden>
-  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="dhead"><h2 id="mTitle"></h2><button class="btn ghost" id="mClose">Close</button></div>
-    <div id="mBody"></div>
+        <div id="dashContent">
+          <div class="kpis" id="kpis"></div>
+
+          <div class="sechead"><h3>Summary</h3><p>What stands out in the current data</p></div>
+          <div class="glass-panel panel">
+            <h2>What the data says</h2>
+            <p class="hint">Updated automatically from your uploaded file.</p>
+            <ul class="insights" id="insights"></ul>
+          </div>
+
+          <div class="sechead"><h3>Decisions</h3><p>Which vendors to act on, and how the vendors are split</p></div>
+          <div class="grid2">
+            <div class="glass-panel panel">
+              <h2>What to do with vendors</h2>
+              <p class="hint">How many vendors fall in each group. Click a group to see them.</p>
+              <div id="cDonut" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"></div>
+            </div>
+            <div class="glass-panel panel">
+              <h2>Vendors to replace</h2>
+              <p class="hint" id="replHint"></p>
+              <div class="wrap" style="border:0;box-shadow:none;max-height:330px;overflow:auto">
+                <table style="min-width:500px">
+                  <thead><tr><th>Vendor</th><th>Service</th><th>Branch</th><th>Status</th><th class="num">Overall</th></tr></thead>
+                  <tbody id="replBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="sechead"><h3>Regions</h3><p>RLM and ZLM for each region, with its results. Click a region to see its vendors.</p></div>
+          <div class="glass-panel panel">
+            <div class="wrap" style="border:0;box-shadow:none">
+              <table style="min-width:740px">
+                <thead><tr><th>Region</th><th>RLM</th><th>ZLM</th><th class="num">Branches</th><th class="num">Vendors</th><th class="num">Active</th><th class="num">Rating</th><th class="num">To replace</th><th>Alert</th></tr></thead>
+                <tbody id="score"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sechead"><h3>Branches</h3><p>Vendor count, rating spread and status</p></div>
+          <div class="grid2">
+            <div class="glass-panel panel"><h2>Vendors in each branch</h2><p class="hint">Red means only one vendor. Click a branch for details.</p><div class="bars" id="cBranch"></div></div>
+            <div class="glass-panel panel"><h2>How ratings are spread</h2><p class="hint">Number of vendors at each score level. Click a bar to see them.</p><div class="hist" id="cHist"></div></div>
+            <div class="glass-panel panel"><h2>Vendor status</h2><p class="hint">Click a row to see those vendors.</p><div class="bars" id="cStatus"></div></div>
+          </div>
+
+          <div class="sechead"><h3>Managers</h3><p>Average overall score for each RLM and ZLM. Click a name to see their vendors.</p></div>
+          <div class="grid2">
+            <div class="glass-panel panel"><h2>By RLM</h2><p class="hint">Regional Legal Manager</p><div class="bars" id="cRlm"></div></div>
+            <div class="glass-panel panel"><h2>By ZLM</h2><p class="hint">Zonal Legal Manager</p><div class="bars" id="cZlm"></div></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
   </div>
-</div>
 
-<script>
-const num = v => { const x = parseFloat(v); return isNaN(x) ? null : x; };
-const avg = a => { a = a.filter(x => x !== null && x !== undefined); return a.length ? a.reduce((p, c) => p + c, 0) / a.length : null; };
-const fmt = x => x === null || x === undefined ? '–' : x.toFixed(1);
-const rc = x => x === null ? '' : x >= 3.5 ? 'r-hi' : x >= 2.5 ? 'r-mid' : 'r-lo';
-const acss = a => a === 'Replace vendor' ? 'act-replace' : a === 'Improve and watch' ? 'act-improve' : a === 'Keep' ? 'act-retain' : 'act-other';
-const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-
-let data = [], view = [], page = 0;
-const PER = 50;
-const F = { rlm:'', zlm:'', region:'', branch:'', service:'', status:'', action:'', q:'', band:'', one:false };
-
-function pickCol(row, names) {
-  for (const n of names) {
-    if (row[n] !== undefined && row[n] !== '') return row[n];
-  }
-  const keys = Object.keys(row);
-  for (const n of names) {
-    const target = n.toLowerCase().replace(/\s+/g, '');
-    const found = keys.find(k => k.toLowerCase().replace(/\s+/g, '') === target);
-    if (found && row[found] !== undefined && row[found] !== '') return row[found];
-  }
-  return '';
-}
-
-function build(rows) {
-  const cleanRows = rows.filter(r => pickCol(r, ['Vendor', 'Vendor Name']) || pickCol(r, ['Branch']) || pickCol(r, ['Service']));
-  const bc = {};
-  cleanRows.forEach(r => {
-    const b = String(pickCol(r, ['Branch']) || 'Unassigned').trim();
-    bc[b] = (bc[b] || 0) + 1;
-  });
-  return cleanRows.map(r => {
-    const cT = num(pickCol(r, ['Central TAT', 'TAT', 'Speed']));
-    const cB = num(pickCol(r, ['Central Behaviour', 'Central Behavior', 'Behaviour', 'Behavior']));
-    const ov = avg([cT, cB]);
-    const st = String(pickCol(r, ['Status']) || 'Active').trim();
-    const b = String(pickCol(r, ['Branch']) || 'Unassigned').trim();
-    let act;
-    if (/inactive|terminat/i.test(st)) act = 'Closed (inactive)';
-    else if (/hold/i.test(st)) act = 'On hold – check';
-    else if (ov === null) act = 'Waiting for ratings';
-    else act = ov < 2.5 ? 'Replace vendor' : ov < 3.5 ? 'Improve and watch' : 'Keep';
-    return {
-      rg: String(pickCol(r, ['Region']) || '').trim(),
-      rlm: String(pickCol(r, ['RLM']) || '').trim(),
-      zlm: String(pickCol(r, ['ZLM']) || '').trim(),
-      v: String(pickCol(r, ['Vendor', 'Vendor Name']) || 'Unnamed Vendor').trim(),
-      s: String(pickCol(r, ['Service']) || '').trim(),
-      b,
-      st,
-      bc: bc[b] || 1,
-      cT,
-      cB,
-      ov,
-      act
-    };
-  });
-}
-
-function updateFilterBadge() {
-  const activeCount = [F.region, F.rlm, F.zlm, F.branch, F.service, F.status, F.action, F.q, F.band].filter(Boolean).length + (F.one ? 1 : 0);
-  const badge = document.getElementById('fBadge');
-  badge.textContent = activeCount;
-  badge.hidden = activeCount === 0;
-}
-
-function filtered() {
-  const q = (F.q || '').trim().toLowerCase();
-  const band = v => v.ov === null ? '' : v.ov >= 3.5 ? 'good' : v.ov >= 2.5 ? 'watch' : 'low';
-  return data.filter(v =>
-    (!F.region || v.rg === F.region) &&
-    (!F.rlm || v.rlm === F.rlm) &&
-    (!F.zlm || v.zlm === F.zlm) &&
-    (!F.branch || v.b === F.branch) &&
-    (!F.service || v.s === F.service) &&
-    (!F.status || v.st === F.status) &&
-    (!F.action || v.act === F.action) &&
-    (!q || [v.v, v.s, v.b, v.rg, v.rlm, v.zlm, v.st, v.act].join(' ').toLowerCase().includes(q)) &&
-    (!F.band || band(v) === F.band) &&
-    (!F.one || v.bc < 2)
-  );
-}
-
-function apply() {
-  updateFilterBadge();
-  view = filtered();
-  page = 0;
-  renderTable();
-}
-
-let sortKey = 'ov', sortDir = 1;
-function sortRows() {
-  if (sortKey) {
-    view.sort((a, b) => {
-      let x = a[sortKey], y = b[sortKey];
-      if (typeof x === 'string') return x.localeCompare(y) * sortDir;
-      x = x ?? -1;
-      y = y ?? -1;
-      return (x - y) * sortDir;
-    });
-  }
-  document.querySelectorAll('thead th[data-k]').forEach(th => {
-    th.classList.toggle('on', th.dataset.k === sortKey);
-    th.dataset.arrow = sortDir > 0 ? '▲' : '▼';
-  });
-}
-
-function scb(x) { return x === null || x === undefined ? '' : x >= 3.5 ? 'good' : x >= 2.5 ? 'watch' : 'low'; }
-function stcls(st) { return /active/i.test(st) ? 'st-active' : /inactive/i.test(st) ? 'st-inactive' : /hold/i.test(st) ? 'st-hold' : /terminat/i.test(st) ? 'st-term' : 'st-inactive'; }
-
-function renderTable() {
-  sortRows();
-  const pages = Math.max(1, Math.ceil(view.length / PER));
-  page = Math.min(page, pages - 1);
-  const rows = view.slice(page * PER, page * PER + PER);
-  const pill = x => {
-    if (x === null || x === undefined) return '<span class="rbn">–</span>';
-    const c = scb(x);
-    const n = Math.max(0, Math.min(5, Math.round(x)));
-    return `<div class="rb"><div class="rbt"><div class="rbf ${c}" style="width:${(x / 5 * 100).toFixed(0)}%"></div></div><span class="rbn ${c}">${x.toFixed(1)}</span></div><div class="stars ${c}" title="${x.toFixed(1)} out of 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div>`;
-  };
-  document.getElementById('tb').innerHTML = rows.map(v => `<tr class="bd-${scb(v.ov)}">
-    <td><b>${esc(v.v)}</b></td>
-    <td>${esc(v.s)}</td>
-    <td class="br">${esc(v.b)}</td>
-    <td>${esc(v.rg)}</td>
-    <td>${esc(v.rlm)}</td>
-    <td>${esc(v.zlm)}</td>
-    <td class="num"><span class="chip ${v.bc < 2 ? 'one' : ''}">${v.bc}${v.bc < 2 ? ' · only 1' : ''}</span></td>
-    <td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td>
-    <td class="num">${pill(v.ov)}<small>Speed ${fmt(v.cT)} · Behaviour ${fmt(v.cB)}</small></td>
-    <td class="${acss(v.act)}">${esc(v.act)}</td>
-  </tr>`).join('') ||
-  `<tr><td colspan="10" style="color:var(--mut);padding:20px 14px">${data.length ? 'No vendors match these filters.' : 'No data yet. Upload your Excel or CSV file using "Upload your file" above to view your vendors.'}</td></tr>`;
-
-  document.getElementById('count').textContent = `${view.length} of ${data.length} vendors`;
-  document.getElementById('pg').textContent = `Page ${page + 1} of ${pages}`;
-  document.getElementById('prev').disabled = page === 0;
-  document.getElementById('next').disabled = page >= pages - 1;
-}
-
-function fillSelect(id, label, values, key) {
-  const s = document.getElementById(id);
-  const uniq = [...new Set(values.filter(Boolean))].sort();
-  s.innerHTML = `<option value="">All ${label}</option>` + uniq.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
-  s.value = F[key];
-}
-
-function populate() {
-  fillSelect('fRegion', 'regions', data.map(v => v.rg), 'region');
-  fillSelect('fRlm', 'RLMs', data.map(v => v.rlm), 'rlm');
-  fillSelect('fZlm', 'ZLMs', data.map(v => v.zlm), 'zlm');
-  fillSelect('fBranch', 'branches', data.map(v => v.b), 'branch');
-  fillSelect('fService', 'services', data.map(v => v.s), 'service');
-  fillSelect('fStatus', 'statuses', data.map(v => v.st), 'status');
-  fillSelect('fAction', 'actions', data.map(v => v.act), 'action');
-}
-
-function bars(el, items) {
-  el.innerHTML = '';
-  if (!items.length) {
-    el.innerHTML = '<p style="color:var(--mut);font-size:13px;margin:4px 0">No data available yet.</p>';
-    return;
-  }
-  const max = Math.max(...items.map(i => i.v), 1);
-  items.forEach(it => {
-    const d = document.createElement('div');
-    d.className = 'r ' + (it.cls || '');
-    d.innerHTML = `<span class="lb" title="${esc(it.label)}">${esc(it.label)}</span><span class="t"><span class="f" style="width:${(it.v / max * 100).toFixed(1)}%"></span></span><span class="v">${esc(it.text)}</span>`;
-    if (it.click) d.onclick = it.click;
-    el.appendChild(d);
-  });
-}
-
-function setFilter(key, val) {
-  F[key] = val;
-  const id = { branch:'fBranch', service:'fService', status:'fStatus', action:'fAction' }[key];
-  if (id) document.getElementById(id).value = val;
-  apply();
-  showTab('t1');
-}
-
-function branchList() {
-  return [...new Set(data.map(v => v.b).filter(Boolean))];
-}
-
-function renderDash() {
-  const branches = branchList();
-  const scoreBars = (el, key, field) => {
-    const names = [...new Set(data.map(v => v[key]).filter(Boolean))].sort();
-    bars(el, names.map(x => {
-      const a = avg(data.filter(v => v[key] === x).map(v => v.ov));
-      return {
-        label: x,
-        v: a || 0,
-        text: fmt(a),
-        cls: a === null ? '' : a >= 3.5 ? 'a-retain' : a >= 2.5 ? 'a-improve' : 'a-replace',
-        click: () => setPerson(field, x)
-      };
-    }));
-  };
-  scoreBars(document.getElementById('cRlm'), 'rlm', 'rlm');
-  scoreBars(document.getElementById('cZlm'), 'zlm', 'zlm');
-
-  const counts = {};
-  data.forEach(v => counts[v.b] = (counts[v.b] || 0) + 1);
-  const single = branches.filter(b => counts[b] < 2);
-  const active = data.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length;
-  const repl = data.filter(v => v.act === 'Replace vendor').length;
-
-  document.getElementById('kpis').innerHTML = [
-    [data.length, 'Total vendors', ''],
-    [active, 'Active vendors', ''],
-    [fmt(avg(data.map(v => v.ov))), 'Average rating', ''],
-    [branches.length, 'Branches', ''],
-    [single.length, 'Branches with 1 vendor', single.length ? 'alert' : ''],
-    [repl, 'Vendors to replace', repl ? 'alert' : '']
-  ].map(([a, b, c]) => `<div class="kpi ${c}"><b>${a}</b><span>${b}</span></div>`).join('');
-
-  bars(document.getElementById('cBranch'), Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(b => ({
-    label: b,
-    v: counts[b],
-    text: counts[b],
-    cls: counts[b] < 2 ? 'warn' : '',
-    click: () => openBranch(b)
-  })));
-
-  const bands = [[1, 2, '1.0–1.9'], [2, 3, '2.0–2.9'], [3, 3.5, '3.0–3.4'], [3.5, 4, '3.5–3.9'], [4, 5.01, '4.0–5.0']];
-  const bc = bands.map(([lo, hi, l]) => ({ lo, hi, l, c: data.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi).length }));
-  const mx = Math.max(...bc.map(b => b.c), 1);
-  document.getElementById('cHist').innerHTML = bc.map(b => `<div data-lo="${b.lo}" data-hi="${b.hi}"><b>${b.c}</b><i style="height:${Math.max(4, b.c / mx * 100)}%"></i>${b.l}</div>`).join('');
-  document.querySelectorAll('#cHist div').forEach(d => d.onclick = () => {
-    const lo = +d.dataset.lo, hi = +d.dataset.hi;
-    Object.keys(F).forEach(k => F[k] = '');
-    F.one = false;
-    document.getElementById('q').value = '';
-    document.getElementById('fBand').value = '';
-    document.getElementById('fOne').checked = false;
-    populate();
-    updateFilterBadge();
-    view = data.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi);
-    page = 0;
-    renderTable();
-    showTab('t1');
-  });
-
-  const sc = {};
-  data.forEach(v => sc[v.st] = (sc[v.st] || 0) + 1);
-  bars(document.getElementById('cStatus'), Object.keys(sc).sort((a, b) => sc[b] - sc[a]).map(s => ({
-    label: s,
-    v: sc[s],
-    text: sc[s],
-    click: () => setFilter('status', s)
-  })));
-}
-
-function stats(rows) {
-  const a = rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st));
-  return {
-    n: rows.length,
-    act: a.length,
-    ov: avg(rows.map(v => v.ov)),
-    repl: rows.filter(v => v.act === 'Replace vendor').length,
-    cT: avg(rows.map(v => v.cT)),
-    cB: avg(rows.map(v => v.cB))
-  };
-}
-
-function renderAnalysis() {
-  renderReplace();
-  if (!data.length) {
-    document.getElementById('insights').innerHTML = '<li>Upload your Excel or CSV file to generate automatic insights.</li>';
-    document.getElementById('score').innerHTML = '<tr><td colspan="9" style="color:var(--mut)">No regional data yet.</td></tr>';
-    document.getElementById('cDonut').innerHTML = '<p style="color:var(--mut);font-size:13px;margin:0">Upload data to see action breakdown.</p>';
-    return;
-  }
-
-  const branches = branchList();
-  const sc = {};
-  branches.forEach(b => sc[b] = stats(data.filter(v => v.b === b)));
-  const all = stats(data);
-  const usable = branches.filter(b => sc[b].n >= 2 && sc[b].ov !== null);
-  const sorted = [...usable].sort((a, b) => sc[b].ov - sc[a].ov);
-  const singles = branches.filter(b => sc[b].n < 2);
-  const svcList = [...new Set(data.map(v => v.s).filter(Boolean))];
-  const lowSvc = svcList.map(s => ({ s, a: avg(data.filter(v => v.s === s).map(v => v.ov)) })).filter(x => x.a !== null).sort((a, b) => a.a - b.a);
-
-  const ins = [];
-  if (singles.length) ins.push(['warn', `${singles.length} branch${singles.length > 1 ? 'es have' : ' has'} only one vendor: ${singles.join(', ')}. Add a backup vendor so the branch is not dependent on one firm.`]);
-  if (sorted.length) ins.push(['good', `Best performing branch with 2 or more vendors is ${sorted[0]} with an overall score of ${fmt(sc[sorted[0]].ov)}.`]);
-  if (sorted.length > 1) ins.push(['bad', `Lowest overall score is at ${sorted[sorted.length - 1]} at ${fmt(sc[sorted[sorted.length - 1]].ov)}. Review its vendors first.`]);
-  if (all.act > 0) ins.push([all.repl / all.act > 0.2 ? 'bad' : '', `${all.repl} active vendor${all.repl === 1 ? '' : 's'} (${((all.repl / all.act) * 100).toFixed(0)}% of active) fall below 2.5 and should be considered for replacement.`]);
-  if (lowSvc.length > 1) ins.push(['warn', `${lowSvc[0].s} is the weakest service at ${fmt(lowSvc[0].a)} overall. ${lowSvc[lowSvc.length - 1].s} is the strongest at ${fmt(lowSvc[lowSvc.length - 1].a)}.`]);
-  if (all.cT !== null || all.cB !== null) ins.push(['', `Central TAT averages ${fmt(all.cT)} and behaviour ${fmt(all.cB)} across all rated vendors.`]);
-  document.getElementById('insights').innerHTML = ins.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('');
-
-  const regs = [...new Set(data.map(v => v.rg || 'Unassigned'))].sort();
-  const tbR = document.getElementById('score');
-  tbR.innerHTML = regs.map(rg => {
-    const rows = data.filter(v => (v.rg || 'Unassigned') === rg);
-    const bl = [...new Set(rows.map(v => v.b))];
-    const one = bl.filter(b => rows.filter(v => v.b === b).length < 2).length;
-    const ov = avg(rows.map(v => v.ov));
-    const rlm = [...new Set(rows.map(v => v.rlm).filter(Boolean))].join(', ') || '–';
-    const zlm = [...new Set(rows.map(v => v.zlm).filter(Boolean))].join(', ') || '–';
-    return `<tr class="clk" data-rg="${esc(rg === 'Unassigned' ? '' : rg)}">
-      <td><b>${esc(rg)}</b></td>
-      <td>${esc(rlm)}</td>
-      <td>${esc(zlm)}</td>
-      <td class="num">${bl.length}</td>
-      <td class="num">${rows.length}</td>
-      <td class="num">${rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length}</td>
-      <td class="num"><span class="sc ${scb(ov)}">${fmt(ov)}</span></td>
-      <td class="num">${rows.filter(v => v.act === 'Replace vendor').length}</td>
-      <td>${one ? `<span class="flag">${one} branch${one > 1 ? 'es' : ''} with 1 vendor</span>` : ''}</td>
-    </tr>`;
-  }).join('');
-  tbR.querySelectorAll('tr').forEach(r => r.onclick = () => { if (r.dataset.rg) setRegion(r.dataset.rg); });
-
-  renderCharts();
-}
-
-const ACOL = {
-  'Keep': '#1E6B45',
-  'Improve and watch': '#B7791F',
-  'Replace vendor': '#B23B3B',
-  'On hold – check': '#7A8A83',
-  'Closed (inactive)': '#B9C4BE',
-  'Waiting for ratings': '#D2DDD7'
-};
-
-function closeModal() { document.getElementById('modal').hidden = true; }
-
-function openBranch(b) {
-  const rows = data.filter(v => v.b === b);
-  const act = rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st));
-  const ov = avg(rows.map(v => v.ov));
-  const rep = rows.filter(v => v.act === 'Replace vendor').length;
-  const ac = {};
-  rows.forEach(v => ac[v.act] = (ac[v.act] || 0) + 1);
-  const n = rows.length || 1;
-  const keys = Object.keys(ACOL).filter(k => ac[k]);
-  const stack = keys.map(k => `<i title="${esc(k)}: ${ac[k]}" style="width:${(ac[k] / n * 100).toFixed(1)}%;background:${ACOL[k]}"></i>`).join('');
-  const legend = keys.map(k => `<span style="margin-right:14px;font-size:12.5px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ACOL[k]};margin-right:6px"></i>${esc(k)}: <b>${ac[k]}</b></span>`).join('');
-  const warn = rows.length < 2 ? `<p class="flagbox">Only ${rows.length} vendor in this branch. Add a backup vendor.</p>` : '';
-  const list = [...rows].sort((x, y) => (x.ov ?? 9) - (y.ov ?? 9));
-  const first = rows[0] || {};
-  document.getElementById('mTitle').textContent = `${b} branch`;
-  document.getElementById('mBody').innerHTML = `${warn}
-    <div class="tg" style="margin-bottom:14px">
-      <div><span>Region</span><b style="font-size:17px">${esc(first.rg || '–')}</b></div>
-      <div><span>RLM</span><b style="font-size:17px">${esc(first.rlm || '–')}</b></div>
-      <div><span>ZLM</span><b style="font-size:17px">${esc(first.zlm || '–')}</b></div>
-      <div><span>Vendors</span><b>${rows.length}</b></div>
-      <div><span>Active</span><b>${act.length}</b></div>
-      <div><span>Rating</span><b class="${rc(ov)}">${fmt(ov)}</b></div>
-      <div><span>To replace</span><b style="color:var(--coral)">${rep}</b></div>
+  <!-- BRANCH DETAIL MODAL -->
+  <div id="modal" class="modal" hidden>
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="dhead">
+        <h2 id="mTitle"></h2>
+        <button type="button" class="ghost-button" id="mClose"><i class="fas fa-xmark"></i> Close</button>
+      </div>
+      <div id="mBody"></div>
     </div>
-    <div class="stackbar">${stack}</div>
-    <div style="margin-bottom:16px">${legend}</div>
-    <div class="wrap" style="border:0;max-height:340px;overflow:auto">
-      <table>
-        <thead><tr><th>Vendor</th><th>Service</th><th>Status</th><th class="num">Rating</th><th>Action</th></tr></thead>
-        <tbody>${list.map(v => `<tr><td><b>${esc(v.v)}</b></td><td>${esc(v.s)}</td><td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td><td class="${acss(v.act)}">${esc(v.act)}</td></tr>`).join('')}</tbody>
-      </table>
-    </div>
-    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
-      <button class="btn ghost" id="mClose2">Close</button>
-      <button class="btn" id="mShow">Show in vendor list</button>
-    </div>`;
-  document.getElementById('modal').hidden = false;
-  document.getElementById('mClose2').onclick = closeModal;
-  document.getElementById('mShow').onclick = () => { closeModal(); setFilter('branch', b); };
-  document.getElementById('mClose').focus();
-}
+  </div>
 
-function renderReplace() {
-  const list = data.filter(v => v.act === 'Replace vendor').sort((a, b) => (a.ov ?? 9) - (b.ov ?? 9));
-  document.getElementById('replHint').textContent = list.length ? `${list.length} active vendor${list.length === 1 ? '' : 's'} score below 2.5. Lowest score first.` : 'No vendors need replacing right now.';
-  document.getElementById('replBody').innerHTML = list.map(v => `<tr><td><b>${esc(v.v)}</b></td><td>${esc(v.s)}</td><td class="br">${esc(v.b)}</td><td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--mut)">None</td></tr>';
-}
-
-function renderCharts() {
-  const ac = {};
-  data.forEach(v => ac[v.act] = (ac[v.act] || 0) + 1);
-  const keys = Object.keys(ACOL).filter(k => ac[k]);
-  const tot = data.length || 1, C = 2 * Math.PI * 60;
-  let off = 0;
-  const segs = keys.map(k => {
-    const len = ac[k] / tot * C;
-    const x = `<circle r="60" cx="80" cy="80" fill="none" stroke="${ACOL[k]}" stroke-width="24" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-a="${esc(k)}" style="cursor:pointer"></circle>`;
-    off += len;
-    return x;
-  }).join('');
-  const legend = keys.map(k => `<div data-a="${esc(k)}" style="display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ACOL[k]};margin-right:8px"></i>${esc(k)}</span><b style="font-variant-numeric:tabular-nums">${ac[k]} · ${(ac[k] / tot * 100).toFixed(0)}%</b></div>`).join('');
-  document.getElementById('cDonut').innerHTML = `<svg viewBox="0 0 160 160" width="160" height="160" style="transform:rotate(-90deg);flex:0 0 160px">${segs}</svg><div style="flex:1;min-width:190px;display:grid;gap:10px">${legend}</div>`;
-  document.querySelectorAll('#cDonut [data-a]').forEach(el => el.onclick = () => setFilter('action', el.dataset.a));
-}
-
-function showTab(id) {
-  const t1 = id === 't1';
-  document.getElementById('v1').hidden = !t1;
-  document.getElementById('v2').hidden = t1;
-  document.getElementById('filterBar').hidden = !t1;
-  document.getElementById('t1').setAttribute('aria-selected', t1);
-  document.getElementById('t2').setAttribute('aria-selected', !t1);
-  if (!t1) { renderDash(); renderAnalysis(); }
-}
-
-function load(rows, label) {
-  data = build(rows);
-  Object.keys(F).forEach(k => F[k] = '');
-  F.one = false;
-  document.getElementById('q').value = '';
-  document.getElementById('fBand').value = '';
-  document.getElementById('fOne').checked = false;
-  populate();
-  apply();
-  document.getElementById('src').textContent = label;
-}
-
-// Event Listeners
-document.getElementById('homeBtn').onclick = function(e) {
-  if (window.location.hostname.includes('ranjeet-collateral.netlify.app')) {
-    e.preventDefault();
-    window.location.href = '/';
-  }
-};
-
-document.getElementById('fToggle').onclick = function() {
-  const box = document.getElementById('filterFields');
-  const open = box.classList.toggle('open');
-  this.setAttribute('aria-expanded', open);
-};
-
-['t1', 't2'].forEach(t => document.getElementById(t).onclick = () => showTab(t));
-document.getElementById('mClose').onclick = closeModal;
-document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-['fBranch', 'fService', 'fStatus', 'fAction'].forEach((id, i) => {
-  const k = ['branch', 'service', 'status', 'action'][i];
-  document.getElementById(id).onchange = e => { F[k] = e.target.value; apply(); };
-});
-
-document.getElementById('clear').onclick = () => {
-  Object.keys(F).forEach(k => F[k] = '');
-  F.one = false;
-  document.getElementById('q').value = '';
-  document.getElementById('fBand').value = '';
-  document.getElementById('fOne').checked = false;
-  populate();
-  apply();
-};
-
-document.getElementById('q').oninput = e => { F.q = e.target.value; apply(); };
-document.getElementById('fBand').onchange = e => { F.band = e.target.value; apply(); };
-document.getElementById('fRegion').onchange = e => { F.region = e.target.value; apply(); };
-document.getElementById('fRlm').onchange = e => { F.rlm = e.target.value; apply(); };
-document.getElementById('fZlm').onchange = e => { F.zlm = e.target.value; apply(); };
-document.getElementById('fOne').onchange = e => { F.one = e.target.checked; apply(); };
-
-function setPerson(key, val) { F[key] = val; populate(); apply(); showTab('t1'); }
-function setRegion(rg) { F.region = rg; populate(); apply(); showTab('t1'); }
-
-document.querySelectorAll('thead th[data-k]').forEach(th => th.onclick = () => {
-  const k = th.dataset.k;
-  if (sortKey === k) sortDir *= -1;
-  else { sortKey = k; sortDir = 1; }
-  renderTable();
-});
-
-const r2 = x => x == null ? '' : +x.toFixed(2);
-document.getElementById('exp').onclick = () => {
-  const rows = view.map(v => ({
-    Vendor: v.v,
-    Service: v.s,
-    Branch: v.b,
-    Region: v.rg,
-    RLM: v.rlm,
-    ZLM: v.zlm,
-    'Vendors in branch': v.bc,
-    Status: v.st,
-    'Central TAT': r2(v.cT),
-    'Central Behaviour': r2(v.cB),
-    Rating: r2(v.ov),
-    Action: v.act
-  }));
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Vendors');
-  XLSX.writeFile(wb, 'vendor_rating_export.xlsx');
-};
-
-document.getElementById('prev').onclick = () => { page--; renderTable(); };
-document.getElementById('next').onclick = () => { page++; renderTable(); };
-document.getElementById('clr').onclick = () => {
-  clearSaved();
-  load([], 'Saved data cleared. Upload your Excel file to start.');
-  if (!document.getElementById('v2').hidden) { renderDash(); renderAnalysis(); }
-};
-
-document.getElementById('file').onchange = e => {
-  const f = e.target.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = ev => {
-    const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
-    load(rows, `Loaded ${f.name}: ${rows.length} vendors`);
-    saveData(rows, f.name);
-    if (!document.getElementById('v2').hidden) { renderDash(); renderAnalysis(); }
-  };
-  r.readAsArrayBuffer(f);
-};
-
-// Local Storage Persistence (2-hour TTL)
-const KEY = 'vendorScorecard.v1', TTL = 2 * 60 * 60 * 1000;
-function saveData(rows, name) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), name, rows })); } catch (e) {} }
-function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
-function restore() {
-  try {
-    const j = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (j && Date.now() - j.t < TTL && j.rows && j.rows.length) {
-      saveData(j.rows, j.name);
-      load(j.rows, `Restored ${j.name} (${j.rows.length} vendors). Upload a new file to replace it.`);
-      return true;
+  <script>
+    // --- Portal Theme Switcher (Synced with Collateral Portal via 'portalTheme') ---
+    function setTheme(theme) {
+      document.body.className = theme && theme !== 'default' ? `theme-${theme}` : '';
+      try { localStorage.setItem('portalTheme', theme || 'default'); } catch (e) {}
+      const opts = document.getElementById('themeOptions');
+      if (opts) opts.classList.remove('show');
     }
-    if (j) clearSaved();
-  } catch (e) {}
-  return false;
-}
 
-if (!restore()) load([], 'No data yet. Upload your Excel file to start.');
-</script>
+    function toggleThemeOptions() {
+      const opts = document.getElementById('themeOptions');
+      if (opts) opts.classList.toggle('show');
+    }
+
+    // --- Helpers ---
+    const num = v => { const x = parseFloat(v); return isNaN(x) ? null : x; };
+    const avg = a => { a = a.filter(x => x !== null && x !== undefined); return a.length ? a.reduce((p, c) => p + c, 0) / a.length : null; };
+    const fmt = x => x === null || x === undefined ? '–' : x.toFixed(1);
+    const rc = x => x === null ? '' : x >= 3.5 ? 'r-hi' : x >= 2.5 ? 'r-mid' : 'r-lo';
+    const acss = a => a === 'Replace vendor' ? 'act-replace' : a === 'Improve and watch' ? 'act-improve' : a === 'Keep' ? 'act-retain' : 'act-other';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+
+    let data = [], view = [], page = 0;
+    const PER = 50;
+    const F = { rlm:'', zlm:'', region:'', branch:'', service:'', status:'', action:'', q:'', band:'', one:false };
+
+    function pickCol(row, names) {
+      for (const n of names) {
+        if (row[n] !== undefined && row[n] !== '') return row[n];
+      }
+      const keys = Object.keys(row);
+      for (const n of names) {
+        const target = n.toLowerCase().replace(/\s+/g, '');
+        const found = keys.find(k => k.toLowerCase().replace(/\s+/g, '') === target);
+        if (found && row[found] !== undefined && row[found] !== '') return row[found];
+      }
+      return '';
+    }
+
+    function build(rows) {
+      const cleanRows = rows.filter(r => pickCol(r, ['Vendor', 'Vendor Name']) || pickCol(r, ['Branch']) || pickCol(r, ['Service']));
+      const bc = {};
+      cleanRows.forEach(r => {
+        const b = String(pickCol(r, ['Branch']) || 'Unassigned').trim();
+        bc[b] = (bc[b] || 0) + 1;
+      });
+      return cleanRows.map(r => {
+        const cT = num(pickCol(r, ['Central TAT', 'TAT', 'Speed']));
+        const cB = num(pickCol(r, ['Central Behaviour', 'Central Behavior', 'Behaviour', 'Behavior']));
+        const ov = avg([cT, cB]);
+        const st = String(pickCol(r, ['Status']) || 'Active').trim();
+        const b = String(pickCol(r, ['Branch']) || 'Unassigned').trim();
+        let act;
+        if (/inactive|terminat/i.test(st)) act = 'Closed (inactive)';
+        else if (/hold/i.test(st)) act = 'On hold – check';
+        else if (ov === null) act = 'Waiting for ratings';
+        else act = ov < 2.5 ? 'Replace vendor' : ov < 3.5 ? 'Improve and watch' : 'Keep';
+        return {
+          rg: String(pickCol(r, ['Region']) || '').trim(),
+          rlm: String(pickCol(r, ['RLM']) || '').trim(),
+          zlm: String(pickCol(r, ['ZLM']) || '').trim(),
+          v: String(pickCol(r, ['Vendor', 'Vendor Name']) || 'Unnamed Vendor').trim(),
+          s: String(pickCol(r, ['Service']) || '').trim(),
+          b,
+          st,
+          bc: bc[b] || 1,
+          cT,
+          cB,
+          ov,
+          act
+        };
+      });
+    }
+
+    function updateFilterBadge() {
+      const activeCount = [F.region, F.rlm, F.zlm, F.branch, F.service, F.status, F.action, F.band].filter(Boolean).length + (F.one ? 1 : 0);
+      const badge = document.getElementById('fBadge');
+      badge.textContent = activeCount;
+      badge.hidden = activeCount === 0;
+    }
+
+    function filtered() {
+      const q = (F.q || '').trim().toLowerCase();
+      const band = v => v.ov === null ? '' : v.ov >= 3.5 ? 'good' : v.ov >= 2.5 ? 'watch' : 'low';
+      return data.filter(v =>
+        (!F.region || v.rg === F.region) &&
+        (!F.rlm || v.rlm === F.rlm) &&
+        (!F.zlm || v.zlm === F.zlm) &&
+        (!F.branch || v.b === F.branch) &&
+        (!F.service || v.s === F.service) &&
+        (!F.status || v.st === F.status) &&
+        (!F.action || v.act === F.action) &&
+        (!q || [v.v, v.s, v.b, v.rg, v.rlm, v.zlm, v.st, v.act].join(' ').toLowerCase().includes(q)) &&
+        (!F.band || band(v) === F.band) &&
+        (!F.one || v.bc < 2)
+      );
+    }
+
+    function apply() {
+      updateFilterBadge();
+      view = filtered();
+      page = 0;
+      renderTable();
+    }
+
+    let sortKey = 'ov', sortDir = 1;
+    function sortRows() {
+      if (sortKey) {
+        view.sort((a, b) => {
+          let x = a[sortKey], y = b[sortKey];
+          if (typeof x === 'string') return x.localeCompare(y) * sortDir;
+          x = x ?? -1;
+          y = y ?? -1;
+          return (x - y) * sortDir;
+        });
+      }
+      document.querySelectorAll('thead th[data-k]').forEach(th => {
+        th.classList.toggle('on', th.dataset.k === sortKey);
+        th.dataset.arrow = sortDir > 0 ? '▲' : '▼';
+      });
+    }
+
+    function scb(x) { return x === null || x === undefined ? '' : x >= 3.5 ? 'good' : x >= 2.5 ? 'watch' : 'low'; }
+    function stcls(st) { return /active/i.test(st) && !/inactive/i.test(st) ? 'st-active' : /inactive/i.test(st) ? 'st-inactive' : /hold/i.test(st) ? 'st-hold' : /terminat/i.test(st) ? 'st-term' : 'st-inactive'; }
+
+    function renderTable() {
+      sortRows();
+      const pages = Math.max(1, Math.ceil(view.length / PER));
+      page = Math.min(page, pages - 1);
+      const rows = view.slice(page * PER, page * PER + PER);
+      const pill = x => {
+        if (x === null || x === undefined) return '<span class="rbn">–</span>';
+        const c = scb(x);
+        const n = Math.max(0, Math.min(5, Math.round(x)));
+        return `<div class="rb"><div class="rbt"><div class="rbf ${c}" style="width:${(x / 5 * 100).toFixed(0)}%"></div></div><span class="rbn ${c}">${x.toFixed(1)}</span></div><div class="stars ${c}" title="${x.toFixed(1)} out of 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</div>`;
+      };
+
+      document.getElementById('tb').innerHTML = rows.map(v => `<tr class="bd-${scb(v.ov)}">
+        <td><b>${esc(v.v)}</b></td>
+        <td>${esc(v.s)}</td>
+        <td class="br">${esc(v.b)}</td>
+        <td>${esc(v.rg)}</td>
+        <td>${esc(v.rlm)}</td>
+        <td>${esc(v.zlm)}</td>
+        <td class="num"><span class="chip ${v.bc < 2 ? 'one' : ''}">${v.bc}${v.bc < 2 ? ' · only 1' : ''}</span></td>
+        <td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td>
+        <td class="num">${pill(v.ov)}<small>Speed ${fmt(v.cT)} · Behaviour ${fmt(v.cB)}</small></td>
+        <td class="${acss(v.act)}">${esc(v.act)}</td>
+      </tr>`).join('') ||
+      `<tr><td colspan="10" style="text-align:center;padding:34px 16px;color:var(--text-secondary)">${
+        data.length
+          ? 'No vendors match these filters. Try adjusting or clearing your filters.'
+          : 'No data yet. Click <b>Upload Excel / CSV</b> above to load your vendor scorecard.'
+      }</td></tr>`;
+
+      document.getElementById('count').textContent = `${view.length} of ${data.length} vendors`;
+      document.getElementById('pg').textContent = `Page ${page + 1} of ${pages}`;
+      document.getElementById('prev').disabled = page === 0;
+      document.getElementById('next').disabled = page >= pages - 1;
+      document.getElementById('exp').disabled = view.length === 0;
+    }
+
+    function fillSelect(id, label, values, key) {
+      const s = document.getElementById(id);
+      const uniq = [...new Set(values.filter(Boolean))].sort();
+      s.innerHTML = `<option value="">All ${label}</option>` + uniq.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      s.value = F[key];
+    }
+
+    function populate() {
+      fillSelect('fRegion', 'regions', data.map(v => v.rg), 'region');
+      fillSelect('fRlm', 'RLMs', data.map(v => v.rlm), 'rlm');
+      fillSelect('fZlm', 'ZLMs', data.map(v => v.zlm), 'zlm');
+      fillSelect('fBranch', 'branches', data.map(v => v.b), 'branch');
+      fillSelect('fService', 'services', data.map(v => v.s), 'service');
+      fillSelect('fStatus', 'statuses', data.map(v => v.st), 'status');
+      fillSelect('fAction', 'actions', data.map(v => v.act), 'action');
+    }
+
+    function bars(el, items) {
+      el.innerHTML = '';
+      if (!items.length) {
+        el.innerHTML = '<p style="color:var(--text-secondary);font-size:13px;margin:4px 0">No data available.</p>';
+        return;
+      }
+      const max = Math.max(...items.map(i => i.v), 1);
+      items.forEach(it => {
+        const d = document.createElement('div');
+        d.className = 'r ' + (it.cls || '');
+        d.innerHTML = `<span class="lb" title="${esc(it.label)}">${esc(it.label)}</span><span class="t"><span class="f" style="width:${(it.v / max * 100).toFixed(1)}%"></span></span><span class="v">${esc(it.text)}</span>`;
+        if (it.click) d.onclick = it.click;
+        el.appendChild(d);
+      });
+    }
+
+    function setFilter(key, val) {
+      F[key] = val;
+      const id = { branch:'fBranch', service:'fService', status:'fStatus', action:'fAction' }[key];
+      if (id) document.getElementById(id).value = val;
+      apply();
+      showTab('t1');
+    }
+
+    function branchList() {
+      return [...new Set(data.map(v => v.b))].filter(Boolean);
+    }
+
+    function serviceList() {
+      return [...new Set(data.map(v => v.s))].filter(Boolean);
+    }
+
+    function renderDash() {
+      const hasData = data.length > 0;
+      document.getElementById('dashEmpty').hidden = hasData;
+      document.getElementById('dashContent').hidden = !hasData;
+      if (!hasData) return;
+
+      const branches = branchList();
+      const scoreBars = (el, key, field) => {
+        const names = [...new Set(data.map(v => v[key]).filter(Boolean))].sort();
+        bars(el, names.map(x => {
+          const a = avg(data.filter(v => v[key] === x).map(v => v.ov));
+          return {
+            label: x,
+            v: a || 0,
+            text: fmt(a),
+            cls: a === null ? '' : a >= 3.5 ? 'a-retain' : a >= 2.5 ? 'a-improve' : 'a-replace',
+            click: () => setPerson(field, x)
+          };
+        }));
+      };
+      scoreBars(document.getElementById('cRlm'), 'rlm', 'rlm');
+      scoreBars(document.getElementById('cZlm'), 'zlm', 'zlm');
+
+      const counts = {};
+      data.forEach(v => counts[v.b] = (counts[v.b] || 0) + 1);
+      const single = branches.filter(b => counts[b] < 2);
+      const active = data.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length;
+      const repl = data.filter(v => v.act === 'Replace vendor').length;
+
+      document.getElementById('kpis').innerHTML = [
+        [data.length, 'Total vendors', ''],
+        [active, 'Active vendors', ''],
+        [fmt(avg(data.map(v => v.ov))), 'Average rating', ''],
+        [branches.length, 'Branches', ''],
+        [single.length, 'Branches with 1 vendor', single.length ? 'alert' : ''],
+        [repl, 'Vendors to replace', repl ? 'alert' : '']
+      ].map(([a, b, c]) => `<div class="kpi ${c}"><b>${a}</b><span>${b}</span></div>`).join('');
+
+      bars(document.getElementById('cBranch'), Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(b => ({
+        label: b,
+        v: counts[b],
+        text: counts[b],
+        cls: counts[b] < 2 ? 'warn' : '',
+        click: () => openBranch(b)
+      })));
+
+      const bands = [[1, 2, '1.0–1.9'], [2, 3, '2.0–2.9'], [3, 3.5, '3.0–3.4'], [3.5, 4, '3.5–3.9'], [4, 5.01, '4.0–5.0']];
+      const bc = bands.map(([lo, hi, l]) => ({ lo, hi, l, c: data.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi).length }));
+      const mx = Math.max(...bc.map(b => b.c), 1);
+      document.getElementById('cHist').innerHTML = bc.map(b => `<div data-lo="${b.lo}" data-hi="${b.hi}"><b>${b.c}</b><i style="height:${Math.max(4, b.c / mx * 100)}%"></i>${b.l}</div>`).join('');
+      document.querySelectorAll('#cHist div').forEach(d => d.onclick = () => {
+        const lo = +d.dataset.lo, hi = +d.dataset.hi;
+        Object.keys(F).forEach(k => F[k] = '');
+        F.one = false;
+        document.getElementById('q').value = '';
+        document.getElementById('fBand').value = '';
+        document.getElementById('fOne').checked = false;
+        populate();
+        updateFilterBadge();
+        view = data.filter(v => v.ov !== null && v.ov >= lo && v.ov < hi);
+        page = 0;
+        renderTable();
+        showTab('t1');
+      });
+
+      const sc = {};
+      data.forEach(v => sc[v.st] = (sc[v.st] || 0) + 1);
+      bars(document.getElementById('cStatus'), Object.keys(sc).sort((a, b) => sc[b] - sc[a]).map(s => ({
+        label: s,
+        v: sc[s],
+        text: sc[s],
+        click: () => setFilter('status', s)
+      })));
+    }
+
+    function stats(rows) {
+      const a = rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st));
+      return {
+        n: rows.length,
+        act: a.length,
+        ov: avg(rows.map(v => v.ov)),
+        repl: rows.filter(v => v.act === 'Replace vendor').length,
+        cT: avg(rows.map(v => v.cT)),
+        cB: avg(rows.map(v => v.cB))
+      };
+    }
+
+    function renderAnalysis() {
+      if (!data.length) return;
+      renderReplace();
+
+      const branches = branchList();
+      const sc = {};
+      branches.forEach(b => sc[b] = stats(data.filter(v => v.b === b)));
+      const all = stats(data);
+      const usable = branches.filter(b => sc[b].n >= 2 && sc[b].ov !== null);
+      const sorted = [...usable].sort((a, b) => sc[b].ov - sc[a].ov);
+      const singles = branches.filter(b => sc[b].n < 2);
+      const services = serviceList();
+      const lowSvc = services.map(s => ({ s, a: avg(data.filter(v => v.s === s).map(v => v.ov)) })).filter(x => x.a !== null).sort((a, b) => a.a - b.a);
+
+      const ins = [];
+      if (singles.length) ins.push(['warn', `${singles.length} branch${singles.length > 1 ? 'es have' : ' has'} only one vendor: ${singles.join(', ')}. Add a backup vendor so the branch is not dependent on one firm.`]);
+      if (sorted.length) ins.push(['good', `Best performing branch with 2 or more vendors is ${sorted[0]} with an overall score of ${fmt(sc[sorted[0]].ov)}.`]);
+      if (sorted.length > 1) ins.push(['bad', `Lowest overall score is at ${sorted[sorted.length - 1]} at ${fmt(sc[sorted[sorted.length - 1]].ov)}. Review its vendors first.`]);
+      if (all.act > 0) ins.push([all.repl / all.act > 0.2 ? 'bad' : '', `${all.repl} active vendor${all.repl === 1 ? '' : 's'} (${((all.repl / all.act) * 100).toFixed(0)}% of active) fall below 2.5 and should be considered for replacement.`]);
+      if (lowSvc.length > 1) ins.push(['warn', `${lowSvc[0].s} is the weakest service at ${fmt(lowSvc[0].a)} overall. ${lowSvc[lowSvc.length - 1].s} is the strongest at ${fmt(lowSvc[lowSvc.length - 1].a)}.`]);
+      if (all.cT !== null || all.cB !== null) ins.push(['', `Central TAT averages ${fmt(all.cT)} and behaviour ${fmt(all.cB)} across all rated vendors.`]);
+      document.getElementById('insights').innerHTML = ins.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join('');
+
+      const regs = [...new Set(data.map(v => v.rg || 'Unassigned'))].sort();
+      const tbR = document.getElementById('score');
+      tbR.innerHTML = regs.map(rg => {
+        const rows = data.filter(v => (v.rg || 'Unassigned') === rg);
+        const bl = [...new Set(rows.map(v => v.b))];
+        const one = bl.filter(b => rows.filter(v => v.b === b).length < 2).length;
+        const ov = avg(rows.map(v => v.ov));
+        const rlm = [...new Set(rows.map(v => v.rlm).filter(Boolean))].join(', ') || '–';
+        const zlm = [...new Set(rows.map(v => v.zlm).filter(Boolean))].join(', ') || '–';
+        return `<tr class="clk" data-rg="${esc(rg === 'Unassigned' ? '' : rg)}">
+          <td><b>${esc(rg)}</b></td>
+          <td>${esc(rlm)}</td>
+          <td>${esc(zlm)}</td>
+          <td class="num">${bl.length}</td>
+          <td class="num">${rows.length}</td>
+          <td class="num">${rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st)).length}</td>
+          <td class="num"><span class="sc ${scb(ov)}">${fmt(ov)}</span></td>
+          <td class="num">${rows.filter(v => v.act === 'Replace vendor').length}</td>
+          <td>${one ? `<span class="flag">${one} branch${one > 1 ? 'es' : ''} with 1 vendor</span>` : ''}</td>
+        </tr>`;
+      }).join('');
+      tbR.querySelectorAll('tr').forEach(r => r.onclick = () => { if (r.dataset.rg) setRegion(r.dataset.rg); });
+
+      renderCharts();
+    }
+
+    const ACOL = {
+      'Keep': '#1e7e4f',
+      'Improve and watch': '#b7791f',
+      'Replace vendor': '#c53030',
+      'On hold – check': '#6c757d',
+      'Closed (inactive)': '#94a3b8',
+      'Waiting for ratings': '#cbd5e1'
+    };
+
+    function closeModal() { document.getElementById('modal').hidden = true; }
+
+    function openBranch(b) {
+      const rows = data.filter(v => v.b === b);
+      const act = rows.filter(v => /active/i.test(v.st) && !/inactive/i.test(v.st));
+      const ov = avg(rows.map(v => v.ov));
+      const rep = rows.filter(v => v.act === 'Replace vendor').length;
+      const ac = {};
+      rows.forEach(v => ac[v.act] = (ac[v.act] || 0) + 1);
+      const n = rows.length || 1;
+      const keys = Object.keys(ACOL).filter(k => ac[k]);
+      const stack = keys.map(k => `<i title="${esc(k)}: ${ac[k]}" style="width:${(ac[k] / n * 100).toFixed(1)}%;background:${ACOL[k]}"></i>`).join('');
+      const legend = keys.map(k => `<span style="margin-right:14px;font-size:12.5px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ACOL[k]};margin-right:6px"></i>${esc(k)}: <b>${ac[k]}</b></span>`).join('');
+      const warn = rows.length < 2 ? `<p class="flagbox">Only ${rows.length} vendor in this branch. Add a backup vendor.</p>` : '';
+      const list = [...rows].sort((x, y) => (x.ov ?? 9) - (y.ov ?? 9));
+      const first = rows[0] || {};
+      document.getElementById('mTitle').textContent = `${b} branch`;
+      document.getElementById('mBody').innerHTML = `${warn}
+        <div class="tg" style="margin-bottom:14px">
+          <div><span>Region</span><b style="font-size:15px">${esc(first.rg || '–')}</b></div>
+          <div><span>RLM</span><b style="font-size:15px">${esc(first.rlm || '–')}</b></div>
+          <div><span>ZLM</span><b style="font-size:15px">${esc(first.zlm || '–')}</b></div>
+          <div><span>Vendors</span><b>${rows.length}</b></div>
+          <div><span>Active</span><b>${act.length}</b></div>
+          <div><span>Rating</span><b class="${rc(ov)}">${fmt(ov)}</b></div>
+          <div><span>To replace</span><b style="color:var(--coral)">${rep}</b></div>
+        </div>
+        <div class="stackbar">${stack}</div>
+        <div style="margin-bottom:16px">${legend}</div>
+        <div class="wrap" style="border:0;box-shadow:none;max-height:340px;overflow:auto">
+          <table>
+            <thead><tr><th>Vendor</th><th>Service</th><th>Status</th><th class="num">Rating</th><th>Action</th></tr></thead>
+            <tbody>${list.map(v => `<tr><td><b>${esc(v.v)}</b></td><td>${esc(v.s)}</td><td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td><td class="${acss(v.act)}">${esc(v.act)}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px">
+          <button type="button" class="ghost-button" id="mClose2">Close</button>
+          <button type="button" class="primary-button" id="mShow">Show in vendor list</button>
+        </div>`;
+      document.getElementById('modal').hidden = false;
+      document.getElementById('mClose2').onclick = closeModal;
+      document.getElementById('mShow').onclick = () => { closeModal(); setFilter('branch', b); };
+      document.getElementById('mClose').focus();
+    }
+
+    function renderReplace() {
+      const list = data.filter(v => v.act === 'Replace vendor').sort((a, b) => (a.ov ?? 9) - (b.ov ?? 9));
+      document.getElementById('replHint').textContent = list.length ? `${list.length} active vendor${list.length === 1 ? '' : 's'} score below 2.5. Lowest score first.` : 'No vendors need replacing right now.';
+      document.getElementById('replBody').innerHTML = list.map(v => `<tr><td><b>${esc(v.v)}</b></td><td>${esc(v.s)}</td><td class="br">${esc(v.b)}</td><td><span class="stp ${stcls(v.st)}">${esc(v.st)}</span></td><td class="num"><span class="sc ${scb(v.ov)}">${fmt(v.ov)}</span></td></tr>`).join('') || '<tr><td colspan="5" style="color:var(--text-secondary)">None</td></tr>';
+    }
+
+    function renderCharts() {
+      const ac = {};
+      data.forEach(v => ac[v.act] = (ac[v.act] || 0) + 1);
+      const keys = Object.keys(ACOL).filter(k => ac[k]);
+      const tot = data.length || 1, C = 2 * Math.PI * 60;
+      let off = 0;
+      const segs = keys.map(k => {
+        const len = ac[k] / tot * C;
+        const x = `<circle r="60" cx="80" cy="80" fill="none" stroke="${ACOL[k]}" stroke-width="24" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" data-a="${esc(k)}" style="cursor:pointer"></circle>`;
+        off += len;
+        return x;
+      }).join('');
+      const legend = keys.map(k => `<div data-a="${esc(k)}" style="display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-size:13px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${ACOL[k]};margin-right:8px"></i>${esc(k)}</span><b style="font-variant-numeric:tabular-nums">${ac[k]} · ${(ac[k] / tot * 100).toFixed(0)}%</b></div>`).join('');
+      document.getElementById('cDonut').innerHTML = `<svg viewBox="0 0 160 160" width="160" height="160" style="transform:rotate(-90deg);flex:0 0 160px">${segs}</svg><div style="flex:1;min-width:190px;display:grid;gap:10px">${legend}</div>`;
+      document.querySelectorAll('#cDonut [data-a]').forEach(el => el.onclick = () => setFilter('action', el.dataset.a));
+    }
+
+    function showTab(id) {
+      const t1 = id === 't1';
+      document.getElementById('v1').hidden = !t1;
+      document.getElementById('v2').hidden = t1;
+      document.getElementById('t1').classList.toggle('active', t1);
+      document.getElementById('t2').classList.toggle('active', !t1);
+      document.getElementById('t1').setAttribute('aria-selected', t1);
+      document.getElementById('t2').setAttribute('aria-selected', !t1);
+      if (!t1) { renderDash(); renderAnalysis(); }
+    }
+
+    function load(rows, label) {
+      data = build(rows);
+      Object.keys(F).forEach(k => F[k] = '');
+      F.one = false;
+      document.getElementById('q').value = '';
+      document.getElementById('fBand').value = '';
+      document.getElementById('fOne').checked = false;
+      populate();
+      apply();
+      document.getElementById('src').textContent = label;
+      if (!document.getElementById('v2').hidden) { renderDash(); renderAnalysis(); }
+    }
+
+    function handleUpload(file) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+          load(rows, `Loaded ${file.name}: ${rows.length} vendors`);
+          saveData(rows, file.name);
+        } catch (err) {
+          document.getElementById('src').textContent = 'Could not read file. Please upload a valid Excel or CSV file.';
+        }
+      };
+      r.readAsArrayBuffer(file);
+    }
+
+    // --- Local Storage Persistence (2-hour TTL) ---
+    const KEY = 'vendorScorecard.v1', TTL = 2 * 60 * 60 * 1000;
+    function saveData(rows, name) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), name, rows })); } catch (e) {} }
+    function clearSaved() { try { localStorage.removeItem(KEY); } catch (e) {} }
+    function restore() {
+      try {
+        const j = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (j && Date.now() - j.t < TTL && j.rows && j.rows.length) {
+          saveData(j.rows, j.name);
+          load(j.rows, `Restored ${j.name} (${j.rows.length} vendors)`);
+          return true;
+        }
+        if (j) clearSaved();
+      } catch (e) {}
+      return false;
+    }
+
+    function setPerson(key, val) { F[key] = val; populate(); apply(); showTab('t1'); }
+    function setRegion(rg) { F.region = rg; populate(); apply(); showTab('t1'); }
+
+    // --- Initialize Page ---
+    window.addEventListener('DOMContentLoaded', function () {
+      const savedTheme = localStorage.getItem('portalTheme');
+      if (savedTheme) setTheme(savedTheme);
+
+      document.getElementById('themeBtn').addEventListener('click', toggleThemeOptions);
+      document.addEventListener('click', function (e) {
+        const themeBtn = document.getElementById('themeBtn');
+        const themeOptions = document.getElementById('themeOptions');
+        if (themeBtn && !themeBtn.contains(e.target) && themeOptions && !themeOptions.contains(e.target)) {
+          themeOptions.classList.remove('show');
+        }
+      });
+
+      document.getElementById('fToggle').onclick = function () {
+        const box = document.getElementById('filterFields');
+        const open = box.classList.toggle('open');
+        this.setAttribute('aria-expanded', open);
+      };
+
+      ['t1', 't2'].forEach(t => document.getElementById(t).onclick = () => showTab(t));
+      document.getElementById('mClose').onclick = closeModal;
+      document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      ['fBranch', 'fService', 'fStatus', 'fAction'].forEach((id, i) => {
+        const k = ['branch', 'service', 'status', 'action'][i];
+        document.getElementById(id).onchange = e => { F[k] = e.target.value; apply(); };
+      });
+
+      document.getElementById('clear').onclick = () => {
+        Object.keys(F).forEach(k => F[k] = '');
+        F.one = false;
+        document.getElementById('q').value = '';
+        document.getElementById('fBand').value = '';
+        document.getElementById('fOne').checked = false;
+        populate();
+        apply();
+      };
+
+      document.getElementById('q').oninput = e => { F.q = e.target.value; apply(); };
+      document.getElementById('fBand').onchange = e => { F.band = e.target.value; apply(); };
+      document.getElementById('fRegion').onchange = e => { F.region = e.target.value; apply(); };
+      document.getElementById('fRlm').onchange = e => { F.rlm = e.target.value; apply(); };
+      document.getElementById('fZlm').onchange = e => { F.zlm = e.target.value; apply(); };
+      document.getElementById('fOne').onchange = e => { F.one = e.target.checked; apply(); };
+
+      document.querySelectorAll('thead th[data-k]').forEach(th => th.onclick = () => {
+        const k = th.dataset.k;
+        if (sortKey === k) sortDir *= -1;
+        else { sortKey = k; sortDir = 1; }
+        renderTable();
+      });
+
+      const r2 = x => x == null ? '' : +x.toFixed(2);
+      document.getElementById('exp').onclick = () => {
+        if (!view.length) return;
+        const rows = view.map(v => ({
+          Vendor: v.v,
+          Service: v.s,
+          Branch: v.b,
+          Region: v.rg,
+          RLM: v.rlm,
+          ZLM: v.zlm,
+          'Vendors in branch': v.bc,
+          Status: v.st,
+          'Central TAT': r2(v.cT),
+          'Central Behaviour': r2(v.cB),
+          Rating: r2(v.ov),
+          Action: v.act
+        }));
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Vendors');
+        XLSX.writeFile(wb, 'vendor_rating_export.xlsx');
+      };
+
+      document.getElementById('prev').onclick = () => { page--; renderTable(); };
+      document.getElementById('next').onclick = () => { page++; renderTable(); };
+      document.getElementById('clr').onclick = () => {
+        clearSaved();
+        load([], 'Saved data cleared. Upload your Excel file to start.');
+      };
+
+      document.getElementById('file').onchange = e => { handleUpload(e.target.files[0]); e.target.value = ''; };
+      document.getElementById('fileEmpty').onchange = e => { handleUpload(e.target.files[0]); e.target.value = ''; };
+
+      if (!restore()) load([], 'No data yet. Upload your Excel file to start.');
+    });
+  </script>
 </body>
 </html>
